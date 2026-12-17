@@ -3,7 +3,7 @@
 import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),dir='qa-output/alpha32',reports=[];
+const browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),dir='qa-output/v2.1-beta1-w1',reports=[];
 await mkdir(dir,{recursive:true});
 try{
 for(const [quality,width,height,layout] of [['car',1000,1100,'square'],['high',1440,900,'wide'],['safe',800,900,'square']]){
@@ -20,16 +20,16 @@ for(const [quality,width,height,layout] of [['car',1000,1100,'square'],['high',1
  await page.waitForFunction(()=>window.NOEL_REVIEW&&window.NOEL_DIAG);
  const init=await page.evaluate(()=>window.NOEL_DIAG);assert.equal(init.profile,quality,'requested/actual profile mismatch: '+JSON.stringify(init));if(quality!=='safe')assert.equal(init.renderer,'WebGL 1','WebGL unexpectedly fell back: '+JSON.stringify(init));
  let index=0;
- for(const t of [0,2.8,4.3,5.8,8,10.5,14,17,20,23,27,30,20,30]){
+ for(const t of [0,1.25,2.5,4,5.8,7.3,8.8,10.8,13,16,17,18,19.5,22,25,26.3,28,29,30,7.3,22,30]){
   const state=await page.evaluate(async t=>{if(window.NOEL_STAGE_COORDS)window.NOEL_STAGE_COORDS.length=0;return window.NOEL_REVIEW.settle(t)},t);
   if(quality==='safe'){
    const ys=await page.evaluate(()=>window.NOEL_STAGE_COORDS.slice().sort((a,b)=>a-b));assert.ok(ys.length>100,'stage draw calls');
    assert.ok(ys[Math.floor(ys.length*.5)]>.1,'particle vertical collapse');
    assert.ok(ys.filter(y=>y<.01).length/ys.length<.2,'particles piled at top');
-   if(t<=2.8||t>=10.5)assert.ok(ys[Math.floor(ys.length*.95)]-ys[Math.floor(ys.length*.05)]>.12,'particle distribution too narrow');
+   if((t>=2.5&&t<=5.8)||t>=13)assert.ok(ys[Math.floor(ys.length*.95)]-ys[Math.floor(ys.length*.05)]>.12,'particle distribution too narrow');
   }
-  assert.ok(Math.abs(state.showTime-t)<.001);assert.equal(state.profile,quality);assert.ok(state.writing.left>=0&&state.writing.top>=0);assert.equal(state.decorParticles,quality==='high'?1944:quality==='car'?1296:648);
-  if(t>=23)assert.equal(state.brushCursor,state.brushTotal);
+  assert.ok(Math.abs(state.showTime-t)<.001);assert.equal(state.profile,quality);assert.ok(state.galaxyLayers.length===4&&state.galaxyLayers.every(n=>n>0));assert.ok(state.writing.left>=0&&state.writing.top>=0);assert.equal(state.decorParticles,quality==='high'?1944:quality==='car'?1296:648);
+  if(t>=25)assert.equal(state.brushCursor,state.brushTotal);
   if(t===30&&quality==='high'){assert.equal(state.occlusion,'depth-proxy');assert.equal(state.glass,'shader-refraction')}
   if(t===30&&quality==='safe'){assert.equal(state.occlusion,'attenuation');assert.equal(state.glass,'canvas-sample')}
   await page.screenshot({path:dir+'/'+quality+'-'+String(index++).padStart(2,'0')+'-'+t.toFixed(1)+'.png'});reports.push({quality,t,state});
@@ -42,7 +42,11 @@ for(const [quality,width,height,layout] of [['car',1000,1100,'square'],['high',1
  assert.equal(diag.profile,quality);assert.ok(wallMs>=27000&&wallMs<=45000,'natural playback duration '+wallMs);
  await natural.screenshot({path:dir+'/'+quality+'-natural-terminal.png'});
  await natural.click('#pause');await natural.click('#replay');await natural.waitForFunction(()=>window.NOEL_DIAG?.showTime<10);
- reports.push({quality,natural:true,wallMs,diag});assert.deepEqual(errors,[]);await context.close();
+ reports.push({quality,natural:true,wallMs,diag});for(const variant of (layout==='square'?['legacy','square-center','square-left']:['legacy','wide-left'])){
+ await page.evaluate(async v=>{window.NOEL_REVIEW.setDock(v);return window.NOEL_REVIEW.settle(30)},variant);
+ await page.screenshot({path:dir+'/'+quality+'-dock-'+variant+'.png'});
+ }
+ assert.deepEqual(errors,[]);await context.close();
 }
 }finally{await browser.close();await writeFile(dir+'/report.json',JSON.stringify(reports,null,2))}
 console.log('Checkpoint captures complete; human visual review and natural playback still required.');
