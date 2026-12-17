@@ -1,5 +1,9 @@
 # Changelog
 
+## V2.0 Alpha 3.2 — 2026-12-17
+- Fix WebGL particle program link failure due to uniform precision mismatch; show actual fallback mode and match premultiplied composition.
+- Improve particle footprint, ornament scale/color/placement and glass highlights. Actual visual acceptance pending.
+
 ## V2.0 Alpha 3.1 — 2026-12-17
 - Fix Canvas viewport height shadowing causing particle batches to collapse at top.
 - Add projection regression and browser coordinate guard; actual Pages deployment pending verification.

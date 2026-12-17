@@ -3,7 +3,7 @@
 import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),dir='qa-output/alpha3',reports=[];
+const browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),dir='qa-output/alpha32',reports=[];
 await mkdir(dir,{recursive:true});
 try{
 for(const [quality,width,height,layout] of [['car',1000,1100,'square'],['high',1440,900,'wide'],['safe',800,900,'square']]){
@@ -18,6 +18,7 @@ for(const [quality,width,height,layout] of [['car',1000,1100,'square'],['high',1
  });
  await page.goto('http://127.0.0.1:8000/?review=1&quality='+quality+'&layout='+layout);
  await page.waitForFunction(()=>window.NOEL_REVIEW&&window.NOEL_DIAG);
+ const init=await page.evaluate(()=>window.NOEL_DIAG);assert.equal(init.profile,quality,'requested/actual profile mismatch: '+JSON.stringify(init));if(quality!=='safe')assert.equal(init.renderer,'WebGL 1','WebGL unexpectedly fell back: '+JSON.stringify(init));
  let index=0;
  for(const t of [0,2.8,4.3,5.8,8,10.5,14,17,20,23,27,30,20,30]){
   const state=await page.evaluate(async t=>{if(window.NOEL_STAGE_COORDS)window.NOEL_STAGE_COORDS.length=0;return window.NOEL_REVIEW.settle(t)},t);
