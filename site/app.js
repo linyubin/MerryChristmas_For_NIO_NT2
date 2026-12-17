@@ -312,16 +312,16 @@ function rectUnion(rects,pad,w,h){
  const x=Math.max(0,Math.min(...rects.map(r=>r.x))-pad),y=Math.max(0,Math.min(...rects.map(r=>r.y))-pad),right=Math.min(w,Math.max(...rects.map(r=>r.x+r.w))+pad),bottom=Math.min(h,Math.max(...rects.map(r=>r.y+r.h))+pad);
  return {x,y,w:right-x,h:bottom-y};
 }
-function cameraForDock(c,w,h,variant,ratio,q){
+function cameraForDock(c,w,h,variant,ratio,q,greetingHeight=0){
  if(variant==='legacy'||variant==='wide-left')return c;
  const b=signatureLayout(w,h,variant,ratio),short=Math.min(w,h),pad=short*.007,gap=short*.035;
- const maxTop=1-2*(b.y+b.height+pad+gap)/h,desiredTop=Math.min(c.top,maxTop);
+ const maxTop=1-2*(b.y+b.height+pad+gap+greetingHeight)/h,desiredTop=Math.min(c.top,maxTop);
  const finalScale=c.sc*Math.min(.96,(desiredTop+.80)/(c.top-c.bottom)),sc=lerp(c.sc,finalScale,q),top=lerp(c.top,desiredTop,q),y=top-(c.top-c.y)*sc/c.sc;
  return {...c,sc,y,top,bottom:y+(c.bottom-c.y)*sc/c.sc,half:c.half*sc/c.sc};
 }
 function reviewCamera(c,t){
  const q=ease((t-CUE.dockStart)/(CUE.dockEnd-CUE.dockStart));
- return cameraForDock(c,W,H,dockVariant(square,layoutPrototype),signatureWidth/signatureHeight,q);
+ return cameraForDock(c,W,H,dockVariant(square,layoutPrototype),signatureWidth/signatureHeight,q,(greeting.name||greeting.msg)?Math.min(H*.018,18)+Math.max(10,Math.min(15,W*.015))*(greeting.name&&greeting.msg?2.3:1.1):0);
 }
 function signatureState(t,w=W,h=H,isSquare=square,mode=layoutPrototype){
  const variant=dockVariant(isSquare,mode),q=ease((t-CUE.dockStart)/(CUE.dockEnd-CUE.dockStart)),from=writingLayout(w,h,isSquare,0),to={...signatureLayout(w,h,variant,signatureWidth/signatureHeight),designWidth:signatureWidth};
@@ -336,7 +336,9 @@ function drawSignature(t){
  ox.save();ox.globalCompositeOperation='source-over';
  for(let i=0;i<words.length;i++){const r=words[i];ox.drawImage(signatureWords[i].texture,r.x,r.y,r.w,r.h)}
  // Keep personal greetings after the horizontal transition. Long text remains available via the form.
- drawGreeting(b.x+b.w/2,b.y+b.h+Math.min(H*.018,18),Math.min(b.w,W*.8),Math.max(10,Math.min(15,W*.015)),q);
+ const endRects=signatureWords.map(({source,target})=>morphWordRect(source,target,from,state.to,1)),endUnion=rectUnion(endRects,Math.min(W,H)*.007,W,H);
+ const startY=from.top+from.boxH+Math.max(12,from.boxW*.02),endY=endUnion.y+endUnion.h+Math.min(H*.018,18),startFont=Math.max(12,from.boxW*.022),endFont=Math.max(10,Math.min(15,W*.015));
+ drawGreeting(lerp(from.left+from.boxW/2,endUnion.x+endUnion.w/2,q),lerp(startY,endY,q),lerp(from.boxW*.93,Math.min(endUnion.w,W*.8),q),lerp(startFont,endFont,q));
  ox.restore();
 }
 
