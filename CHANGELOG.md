@@ -1,0 +1,12 @@
+# Changelog
+
+## V1.0 — 2026-12-17
+- Initial GitHub import of the existing V1.0 standalone HTML and equivalent split source.
+- Galaxy flattening transition, whole-tree particle ornament intent, thicker particle lettering and borderless glass treatment.
+- V1.0 visual and vehicle verification pending. No new rendering behavior introduced by the import.
+
+## Previous iterations
+- V0.3: quality profiles and near-square layout.
+- V0.4–V0.6: spiral galaxy, comet trails, calligraphic path writing and experimental family models.
+- V0.7–V0.8: snow and atmosphere refinements; family models removed.
+- V0.9: accelerated timeline, ornaments, improved gestures and simplified controls.
