@@ -14,3 +14,6 @@ body.playing header,body.playing footer{opacity:.32!important;transition:opacity
 
 /* Alpha 3: deep space, quieter chrome; avoid text wrapping/crowding at narrow viewports. */
 body.playing header,body.playing footer{opacity:.23!important}body.playing.chrome-visible header,body.playing.chrome-visible footer,body.playing header:focus-within,body.playing footer:focus-within{opacity:1!important}header .headActions button,footer .controls button{background:rgba(17,23,38,.50)!important}body.playing .vignette{background:radial-gradient(ellipse at center,transparent 47%,rgba(4,4,12,.18) 71%,rgba(4,4,12,.65) 100%)!important}footer .controls button{min-height:44px}body.square h1{font-size:clamp(34px,6.5vw,80px)}
+
+/* W3: slow background drift, independent of the show clock and particle rotation. */
+.nebula{translate:var(--nebula-drift-x,0%) var(--nebula-drift-y,0%);}
