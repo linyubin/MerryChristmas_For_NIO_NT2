@@ -1,5 +1,9 @@
 # Changelog
 
+## V2.0 Alpha 3 — 2026-12-17
+- Staggered tree growth, billboard star, tighter blue ground, corrected perspective depth, bounded typography and restrained climax.
+- Extended checkpoint QA with natural playback; prepared GitHub Pages deployment docs and .nojekyll. Full visual acceptance pending.
+
 ## V2.0 Alpha 2 — 2026-12-17
 - Depth-only fir proxy for WebGL ornament visibility; interleaved LOD.
 - Cropped scene texture and SDF glass shader for high/balanced; sampled Canvas glass for car/lite/safe.
