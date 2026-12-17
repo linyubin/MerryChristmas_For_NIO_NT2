@@ -1,5 +1,9 @@
 # Changelog
 
+## V2.0 Alpha 3.1 — 2026-12-17
+- Fix Canvas viewport height shadowing causing particle batches to collapse at top.
+- Add projection regression and browser coordinate guard; actual Pages deployment pending verification.
+
 ## V2.0 Alpha 3 — 2026-12-17
 - Staggered tree growth, billboard star, tighter blue ground, corrected perspective depth, bounded typography and restrained climax.
 - Extended checkpoint QA with natural playback; prepared GitHub Pages deployment docs and .nojekyll. Full visual acceptance pending.

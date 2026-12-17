@@ -9,11 +9,24 @@ try{
 for(const [quality,width,height,layout] of [['car',1000,1100,'square'],['high',1440,900,'wide'],['safe',800,900,'square']]){
  const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1});
  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ if(quality==='safe')await page.addInitScript(()=>{
+ const original=CanvasRenderingContext2D.prototype.drawImage;window.NOEL_STAGE_COORDS=[];
+ CanvasRenderingContext2D.prototype.drawImage=function(...args){
+  if(this.canvas.id==='stage'&&args.length===5){const [,x,y,w,h]=args;if([x,y,w,h].every(Number.isFinite))window.NOEL_STAGE_COORDS.push((y+h/2)/this.canvas.height);if(window.NOEL_STAGE_COORDS.length>30000)window.NOEL_STAGE_COORDS.splice(0,15000);}
+  return original.apply(this,args);
+ };
+ });
  await page.goto('http://127.0.0.1:8000/?review=1&quality='+quality+'&layout='+layout);
  await page.waitForFunction(()=>window.NOEL_REVIEW&&window.NOEL_DIAG);
  let index=0;
  for(const t of [0,2.8,4.3,5.8,8,10.5,14,17,20,23,27,30,20,30]){
-  const state=await page.evaluate(t=>window.NOEL_REVIEW.settle(t),t);
+  const state=await page.evaluate(async t=>{if(window.NOEL_STAGE_COORDS)window.NOEL_STAGE_COORDS.length=0;return window.NOEL_REVIEW.settle(t)},t);
+  if(quality==='safe'){
+   const ys=await page.evaluate(()=>window.NOEL_STAGE_COORDS.slice().sort((a,b)=>a-b));assert.ok(ys.length>100,'stage draw calls');
+   assert.ok(ys[Math.floor(ys.length*.5)]>.1,'particle vertical collapse');
+   assert.ok(ys.filter(y=>y<.01).length/ys.length<.2,'particles piled at top');
+   if(t<=2.8||t>=10.5)assert.ok(ys[Math.floor(ys.length*.95)]-ys[Math.floor(ys.length*.05)]>.12,'particle distribution too narrow');
+  }
   assert.ok(Math.abs(state.showTime-t)<.001);assert.equal(state.profile,quality);assert.ok(state.writing.left>=0&&state.writing.top>=0);assert.equal(state.decorParticles,quality==='high'?1944:quality==='car'?1296:648);
   if(t>=23)assert.equal(state.brushCursor,state.brushTotal);
   if(t===30&&quality==='high'){assert.equal(state.occlusion,'depth-proxy');assert.equal(state.glass,'shader-refraction')}
