@@ -1,5 +1,27 @@
 # Changelog
 
+## V2.0 Alpha 3.2 — 2026-12-17
+- Fix WebGL particle program link failure due to uniform precision mismatch; show actual fallback mode and match premultiplied composition.
+- Improve particle footprint, ornament scale/color/placement and glass highlights. Actual visual acceptance pending.
+
+## V2.0 Alpha 3.1 — 2026-12-17
+- Fix Canvas viewport height shadowing causing particle batches to collapse at top.
+- Add projection regression and browser coordinate guard; actual Pages deployment pending verification.
+
+## V2.0 Alpha 3 — 2026-12-17
+- Staggered tree growth, billboard star, tighter blue ground, corrected perspective depth, bounded typography and restrained climax.
+- Extended checkpoint QA with natural playback; prepared GitHub Pages deployment docs and .nojekyll. Full visual acceptance pending.
+
+## V2.0 Alpha 2 — 2026-12-17
+- Depth-only fir proxy for WebGL ornament visibility; interleaved LOD.
+- Cropped scene texture and SDF glass shader for high/balanced; sampled Canvas glass for car/lite/safe.
+- Incremental brush atlas, cached camera, touch-revealed controls, checkpoint API and Playwright harness.
+- JS and pure geometry/budget checks passed. Browser/GLSL and NT2 runtime pending.
+
+## V2.0 Alpha 1 — 2026-12-17
+- Continuous galaxy transform; conservative camera fit; layered fir; 3D particle ornaments; persistent brush-area reveal; 30-second timeline.
+- Dimmed background, snow and controls. Glass refraction, true depth occlusion and rendered QA pending.
+
 ## V1.0 — 2026-12-17
 - Initial GitHub import of the existing V1.0 standalone HTML and equivalent split source.
 - Galaxy flattening transition, whole-tree particle ornament intent, thicker particle lettering and borderless glass treatment.
