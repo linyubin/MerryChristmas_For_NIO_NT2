@@ -49,3 +49,10 @@ Alpha 2：WebGL 深度代理、分画质挂件 LOD、背景采样玻璃和增量
 
 
 Alpha 3: 分高度树体聚合、独立星冠、构图及深度修正、视觉验收脚本升级。GitHub Pages 发布说明见 `docs/GITHUB_PAGES.md`。
+
+## 下一阶段：V2.1 Beta 1（计划）
+
+- [开发任务书：Cinematic Atmosphere Upgrade](docs/V2_1_BETA1_DEV_SPEC.md)
+- [任务台账及决策记录](docs/V2_1_BETA1_TASKS.md)
+
+以 Alpha 3.2 为基线，重构银河开场、庆典氛围及 Merry Christmas 双构图。当前仅落盘任务书，运行时版本不变；后续在独立开发分支验证，未批准不发布 Beta。
