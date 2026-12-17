@@ -1,5 +1,9 @@
 # Changelog
 
+## V2.0 Alpha 1 — 2026-12-17
+- Continuous galaxy transform; conservative camera fit; layered fir; 3D particle ornaments; persistent brush-area reveal; 30-second timeline.
+- Dimmed background, snow and controls. Glass refraction, true depth occlusion and rendered QA pending.
+
 ## V1.0 — 2026-12-17
 - Initial GitHub import of the existing V1.0 standalone HTML and equivalent split source.
 - Galaxy flattening transition, whole-tree particle ornament intent, thicker particle lettering and borderless glass treatment.
