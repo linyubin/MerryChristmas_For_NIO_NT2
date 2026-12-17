@@ -10,4 +10,9 @@ Implemented: WebGL inner fir depth proxy (not per-needle geometry); Canvas atten
 - Playwright harness syntax compilation: PASS; not executed.
 
 ## Blockers
-Actual browser/GLSL compilation, rendered evidence, complete natural playback, input/resize/context-loss regression and NT2 30 FPS: NOT_RUN. Mock browser initialization was initially blocked by missing browser URLSearchParams in execution environment. Do not merge based on static checks. Run tools/visual-qa.mjs, inspect 42 screenshots and report.json; add full uninterrupted playback and physical device evidence. Review shader and fallback separately.
+Actual browser/GLSL compilation, rendered evidence, complete natural playback, input/resize/context-loss regression and NT2 30 FPS: NOT_RUN. Initial mock harness lacked URLSearchParams; after adding a minimal shim, mock safe-mode initialization and frame execution passed. This was a test-environment limitation. Do not merge based on static checks. Run tools/visual-qa.mjs, inspect 42 screenshots and report.json; add full uninterrupted playback and physical device evidence. Review shader and fallback separately.
+
+## Remote source recheck
+- Standalone JS/CSS inclusion and V8 compilation: PASS.
+- Mock DOM/Canvas safe-mode checkpoints: 0, 5.8, 10.5, 14, 17, 20, 23, 30, 20, 30 s: PASS. Mock SVG paths have fixed artificial length; these tests do not establish actual handwriting geometry or pixels.
+- Mock atlas cursor at 23/30 s reached 2800/2800 artificial samples, rewind to 20 s reached 1407, then restored 2800; extra terminal frame repainted zero particles. Canvas sampling route reached; real Canvas API/rendering remains NOT_RUN.
