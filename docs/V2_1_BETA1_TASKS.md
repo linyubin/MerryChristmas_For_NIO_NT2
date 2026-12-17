@@ -8,8 +8,8 @@
 | B21-01 | P0 | 四层银河几何 | 00 基线 | DONE_CODE | [W1 QA](V2_1_W1_QA.md) |
 | B21-02 | P0 | 自转与倾转解耦 | 01 | PARTIAL | [W1 QA](V2_1_W1_QA.md) |
 | B21-03 | P0 | 银河开场光效 | 01,02 | DONE_CODE | [W1 QA](V2_1_W1_QA.md) |
-| B21-04 | P0 | 双布局和横签字形 | 00 | PARTIAL | [W1 QA](V2_1_W1_QA.md) |
-| B21-05 | P0 | 高能书写和金色笔触 | 04 | NOT_STARTED | — |
+| B21-04 | P0 | 双布局和横签字形 | 00 | PARTIAL | [W2 QA](V2_1_W2_QA.md) |
+| B21-05 | P0 | 高能书写和金色笔触 | 04 | DONE_CODE | [W2 QA](V2_1_W2_QA.md) |
 | B21-06 | P1 | 玻璃材质 | 04,05 | NOT_STARTED | — |
 | B21-07 | P1 | 四层节庆氛围 | 02,03 | NOT_STARTED | — |
 | B21-08 | P1 | 树体与挂件精修 | 07 | NOT_STARTED | — |
@@ -28,3 +28,5 @@
 初始：未执行 V2.1 开发或验收，保留 Alpha 3.2 线上预览。 
 
 W1 runtime commit: bdc3b9c300fa4afb84863f99f901853c9a26115f. Actual screenshots, GLSL and owner decision pending. Review-only layout prototypes.
+
+W2: continuous signature morph, gather/trail/gold sweep implemented; provisional auto square-center and wide-left on isolated development branch. Original stroke groups including underline retained. B21-04 remains PARTIAL pending owner selection and real pixel review. B21-05 DONE_CODE only. See [W2 evidence](V2_1_W2_QA.md).

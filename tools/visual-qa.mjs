@@ -3,7 +3,7 @@
 import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),dir='qa-output/v2.1-beta1-w1',reports=[];
+const browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),dir='qa-output/v2.1-beta1-w2',reports=[];
 await mkdir(dir,{recursive:true});
 try{
 for(const [quality,width,height,layout] of [['car',1000,1100,'square'],['high',1440,900,'wide'],['safe',800,900,'square']]){
@@ -20,7 +20,7 @@ for(const [quality,width,height,layout] of [['car',1000,1100,'square'],['high',1
  await page.waitForFunction(()=>window.NOEL_REVIEW&&window.NOEL_DIAG);
  const init=await page.evaluate(()=>window.NOEL_DIAG);assert.equal(init.profile,quality,'requested/actual profile mismatch: '+JSON.stringify(init));if(quality!=='safe')assert.equal(init.renderer,'WebGL 1','WebGL unexpectedly fell back: '+JSON.stringify(init));
  let index=0;
- for(const t of [0,1.25,2.5,4,5.8,7.3,8.8,10.8,13,16,17,18,19.5,22,25,26.3,28,29,30,7.3,22,30]){
+ for(const t of [0,1.25,2.5,4,5.8,7.3,8.8,10.8,13,16,17,18,19.5,22,25,25.65,26.3,26.31,27.5,28,29,30,7.3,22,30]){
   const state=await page.evaluate(async t=>{if(window.NOEL_STAGE_COORDS)window.NOEL_STAGE_COORDS.length=0;return window.NOEL_REVIEW.settle(t)},t);
   if(quality==='safe'){
    const ys=await page.evaluate(()=>window.NOEL_STAGE_COORDS.slice().sort((a,b)=>a-b));assert.ok(ys.length>100,'stage draw calls');
@@ -30,6 +30,8 @@ for(const [quality,width,height,layout] of [['car',1000,1100,'square'],['high',1
   }
   assert.ok(Math.abs(state.showTime-t)<.001);assert.equal(state.profile,quality);assert.ok(state.galaxyLayers.length===4&&state.galaxyLayers.every(n=>n>0));assert.ok(state.writing.left>=0&&state.writing.top>=0);assert.equal(state.decorParticles,quality==='high'?1944:quality==='car'?1296:648);
   if(t>=25)assert.equal(state.brushCursor,state.brushTotal);
+  if(t>=26.31){assert.equal(state.wordCacheReady,true);assert.equal(state.dockVariant,layout==='square'?'square-center':'wide-left');for(const r of state.signatureMorph.words)assert.ok(r.x>=0&&r.y>=0&&r.x+r.w<=width+1&&r.y+r.h<=height+1);if(t>=29)assert.equal(state.signatureMorph.q,1)}
+  if(t===30){const cached=await page.evaluate(()=>window.NOEL_REVIEW.inspect().brushPainted);await page.waitForTimeout(120);assert.equal(await page.evaluate(()=>window.NOEL_REVIEW.inspect().brushPainted),cached,'terminal brush repaint')}
   if(t===30&&quality==='high'){assert.equal(state.occlusion,'depth-proxy');assert.equal(state.glass,'shader-refraction')}
   if(t===30&&quality==='safe'){assert.equal(state.occlusion,'attenuation');assert.equal(state.glass,'canvas-sample')}
   await page.screenshot({path:dir+'/'+quality+'-'+String(index++).padStart(2,'0')+'-'+t.toFixed(1)+'.png'});reports.push({quality,t,state});
