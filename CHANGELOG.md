@@ -1,5 +1,11 @@
 # Changelog
 
+## V2.0 Alpha 2 — 2026-12-17
+- Depth-only fir proxy for WebGL ornament visibility; interleaved LOD.
+- Cropped scene texture and SDF glass shader for high/balanced; sampled Canvas glass for car/lite/safe.
+- Incremental brush atlas, cached camera, touch-revealed controls, checkpoint API and Playwright harness.
+- JS and pure geometry/budget checks passed. Browser/GLSL and NT2 runtime pending.
+
 ## V2.0 Alpha 1 — 2026-12-17
 - Continuous galaxy transform; conservative camera fit; layered fir; 3D particle ornaments; persistent brush-area reveal; 30-second timeline.
 - Dimmed background, snow and controls. Glass refraction, true depth occlusion and rendered QA pending.
