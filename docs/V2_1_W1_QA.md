@@ -1,0 +1,9 @@
+# V2.1 W1 QA
+
+Runtime commit bdc3b9c300fa4afb84863f99f901853c9a26115f. Alpha 3.2 published branch remains unchanged. Four galaxy batches, continuous spin/tilt, accretion, deterministic halo/pulse, unified cues, review-only horizontal signatures. 
+
+Executed on canonical source in V8: syntax PASS, five LOD budgets [{"n":48000,"counts":[6720,29760,9600,1920]},{"n":26000,"counts":[3640,16120,5200,1040]},{"n":12000,"counts":[1680,7440,2400,480]},{"n":7200,"counts":[1008,4464,1440,288]},{"n":2400,"counts":[336,1488,480,96]}], 3600 phase steps (max 0.0060000000000006715 rad; net 0.6749999999999998 rad during tilt), 4096 finite deterministic samples, cue endpoints, 18 signature rectangle checks (assumed 6:1 signature ratio). Full-source mock Canvas at 22 checkpoints incl. rewind: finite vertical medians 0.488–0.700, all passed; 3 review-only dock variants reached. SVG lengths and Canvas calls stubbed. These are not pixel or actual browser evidence. Shader compile/link and CPU/GPU parity, full scene screenshots, natural playback, real device performance NOT_RUN. Baseline and layout owner signoff still pending. 
+
+Review prototype: open local root with review=1 and dock=wide-left / square-center / square-left. In console await NOEL_REVIEW.settle(30). Use NOEL_REVIEW.setDock('legacy') and settle(30) for comparison. Horizontal signature derived from actual handwritten particle word groups; underline omitted, prototype swaps at 29s, no greeting in prototype. Not production transition. Normal mode retains legacy two-line layout. 
+
+Tests: node --check site/app.js; node tools/galaxy-regression.mjs; node tools/projection-regression.mjs; node tools/visual-qa.mjs (local Playwright and server). Browser harness extended but NOT_RUN. Current development is not a release. Next: real W1 screenshots and continuous video, B21-04/05 transition and gold calligraphy, then B21-06–08.
