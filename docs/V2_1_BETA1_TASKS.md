@@ -13,8 +13,8 @@
 | B21-06 | P1 | 玻璃材质 | 04,05 | PARTIAL | [W3 QA](V2_1_W3_QA.md) |
 | B21-07 | P1 | 四层节庆氛围 | 02,03 | DONE_CODE | [W3 QA](V2_1_W3_QA.md) |
 | B21-08 | P1 | 树体与挂件精修 | 07 | PARTIAL | [W3 QA](V2_1_W3_QA.md) |
-| B21-09 | P0 | 渲染/性能/兼容门禁 | 贯穿全部 | PARTIAL | [W1 QA](V2_1_W1_QA.md) |
-| B21-10 | P0 | 视觉 QA、发布、回滚 | 01–09 | NOT_STARTED | — |
+| B21-09 | P0 | 渲染/性能/兼容门禁 | 贯穿全部 | PARTIAL | [W4 QA](V2_1_W4_QA.md) |
+| B21-10 | P0 | 视觉 QA、发布、回滚 | 01–09 | PARTIAL | [W4 QA](V2_1_W4_QA.md) |
 
 状态：NOT_STARTED / DONE_CODE / PARTIAL / BLOCKED / VERIFIED。每项更新须含时间、HEAD、命令与实际证据；审美评分、NT2 实机、Pages 公开预览各自独立。未取得证据不能关闭对应门禁。
 
@@ -32,3 +32,5 @@ W1 runtime commit: bdc3b9c300fa4afb84863f99f901853c9a26115f. Actual screenshots,
 W2: continuous signature morph, gather/trail/gold sweep implemented; provisional auto square-center and wide-left on isolated development branch. Original stroke groups including underline retained. B21-04 remains PARTIAL pending owner selection and real pixel review. B21-05 DONE_CODE only. See [W2 evidence](V2_1_W2_QA.md).
 
 W3: new festive layers and adjusted tree/ornaments, padded glass sampling. Independent EGL shader link and glass pixel probe PASS; full browser and NT2 remain open. B21-06 PARTIAL (Car sampled blur, no measured shader performance or aesthetic signoff), B21-07 DONE_CODE, B21-08 PARTIAL (12-angle actual visible ornament checks pending). See [W3 QA](V2_1_W3_QA.md).
+
+W4 (2026-12-18): frame cadence/diagnostics, review settle, input/fallback hardening, byte-sync build and comprehensive browser regression harness. All 5 pure regressions + full mocked runtime + native EGL shader/depth/glass/projection probes PASS. Real Chromium blocked at launch; Owner visual review, NT2 10min and release/rollback execution not run. No VERIFIED promotion, no merge or Pages switch. [W4 QA](V2_1_W4_QA.md).

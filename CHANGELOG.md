@@ -1,5 +1,10 @@
 # Changelog
 
+## V2.1 Beta 1 W4 — 2026-12-18 (development, not released)
+- Fix frame cadence quantization, add bounded draw-submit timing and cue/GL/context-loss diagnostics; improve render-settle, replay, pointer cancellation and LOD fallback.
+- Add deterministic standalone build, true browser acceptance harness, native shader/depth/refraction and mock runtime regressions.
+- Pure, mock and native EGL checks pass; Chromium launch blocked, visual/NT2/Pages gates remain open. See docs/V2_1_W4_QA.md.
+
 ## V2.0 Alpha 3.2 — 2026-12-17
 - Fix WebGL particle program link failure due to uniform precision mismatch; show actual fallback mode and match premultiplied composition.
 - Improve particle footprint, ornament scale/color/placement and glass highlights. Actual visual acceptance pending.
