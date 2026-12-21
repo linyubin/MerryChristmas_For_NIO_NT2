@@ -1,0 +1,172 @@
+{
+  "score_events": 2295,
+  "roles": 23,
+  "sampled_roles": 0,
+  "sections": 11,
+  "music_seconds": 96,
+  "tail_seconds": 3,
+  "peak_dbfs": -2.2,
+  "stem_reconstruction_max_lsb": 4,
+  "stem_rms_dbfs": {
+    "ambience": -43.22,
+    "bells": -29.9,
+    "brass": -29.87,
+    "choir": -35.35,
+    "keys": -33.72,
+    "percussion": -32.67,
+    "strings": -25.22,
+    "woodwinds": -32.37
+  },
+  "section_rms_dbfs": [
+    {
+      "section": "Starlight",
+      "start": 0,
+      "end": 6,
+      "rms_dbfs": -28.03
+    },
+    {
+      "section": "Galaxy tilt",
+      "start": 6,
+      "end": 10,
+      "rms_dbfs": -27.63
+    },
+    {
+      "section": "Tree rising",
+      "start": 10,
+      "end": 16,
+      "rms_dbfs": -22.32
+    },
+    {
+      "section": "First celebration",
+      "start": 16,
+      "end": 18,
+      "rms_dbfs": -18.32
+    },
+    {
+      "section": "Written blessing",
+      "start": 18,
+      "end": 26,
+      "rms_dbfs": -27.11
+    },
+    {
+      "section": "Crown and dock",
+      "start": 26,
+      "end": 30,
+      "rms_dbfs": -21.74
+    },
+    {
+      "section": "Festival A",
+      "start": 30,
+      "end": 46,
+      "rms_dbfs": -21.36
+    },
+    {
+      "section": "Winter dance",
+      "start": 46,
+      "end": 62,
+      "rms_dbfs": -23.21
+    },
+    {
+      "section": "Grand reprise",
+      "start": 62,
+      "end": 78,
+      "rms_dbfs": -19.21
+    },
+    {
+      "section": "Finale",
+      "start": 78,
+      "end": 94,
+      "rms_dbfs": -19.67
+    },
+    {
+      "section": "Resolution",
+      "start": 94,
+      "end": 96,
+      "rms_dbfs": -23.89
+    }
+  ],
+  "section_rms_range_db": 9.71,
+  "impact_window_rms_dbfs": {
+    "13": -19.25,
+    "17": -15.5,
+    "25": -20.93,
+    "30": -17.8,
+    "62": -17.4,
+    "78": -16.31,
+    "94": -18.79
+  },
+  "mp3_loudness": {
+    "input_i": "-18.85",
+    "input_tp": "-2.07",
+    "input_lra": "9.00"
+  },
+  "bank": null,
+  "subjective_music_review": "NOT_RUN",
+  "nt2_playback": "NOT_RUN",
+  "atmos": "NOT_APPLICABLE",
+  "r1_metrics": {
+    "score_events": 1966,
+    "roles": 17,
+    "mp3_loudness": {
+      "input_i": "-18.98",
+      "input_tp": "-2.43",
+      "input_lra": "10.30"
+    },
+    "stem_rms_dbfs": {
+      "ambience": -45.76,
+      "bells": -35.28,
+      "brass": -26.91,
+      "choir": -32.12,
+      "keys": -34.44,
+      "percussion": -37.52,
+      "strings": -27.03,
+      "woodwinds": -32.85
+    },
+    "section_rms_dbfs": [
+      {
+        "section": "Starlight",
+        "rms_dbfs": -35.83
+      },
+      {
+        "section": "Galaxy tilt",
+        "rms_dbfs": -29.19
+      },
+      {
+        "section": "Tree rising",
+        "rms_dbfs": -23.08
+      },
+      {
+        "section": "First celebration",
+        "rms_dbfs": -18.99
+      },
+      {
+        "section": "Written blessing",
+        "rms_dbfs": -28.43
+      },
+      {
+        "section": "Crown and dock",
+        "rms_dbfs": -22.54
+      },
+      {
+        "section": "Festival A",
+        "rms_dbfs": -20.64
+      },
+      {
+        "section": "Winter dance",
+        "rms_dbfs": -22.8
+      },
+      {
+        "section": "Grand reprise",
+        "rms_dbfs": -19.15
+      },
+      {
+        "section": "Finale",
+        "rms_dbfs": -19.89
+      },
+      {
+        "section": "Resolution",
+        "rms_dbfs": -23.46
+      }
+    ]
+  }
+}
