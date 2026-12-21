@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const js=readFileSync(new URL('../site/app.js',import.meta.url),'utf8');
 const extract=(a,b)=>{const i=js.indexOf(a),j=js.indexOf(b,i+a.length);assert.ok(i>=0&&j>i);return js.slice(i,j)};
-const q=new Function("const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};"+extract("function wordGeometry(","function initSignature(")+extract("function signatureLayout(","function reviewCamera(")+extract("function writingLayout(","function writingProgress(")+extract("function sceneCamera(","let camAspect=")+extract("function dockVariant(","function wordGeometry(")+"return {wordGeometry,signatureLayout,morphWordRect,cameraForDock,writingLayout,sceneCamera,dockVariant}")();
+const q=new Function("const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};"+extract("function wordGeometry(","function initSignature(")+extract("function signatureLayout(","function reviewCamera(")+extract("function writingLayout(","function writingProgress(")+extract("const FLOOR_Y=","const END=")+extract("function sceneCamera(","let camAspect=")+extract("function dockVariant(","function wordGeometry(")+"return {wordGeometry,signatureLayout,morphWordRect,cameraForDock,writingLayout,sceneCamera,dockVariant}")();
 const bounds=[{x:76,y:18,w:421,h:169},{x:70,y:185,w:612,h:152}],geo=q.wordGeometry(bounds);
 assert.equal(q.dockVariant(true,'auto'),'square-center');assert.equal(q.dockVariant(false,'auto'),'wide-left');
 for(const [w,h] of [[1000,1000],[1000,1100],[1440,900],[1920,1080],[390,844],[1920,540]])for(const variant of ['wide-left','square-center','square-left']){
