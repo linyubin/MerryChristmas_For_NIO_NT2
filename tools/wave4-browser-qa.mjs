@@ -32,7 +32,7 @@ try{
    page=await context.newPage();track(page);
    const url=new URL(base);url.searchParams.set('quality',quality);url.searchParams.set('review','1');
    await page.goto(url.href);await page.waitForFunction(()=>window.NOEL_REVIEW&&window.NOEL_DIAG);
-   const init=await diag(page);entry.initial=init;assert.equal(init.version,'2.1-beta1-w4-r2');assert.equal(init.profile,quality);assert.equal(init.renderer,quality==='safe'?'Canvas 2D':'WebGL 1');
+   const init=await diag(page);entry.initial=init;assert.equal(init.version,'2.1-beta1-w4-r3');assert.equal(init.profile,quality);assert.equal(init.renderer,quality==='safe'?'Canvas 2D':'WebGL 1');
    for(const [i,t] of checkpoints.entries()){
     const before=(await state(page)).renderSerial,st=await settle(page,t);assert.ok(st.renderSerial>before,'stale render frame');assert.equal(st.showTime,t);assert.equal(st.glErrors,0);assert.equal(st.galaxyLayers.length,4);assert.ok(st.galaxyLayers.every(v=>v>0));assert.ok(Object.values(st.festiveActual).reduce((a,b)=>a+b,0)<=st.festiveBudget.cap);
     if(t===17)assert.equal(st.festival.cues.length,2);

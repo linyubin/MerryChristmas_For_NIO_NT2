@@ -13,7 +13,7 @@ for(const [w,h] of [[1000,1100],[1440,900],[390,844]]){
  const out=draw(pts,{kind:-2,m:1,sc:2});assert.equal(out.length,5);
  for(let i=0;i<pts.length;i++){assert.ok(Math.abs(out[i][0]-(1+pts[i][0]*2/11.5/(w/h))*w/2)<1e-6);assert.ok(Math.abs(out[i][1]-(1-pts[i][1]*2/11.5)*h/2)<1e-6)}
  const [middle]=draw([[0,0,0]],{kind:2,sc:2});
- const short=Math.min(w,h),near={x:w/2-short*.20,y:h/2,age:.31};
+ const short=Math.min(w,h),near={x:w/2-short*.14,y:h/2,age:.35};
  const [shifted]=draw([[0,0,0]],{kind:2,sc:2},near);
  assert.ok(shifted[0]>middle[0]+short*.006,'the advancing crest must displace an existing particle');
  assert.equal(shifted[1],middle[1]);
