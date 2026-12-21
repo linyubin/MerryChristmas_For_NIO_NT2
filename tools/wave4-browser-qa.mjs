@@ -32,7 +32,7 @@ try{
    page=await context.newPage();track(page);
    const url=new URL(base);url.searchParams.set('quality',quality);url.searchParams.set('review','1');
    await page.goto(url.href);await page.waitForFunction(()=>window.NOEL_REVIEW&&window.NOEL_DIAG);
-   const init=await diag(page);entry.initial=init;assert.equal(init.version,'2.1-beta1-w4-r1');assert.equal(init.profile,quality);assert.equal(init.renderer,quality==='safe'?'Canvas 2D':'WebGL 1');
+   const init=await diag(page);entry.initial=init;assert.equal(init.version,'2.1-beta1-w4-r2');assert.equal(init.profile,quality);assert.equal(init.renderer,quality==='safe'?'Canvas 2D':'WebGL 1');
    for(const [i,t] of checkpoints.entries()){
     const before=(await state(page)).renderSerial,st=await settle(page,t);assert.ok(st.renderSerial>before,'stale render frame');assert.equal(st.showTime,t);assert.equal(st.glErrors,0);assert.equal(st.galaxyLayers.length,4);assert.ok(st.galaxyLayers.every(v=>v>0));assert.ok(Object.values(st.festiveActual).reduce((a,b)=>a+b,0)<=st.festiveBudget.cap);
     if(t===17)assert.equal(st.festival.cues.length,2);
@@ -68,7 +68,7 @@ try{
    // 60s native terminal activity, optional longer soak on Car-shaped case.
    if(['T01','T04'].includes(id)){
     const duration=id==='T04'?Math.max(60,Number(process.env.W4_SOAK_SECONDS||60)):60,samples=[];
-    for(let t=0;t<duration;t+=5){await natural.waitForTimeout(5000);const q=await diag(natural);assert.equal(q.showTime,30);assert.equal(q.events.length,3);assert.equal(q.glErrors,0);assert.ok(q.pools.comets<=10&&q.pools.sparks<=q.effectsBudget&&q.pools.ripples<=14);samples.push(q);}
+    for(let t=0;t<duration;t+=5){await natural.waitForTimeout(5000);const q=await diag(natural);assert.equal(q.showTime,30);assert.equal(q.events.length,3);assert.equal(q.glErrors,0);assert.ok(q.pools.comets<=10&&q.pools.sparks<=q.effectsBudget&&q.pools.ripples<=3);samples.push(q);}
     entry.soak={seconds:duration,samples};await screenshot(natural,d,'soak-terminal');
    }
    // Interactions: reveal chrome by clicking a neutral stage position; synthetic text only.
@@ -76,6 +76,9 @@ try{
    await natural.click('#replay');await natural.waitForFunction(()=>window.NOEL_DIAG?.showTime<5&&window.NOEL_DIAG?.paused===false);await natural.mouse.click(width*.15,height*.65);await natural.mouse.move(width*.12,height*.58);await natural.mouse.down();await natural.mouse.move(width*.87,height*.58);await natural.mouse.up();
    await natural.mouse.move(width*.17,height*.62);await natural.mouse.down();await natural.waitForTimeout(850);await natural.mouse.up();
    await natural.click('#wish');await natural.fill('#message','QA synthetic wish');await natural.click('#send');assert.match(await natural.locator('#toast').innerText(),/愿望已送入星河/);
+   const toastBox=await natural.locator('#toast').boundingBox();
+   assert.ok(toastBox.height<70&&toastBox.y>height*.6,'wish status must remain a compact bubble');
+   assert.equal(await natural.locator('#formPanel').isHidden(),true);
    await natural.click('#greet');await natural.fill('#name','QA');await natural.fill('#message','Synthetic greeting');await natural.click('#send');assert.match(new URL(natural.url()).hash,/message=Synthetic/);
    await natural.mouse.click(width*.08,height*.45);await natural.click('#audio');assert.equal(await natural.getAttribute('#audio','aria-pressed'),'false');
    await natural.click('#settings');await natural.selectOption('#layout','wide');if(quality!=='safe'){
