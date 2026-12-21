@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const js=readFileSync(new URL('../site/app.js',import.meta.url),'utf8');
 const extract=(a,b)=>{const i=js.indexOf(a),j=js.indexOf(b,i+a.length);assert.ok(i>=0&&j>i);return js.slice(i,j)};
-const q=new Function("const TAU=Math.PI*2,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};"+[["const FESTIVE_CAPS=","function initFestiveRibbon("],["function fireworkLane(","function drawFestiveFireworks("],["function glassResolution(","function captureGlass("],["function sceneCamera(","let camAspect="]].map(p=>extract(...p)).join('\n')+"return {festiveBudget,festivalState,festiveRibbonPoint,fireworkLane,glassCaptureGeometry,sceneCamera}")();
+const q=new Function("const TAU=Math.PI*2,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};"+[["const FLOOR_Y=","const END="],["const FESTIVE_CAPS=","function initFestiveRibbon("],["function fireworkLane(","function drawFestiveFireworks("],["function glassResolution(","function captureGlass("],["function sceneCamera(","let camAspect="]].map(p=>extract(...p)).join('\n')+"return {festiveBudget,festivalState,festiveRibbonPoint,fireworkLane,glassCaptureGeometry,sceneCamera}")();
 const budgets=['high','balanced','car','lite','safe'].map(p=>({profile:p,...q.festiveBudget(p)}));
 for(const b of budgets){assert.equal(b.ribbon+b.energy+b.fireworks+b.foreground,b.cap);assert.equal(b.ribbon%2,0);assert.equal(b.fireworks%2,0)}
 let prior=false,last=-Infinity,count=0;

@@ -23,10 +23,11 @@ context=bind(egl,"eglCreateContext",P,P,P,P,C.POINTER(I))(d,cfg,None,(I*3)(0x309
 assert surface and context and bind(egl,"eglMakeCurrent",U,P,P,P,P)(d,surface,surface,context)
 getstr=bind(gl,"glGetString",S,U)
 source=Path(__file__).resolve().parents[1].joinpath("site/app.js").read_text()
+floor_y=re.search(r"const FLOOR_Y=(-?[0-9.]+)",source).group(1)
 def shader_src(name):
     match=re.search(r"const "+name+r"=([`'])(.*?)\1;",source,re.S)
     assert match,name
-    return match.group(2).encode()
+    return match.group(2).replace("${FLOOR_Y}",floor_y).encode()
 create=bind(gl,"glCreateShader",U,U)
 set_source=bind(gl,"glShaderSource",None,U,I,C.POINTER(S),C.POINTER(I))
 compile_shader=bind(gl,"glCompileShader",None,U)
@@ -111,6 +112,8 @@ assert behind==[0,0,0,0] and front[3]>100,(behind,front)
 # Compare actual GPU point centroid against independent CPU projection for the galaxy tilt.
 import math
 parities=[]
+projection_scale=2.0
+u1(loc(particle,b"u_scale"),projection_scale)
 for angle,tilt,flat in [(0,.14,0),(.7,.9,.5),(1.2,1.45,1)]:
     x,y,z=1.2,.8,.1
     for key,value in {"kind":3,"angle":angle,"tilt":tilt,"flat":flat}.items():u1(loc(particle,("u_"+key).encode()),value)
@@ -124,8 +127,8 @@ for angle,tilt,flat in [(0,.14,0),(.7,.9,.5),(1.2,1.45,1)]:
     cx/=mass;cy/=mass
     xx=math.cos(angle)*x-math.sin(angle)*y;yy=math.sin(angle)*x+math.cos(angle)*y
     y2=math.cos(tilt)*yy-math.sin(tilt)*z;z2=math.sin(tilt)*yy+math.cos(tilt)*z
-    xx*=1-.28*flat;z2*=1-.28*flat;y2-=3.02*flat
-    dep=max(4,11.5-z2);wantx=(1+xx*3/dep/2)*64;wanty=(1+y2*3/dep)*32
+    xx*=1-.28*flat;z2*=1-.28*flat;y2+=float(floor_y)*flat
+    dep=max(4,11.5-z2);wantx=(1+xx*projection_scale/dep/2)*64;wanty=(1+y2*projection_scale/dep)*32
     deviation=math.hypot(cx-wantx,cy-wanty);assert deviation<=2,(cx,cy,wantx,wanty)
     parities.append({"angle":angle,"tilt":tilt,"flat":flat,"centroid_error_px":round(deviation,4)})
 error=bind(gl,"glGetError",U)();assert error==0,error
