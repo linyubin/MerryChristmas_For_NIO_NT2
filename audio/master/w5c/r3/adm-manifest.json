@@ -1,0 +1,197 @@
+{
+  "schema": "nt2.w5c.adm.v1",
+  "ear_version": "2.1.0",
+  "container": "BW64 / ADM (general model, NOT Dolby profile)",
+  "bed_track_count": 8,
+  "object_count": 25,
+  "track_count": 33,
+  "object_channels": [
+    {
+      "name": "violin",
+      "id": "AO_1002",
+      "track_uid": "ATU_00000009",
+      "track_index": 9,
+      "blocks": 1
+    },
+    {
+      "name": "viola",
+      "id": "AO_1003",
+      "track_uid": "ATU_0000000A",
+      "track_index": 10,
+      "blocks": 1
+    },
+    {
+      "name": "cello",
+      "id": "AO_1004",
+      "track_uid": "ATU_0000000B",
+      "track_index": 11,
+      "blocks": 1
+    },
+    {
+      "name": "bass",
+      "id": "AO_1005",
+      "track_uid": "ATU_0000000C",
+      "track_index": 12,
+      "blocks": 1
+    },
+    {
+      "name": "pizz",
+      "id": "AO_1006",
+      "track_uid": "ATU_0000000D",
+      "track_index": 13,
+      "blocks": 1
+    },
+    {
+      "name": "horn",
+      "id": "AO_1007",
+      "track_uid": "ATU_0000000E",
+      "track_index": 14,
+      "blocks": 1
+    },
+    {
+      "name": "trumpet",
+      "id": "AO_1008",
+      "track_uid": "ATU_0000000F",
+      "track_index": 15,
+      "blocks": 1
+    },
+    {
+      "name": "trombone",
+      "id": "AO_1009",
+      "track_uid": "ATU_00000010",
+      "track_index": 16,
+      "blocks": 1
+    },
+    {
+      "name": "flute",
+      "id": "AO_100A",
+      "track_uid": "ATU_00000011",
+      "track_index": 17,
+      "blocks": 1
+    },
+    {
+      "name": "oboe",
+      "id": "AO_100B",
+      "track_uid": "ATU_00000012",
+      "track_index": 18,
+      "blocks": 1
+    },
+    {
+      "name": "choir",
+      "id": "AO_100C",
+      "track_uid": "ATU_00000013",
+      "track_index": 19,
+      "blocks": 1
+    },
+    {
+      "name": "harp",
+      "id": "AO_100D",
+      "track_uid": "ATU_00000014",
+      "track_index": 20,
+      "blocks": 1
+    },
+    {
+      "name": "celesta",
+      "id": "AO_100E",
+      "track_uid": "ATU_00000015",
+      "track_index": 21,
+      "blocks": 1
+    },
+    {
+      "name": "glock",
+      "id": "AO_100F",
+      "track_uid": "ATU_00000016",
+      "track_index": 22,
+      "blocks": 990
+    },
+    {
+      "name": "tubular",
+      "id": "AO_1010",
+      "track_uid": "ATU_00000017",
+      "track_index": 23,
+      "blocks": 1
+    },
+    {
+      "name": "sleigh",
+      "id": "AO_1011",
+      "track_uid": "ATU_00000018",
+      "track_index": 24,
+      "blocks": 990
+    },
+    {
+      "name": "timpani",
+      "id": "AO_1012",
+      "track_uid": "ATU_00000019",
+      "track_index": 25,
+      "blocks": 1
+    },
+    {
+      "name": "drum",
+      "id": "AO_1013",
+      "track_uid": "ATU_0000001A",
+      "track_index": 26,
+      "blocks": 1
+    },
+    {
+      "name": "cymbal",
+      "id": "AO_1014",
+      "track_uid": "ATU_0000001B",
+      "track_index": 27,
+      "blocks": 1
+    },
+    {
+      "name": "snare",
+      "id": "AO_1015",
+      "track_uid": "ATU_0000001C",
+      "track_index": 28,
+      "blocks": 1
+    },
+    {
+      "name": "triangle",
+      "id": "AO_1016",
+      "track_uid": "ATU_0000001D",
+      "track_index": 29,
+      "blocks": 1
+    },
+    {
+      "name": "spark",
+      "id": "AO_1017",
+      "track_uid": "ATU_0000001E",
+      "track_index": 30,
+      "blocks": 990
+    },
+    {
+      "name": "swell",
+      "id": "AO_1018",
+      "track_uid": "ATU_0000001F",
+      "track_index": 31,
+      "blocks": 990
+    },
+    {
+      "name": "piano_L",
+      "id": "AO_1019",
+      "track_uid": "ATU_00000020",
+      "track_index": 32,
+      "blocks": 1
+    },
+    {
+      "name": "piano_R",
+      "id": "AO_101A",
+      "track_uid": "ATU_00000021",
+      "track_index": 33,
+      "blocks": 1
+    }
+  ],
+  "bed_id": "AO_1001",
+  "source_manifest_sha256": "131f88a2e2d9806980e5d803f4e44506d31d8359bae6e19d216885b893f633ea",
+  "files": {
+    "Starfall-Noel-W5C-R3-ADM-BWF.wav": {
+      "sha256": "211634cc42b1318b1e80b54e760f175d81091e4b55caef8021227793e81fa53a",
+      "bytes": 471568720
+    },
+    "Starfall-Noel-W5C-R3.axml": {
+      "sha256": "ac7545c8827d160e90777b8275616111fe4e029622252a102d7b19fddc9ec1e2",
+      "bytes": 1118690
+    }
+  }
+}

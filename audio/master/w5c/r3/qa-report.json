@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "container_chunks": [
+    "fmt ",
+    "chna",
+    "axml",
+    "bext",
+    "data"
+  ],
+  "duration_seconds": 99,
+  "adm_objects": 26,
+  "object_tracks": 25,
+  "moving_object_tracks": 4,
+  "bed_channels": 8,
+  "object_roles": 24,
+  "track_count": 33,
+  "chna_axml_mapping": "PASS",
+  "pcm_input_roundtrip_max_lsb": 1.0,
+  "ear_selected_rendering_items": 33,
+  "ear_render_4+7+0": "PASS",
+  "ear_render_0+2+0": "PASS",
+  "ear_channel_order": [
+    "M+030",
+    "M-030",
+    "M+000",
+    "LFE1",
+    "M+090",
+    "M-090",
+    "M+135",
+    "M-135",
+    "U+045",
+    "U-045",
+    "U+135",
+    "U-135"
+  ],
+  "wave_channel_order": [
+    "FL",
+    "FR",
+    "FC",
+    "LFE",
+    "BL",
+    "BR",
+    "SL",
+    "SR",
+    "TFL",
+    "TFR",
+    "TBL",
+    "TBR"
+  ],
+  "pcm_probe": {
+    "codec_name": "pcm_s24le",
+    "sample_rate": "48000",
+    "channels": 12,
+    "channel_layout": "7.1.4",
+    "bits_per_sample": 24,
+    "duration": "99.000000"
+  },
+  "per_channel_rms_dbfs": {
+    "FL": -25.741,
+    "FR": -26.249,
+    "FC": -28.993,
+    "LFE": -62.956,
+    "BL": -47.859,
+    "BR": -40.982,
+    "SL": -39.135,
+    "SR": -38.369,
+    "TFL": -39.96,
+    "TFR": -38.266,
+    "TBL": -39.331,
+    "TBR": -38.392
+  },
+  "per_channel_4x_peak_estimate_dbfs": {
+    "FL": -7.234,
+    "FR": -6.634,
+    "FC": -4.505,
+    "LFE": -37.699,
+    "BL": -26.587,
+    "BR": -21.297,
+    "SL": -17.955,
+    "SR": -22.625,
+    "TFL": -11.83,
+    "TFR": -9.605,
+    "TBL": -13.243,
+    "TBR": -11.546
+  },
+  "max_abs_channel_corr": 0.9228,
+  "stereo_raw_loudness": {
+    "input_i": "-21.60",
+    "input_tp": "-2.02",
+    "input_lra": "6.90"
+  },
+  "stereo_preview_gain": 0.9565742062239083,
+  "stereo_preview_loudness": {
+    "input_i": "-22.43",
+    "input_tp": "-2.64",
+    "input_lra": "6.90"
+  },
+  "transition_17_to_18_drop_db": 4.16,
+  "18_25_rms_dbfs": -24.246,
+  "file_hashes": {
+    "Starfall-Noel-W5C-R3-7.1.4-PCM.wav": "8dbec1658905771bd803720aab4e2aedf72acb01fa11a20366ec6a17a7595826",
+    "w5c-r3-stereo-preview.mp3": "fbd4269d513efc8b1e795f2fc05a261b488bac76608e29f3ea5532d69ccd6b86",
+    "Starfall-Noel-W5C-R3-ADM-BWF.wav": "211634cc42b1318b1e80b54e760f175d81091e4b55caef8021227793e81fa53a"
+  },
+  "dolby_renderer_import": "NOT_RUN",
+  "dolby_profile_conformance": "NOT_RUN",
+  "joc": "NOT_ENCODED",
+  "nt2_playback": "NOT_RUN",
+  "subjective_quality": "NOT_RUN",
+  "12ch_certified_loudness": "NOT_MEASURED"
+}

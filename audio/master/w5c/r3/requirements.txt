@@ -1,0 +1,7 @@
+ear==2.1.0
+numpy==1.26.4
+scipy==1.17.1
+lxml==4.9.4
+attrs==21.4.0
+ruamel.yaml==0.17.40
+setuptools==80.10.2
