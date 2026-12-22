@@ -1,0 +1,18 @@
+const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('node:assert/strict'),{performance}=require('node:perf_hooks');
+const base=(process.env.NT2_BASE_URL||'http://127.0.0.1:8000/').replace(/\/?$/,'/'),out=process.env.NT2_QA_OUT||'qa-output/nt2-natural';
+const baseline=process.env.NT2_BASELINE_URL;fs.mkdirSync(out,{recursive:true});
+const launch={headless:true,...(process.env.NT2_CHROMIUM?{executablePath:process.env.NT2_CHROMIUM}:{}),args:['--enable-webgl','--ignore-gpu-blocklist',...(process.env.NT2_SOFTWARE_GL==='1'?['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']:[])]};
+const cases=[...(baseline?[['baseline-balanced-stereo',baseline,'balanced','stereo']]:[]),['nt2-stereo',base,'nt2','stereo'],['nt2-silent',base,'nt2','silent'],['nt2-online',base,'nt2','online'],['nt2-auto',base,'auto','stereo']];
+(async()=>{const b=await chromium.launch(launch),result={browser:b.version(),softwareRequested:process.env.NT2_SOFTWARE_GL==='1',cases:[]};
+try{for(const [name,url,quality,audio] of cases.filter(c=>!process.env.NT2_CASES||process.env.NT2_CASES.split(',').includes(c[0]))){const r={name,errors:[],frames:[]};result.cases.push(r);const page=await b.newPage({viewport:{width:1000,height:1100},deviceScaleFactor:1.5,hasTouch:true,userAgent:'Mozilla/5.0 (Linux; Android 12; NIO NT2 Automotive) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36'});page.on('pageerror',e=>r.errors.push(String(e)));let start=performance.now();
+try{await page.goto(url+'?quality='+quality+'&review=1&audio='+(audio==='silent'?'stereo':audio),{waitUntil:'domcontentloaded'});
+if(audio==='silent')await page.evaluate(()=>{const s=document.querySelector('#vehicleAudioMode');s.value='silent';s.onchange()});
+await page.waitForFunction(()=>window.NOEL_DIAG&&!document.querySelector('#start').disabled,{},{timeout:90000});
+r.readyMs=Math.round(performance.now()-start);await page.waitForFunction(a=>NOEL_DIAG.vehicleAudio?.ready&&NOEL_DIAG.vehicleAudio.kind===a,audio,{timeout:15000});r.initial=await page.evaluate(()=>NOEL_DIAG);assert.equal(r.initial.renderer,'WebGL 1');
+if(name!=='baseline-balanced-stereo'){assert.equal(r.initial.version,'2.1-beta1-w5c-r3-nt2-layer-dev4');assert.equal(r.initial.profile,'nt2')}
+assert.equal(r.initial.vehicleAudio.kind,audio);await page.locator('#start').click();start=performance.now();
+for(const t of [5,13,17,25,30]){await page.waitForFunction(t=>window.NOEL_REVIEW.inspect().showTime>=t,t,{timeout:65000,polling:100});const frame=await page.evaluate(()=>({state:NOEL_REVIEW.inspect(),media:{time:document.querySelector('#vehicleAudio').currentTime,paused:document.querySelector('#vehicleAudio').paused,error:document.querySelector('#vehicleAudio').error?.message??null}}));r.frames.push({t,wallMs:Math.round(performance.now()-start),...frame});assert.equal(frame.state.glErrors,0);assert.equal(frame.media.error,null);if(audio==='silent')assert.equal(frame.media.paused,true);else {assert.equal(frame.media.paused,false);if(t<30)assert.ok(Math.abs(frame.media.time-frame.state.showTime)<2.5,'sync difference >2.5s');}}
+assert.equal(r.frames.at(-1).state.events.length,3);assert.deepEqual(r.errors,[]);r.status='PASS_NATURAL_FUNCTIONAL';
+}catch(e){r.status='FAIL';r.failure=String(e)}finally{await page.close();fs.writeFileSync(out+'/report.json',JSON.stringify(result,null,2));console.log(name,r.status,r.initial?.gpu,r.readyMs,r.frames.map(x=>[x.t,x.state.profile,x.state.frameIntervals.p95Ms,Math.round((x.media.time-x.state.showTime)*100)/100]),r.failure||'')}
+}}finally{await b.close()}if(result.cases.some(c=>c.status==='FAIL'))process.exitCode=1
+})().catch(e=>{console.error(e);process.exitCode=1})
