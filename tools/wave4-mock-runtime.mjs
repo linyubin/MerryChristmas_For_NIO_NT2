@@ -81,4 +81,18 @@ assert.equal(inspect().gestureCount,1,'fast swipe triggers one meteor');
 assert.equal(inspect().meteorCount,1,'fast swipe must create one meteor');
 assert.equal(inspect().pools.ripples,0,'swipe must not launch a ripple');
 assert.equal(inspect().fireCount,0,'swipe must not fire a long press');
+replay();
+const heart=Array.from({length:81},(_,i)=>{const t=i/80*Math.PI*2;return [500+16*Math.sin(t)**3*13,500-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*13]});
+stage.emit('pointerdown',{...base,clientX:heart[0][0],clientY:heart[0][1]});
+for(const [x,y] of heart.slice(1,-1)){frame(22);stage.emit('pointermove',{...base,clientX:x,clientY:y})}
+assert.equal(inspect().gestureCount,0,'heart drawing cannot classify gesture mid-stroke');assert.equal(inspect().lastGesture,'none');
+frame(22);stage.emit('pointerup',{...base,clientX:heart.at(-1)[0],clientY:heart.at(-1)[1]});
+assert.equal(inspect().heartCount,1);assert.equal(inspect().lastGesture,'heart');assert.equal(inspect().fireCount,0);
+frame(500);assert.ok(inspect().heartDrawn>0&&inspect().heartDrawn<=220);
+replay();stage.emit('pointerdown',{...base,clientX:500,clientY:800});
+frame(100);stage.emit('pointermove',{...base,clientX:502,clientY:650});
+frame(100);stage.emit('pointerup',{...base,clientX:507,clientY:280});
+assert.equal(inspect().swipeFireCount,1);assert.equal(inspect().meteorCount,1);assert.equal(inspect().fireCount,0);
+frame(900);assert.equal(inspect().fireCount,1,'rocket bursts once at the endpoint');
+frame(400);assert.equal(inspect().fireCount,1);assert.equal(inspect().pools.ripples,0);
 console.log('PASS: 22 mock checkpoints, terminal cache/ambient, timeline, pause/replay and exclusive tap/hold/drag/cancel; draw calls='+drawCalls);

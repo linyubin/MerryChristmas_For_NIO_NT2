@@ -34,3 +34,5 @@ body:not(.playing) header,body:not(.playing) footer{display:none}
 @media(prefers-reduced-motion:reduce){#personalGreeting{animation:none}}
 
 #nt2Layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+
+#quickStereo{position:fixed;z-index:5;left:50%;top:calc(50% + 42px);transform:translateX(-50%);font-size:13px;padding:9px 16px;border-radius:999px;color:#f4e2bf;background:rgba(12,10,30,.48);border:1px solid rgba(255,222,170,.24)}

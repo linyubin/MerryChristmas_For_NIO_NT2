@@ -1,0 +1,19 @@
+# NT2 Wave 5 dev5 — audio and gestures
+
+Base local dev4 b15b2e40c850e9cd3b287a85a2258acea2dbccfc. Build 2.1-beta1-w5c-r3-nt2-interactive-dev5. Exact index SHA256 343f5b690a7193f2a8516f08e82e101701bf6d3ef8a841d2c0f29ed961ecabe9. No remote changes.
+
+## Audio
+Raw 99 s x 12 x 48 kHz x 16-bit PCM = 114,048,000 bytes, unchanged. Previous 12 sequential mono Opus fetch/decode operations replaced by three bounded workers; every worker owns a distinct interleaved channel index. Conversion yields between blocks; cancellation is epoch- and AbortSignal-bound. No mid-show switching; default 7.1.4, start screen progress 0/12 through 12/12, optional immediate stereo starts explicitly and aborts pending tasks. Replay reuses the current prepared source. Browser/physical channel routing remains unknown.
+
+Actual Chromium 159/SwiftShader fresh contexts, artificial 250 ms delay per Opus request (not network bandwidth simulation), final pair 17282 ms vs 10510 ms start-to-ready, 39.2% lower, max overlapping gated requests 1 vs 3. Earlier exploratory pairs 16731/11070 and 16083/10551, intermediate final 15456/11225. Real NT2 WiFi/CPU/storage and peak memory not measured; 3 concurrent decoded mono channels consume more intermediate memory than one. Further optimization options: cache decoded PCM only if actual device quota/memory support, or validate compressed multichannel transport/segmentation and speaker routing before changing audio format.
+
+## Visual / gesture changes
+- Preserve gold/teal ribbons, add 420 violet NT2 double filament particles circling outside the tree; bounded profile-specific counts, cached static geometry. Deep-purple trail + bright lavender clusters. Real foreground particle motion retained.
+- Tap = ripple; hold >=650ms = one burst; upward straight swipe (>=~22% of short dimension, 120-240px clamp, <=1.1s) = comet launch then one outward endpoint firework; fast other swipes = meteor on release. No mid-stroke meteor during tracing. Cancelled inputs do not trigger.
+- Draw a reasonably closed heart, clockwise or counterclockwise, continuously then release. Cyclic start-position/rotation tolerant template match, min size 70px or 8.5% short screen, max duration 4.5s. A large pink/purple particle heart (about 75% of short screen) assembles, pulses, disperses in 4.2s; capped by the same interactive particle budget, shared with sparks. No persistent growth. Not a trained gesture recognizer; user hand variations still need vehicle testing.
+
+## Verification
+- Final build and source syntax + nine scripts: galaxy/cadence/festive/projection/writing/NT2 layers/24 perturbed heart shapes + freehand + 9 closed non-hearts + 4 swipe controls/mock runtime/FFmpeg real 12-channel sample positions (72 probes) and header, limited concurrency. Initial mock gesture red was scheduled timeline meteor, not gesture action; changed the oracle to gestureCount and lastGesture. Initial PCM probe red was negative zero vs integer zero; corrected oracle and final rerun passed.
+- Final actual browser at 1000x1100: fresh dev4/dev5 audio start, quick stereo cancellation with delayed requests/no stale switch; real rendered violet screenshots at t13/17/30; DOM-dispatched heart outline (recognition fixture, not touch hardware), actual Playwright mouse upward swipe, exactly one endpoint burst. Heart and burst captured at developed stage, not just first frame. No JS page errors or GL errors at checkpoints. Purple brightness was iterated from screenshots. Real NT2 gesture usability, load/wifi, framing and performance pending; don't claim 30 FPS actual.
+
+Use tools/nt2-interaction-qa.cjs with environment NT2_BASE_URL, NT2_BASELINE_URL (optional dev4 test URL with trailing slash), NT2_CHROMIUM, NT2_SOFTWARE_GL=1, NT2_QA_OUT. Candidate zip contains the complete static HTTP bundle, not a deployed URL.
