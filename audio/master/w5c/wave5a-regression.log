@@ -1,0 +1,6 @@
+PASS stereo mask=0x3 {"codec_name":"pcm_s16le","sample_rate":"48000","channels":2,"channel_layout":"stereo"} all inactive samples zero; LFE 65 Hz; other 520 Hz; peak < -18 dBFS
+PASS 5.1 mask=0x60f {"codec_name":"pcm_s16le","sample_rate":"48000","channels":6,"channel_layout":"5.1(side)"} all inactive samples zero; LFE 65 Hz; other 520 Hz; peak < -18 dBFS
+PASS 7.1 mask=0x63f {"codec_name":"pcm_s16le","sample_rate":"48000","channels":8,"channel_layout":"7.1"} all inactive samples zero; LFE 65 Hz; other 520 Hz; peak < -18 dBFS
+PASS 7.1.4 mask=0x2d63f {"codec_name":"pcm_s16le","sample_rate":"48000","channels":12,"channel_layout":"7.1.4"} all inactive samples zero; LFE 65 Hz; other 520 Hz; peak < -18 dBFS
+PASS ordinary DD+ control (FFmpeg non-JOC) {"codec_name":"eac3","codec_tag_string":"ec-3","channels":6,"side_data_list":[{}]}
+PASS syntax and PCM asset regression; physical Atmos and browser playback NOT_RUN

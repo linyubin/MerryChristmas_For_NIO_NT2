@@ -1,0 +1,22 @@
+{
+ "schema":"nt2.w5c.object-scene.v2",
+ "coordinate_system":"azimuth degrees clockwise positive right, elevation positive up",
+ "duration":99,
+ "bed":["FL","FR","FC","LFE","SL","SR","BL","BR"],
+ "roles":{
+  "violin":{"az":-34,"el":0},"viola":{"az":27,"el":0},"cello":{"az":-12,"el":0},"bass":{"az":15,"el":0},"pizz":{"az":42,"el":5},
+  "horn":{"az":-29,"el":0},"trumpet":{"az":23,"el":0},"trombone":{"az":12,"el":0},
+  "flute":{"az":64,"el":8},"oboe":{"az":-65,"el":5},
+  "choir":{"az":158,"el":14},"harp":{"az":-53,"el":7},"celesta":{"az":32,"el":10},
+  "glock":{"keys":[[0,-40,18],[5.8,-10,42],[8.8,55,55],[13,100,35],[17,25,20],[25,-25,20],[30,0,28],[46,180,40],[62,350,35],[78,540,50],[94,690,25],[99,720,15]]},
+  "tubular":{"az":-105,"el":15},
+  "sleigh":{"keys":[[0,70,12],[5.8,100,25],[13,180,30],[25,290,15],[30,360,25],[46,540,30],[62,720,25],[78,900,35],[94,1060,20],[99,1080,10]]},
+  "triangle":{"az":105,"el":32},
+  "timpani":{"az":-18,"el":0},"drum":{"az":0,"el":0},"cymbal":{"az":25,"el":4},"snare":{"az":-15,"el":0},
+  "spark":{"keys":[[0,-135,40],[5.8,-55,65],[8.8,30,70],[13,120,45],[17,180,60],[19.5,230,45],[25,300,55],[30,360,55],[62,540,65],[78,660,68],[94,720,35],[99,720,20]]},
+  "swell":{"keys":[[0,140,25],[5.8,65,45],[13,-30,50],[17,-90,55],[25,-160,45],[30,-220,45],[46,-380,50],[62,-540,60],[78,-660,65],[94,-720,40],[99,-720,10]]},
+  "piano":{"stereo":true,"az":0,"width":24,"el":0}
+ },
+ "bed_design":"7.1 direct-speaker room-return bed (not a Dolby profile bed); independent filtered and delayed source mixtures, optional LFE at 80 Hz.",
+ "notes":"23 roles collapse to mono with equal-power sum and piano retains two channels: 25 objects. This stage is not Dolby Atmos encoding."
+}
