@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "score_events": 2266,
+  "roles": 24,
+  "piano_events": 587,
+  "piano_sample_count": 14,
+  "piano_samples_used": 12,
+  "piano_max_transpose_semitones": 4,
+  "piano_layers_used": {
+    "1": 327,
+    "2": 210,
+    "3": 50
+  },
+  "brass_events_r3": 217,
+  "brass_events_r4": 16,
+  "brass_stem_rms_delta_db": -21.15,
+  "piano_vs_brass_rms_db": 27.01,
+  "stem_rms_dbfs": {
+    "ambience": -45.34,
+    "bells": -32.48,
+    "brass": -52.31,
+    "choir": -39.93,
+    "keys": -39.32,
+    "percussion": -33.26,
+    "piano": -25.3,
+    "strings": -27.99,
+    "woodwinds": -35.91
+  },
+  "rms_windows_dbfs": {
+    "brass": [
+      -51.09,
+      -378.47,
+      -378.47
+    ],
+    "piano": [
+      -26.31,
+      -25.73,
+      -23.53
+    ],
+    "strings": [
+      -30.52,
+      -31.09,
+      -28.77
+    ]
+  },
+  "stem_reconstruction_max_lsb": 4,
+  "peak_dbfs": -2.2000010304783535,
+  "mp3_loudness": {
+    "input_i": "-19.45",
+    "input_tp": "-2.34",
+    "input_lra": "8.60"
+  },
+  "music_seconds": 96,
+  "tail_seconds": 3,
+  "carol_windows_s": [
+    [
+      30,
+      46
+    ],
+    [
+      62,
+      78
+    ]
+  ],
+  "subjective_music_review": "NOT_RUN",
+  "nt2_playback_r4": "NOT_RUN",
+  "atmos": "NOT_APPLICABLE"
+}
