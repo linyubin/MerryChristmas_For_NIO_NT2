@@ -4,7 +4,7 @@ let seed=924;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294
 const profiles={high:{galaxy:48000,tree:34000,family:15000,stars:10000,rings:4200,fx:1900,pixels:3600000,dpr:1.85,fps:60},balanced:{galaxy:26000,tree:18000,family:8500,stars:5200,rings:2300,fx:960,pixels:1800000,dpr:1.35,fps:45},car:{galaxy:12000,tree:8500,family:4200,stars:2800,rings:1200,fx:560,pixels:1100000,dpr:1.12,fps:30},lite:{galaxy:7200,tree:5200,family:2800,stars:1500,rings:650,fx:320,pixels:650000,dpr:1,fps:24},safe:{galaxy:2400,tree:2400,family:1600,stars:520,rings:280,fx:220,pixels:650000,dpr:1,fps:24}};
 const params=new URLSearchParams(location.search),frag=new URLSearchParams(location.hash.slice(1));let requested=profiles[params.get('quality')]?params.get('quality'):'auto',layout=['square','wide'].includes(params.get('layout'))?params.get('layout'):'auto',active='car',gl,ctx,prog,attrs,unis,renderer='unknown',gpu='unknown',glVersion='none',webglError='',canvas=$('stage'),overlay=$('effects'),ox=overlay.getContext('2d'),W=1,H=1,A=1,dpr=1,scale=3,square=true,clock=0,showTime=0,started=false,paused=false,finished=false,last=performance.now(),lastDraw=0,perfStart=last,perfFrames=0,fps=0,badWindows=0,beat=0,mode='wish',greeting={name:(frag.get('to')||'').slice(0,24),msg:(frag.get('message')||'').slice(0,100)};
 const CUE=Object.freeze({formEnd:2.5,tiltStart:5.8,tiltEnd:8.8,treeEnd:13,decorStart:11,decorEnd:16,peak:17,gather:18,writeStart:19.5,writeEnd:25,dockStart:26.3,dockEnd:29,end:30});
-const BUILD='2.1-beta1-w4-r3';
+const BUILD='2.1-beta1-w4-r3-w5c-r3-vehicle';
 const BACKGROUND_BLEED=.04;
 const FLOOR_Y=-3.76, TREE_BASE_Y=-3.02, HOLD_MS=650, TAP_SLOP=14;
 const END=CUE.end,WRITE_START=CUE.writeStart,WRITE_END=CUE.writeEnd,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -737,7 +737,7 @@ function updateBless(t,f){}
 function once(key,at,fn){if(showTime>=at&&!events.has(key)){events.add(key);fn()}}
 function timeline(dt){
  if(!started||paused||finished)return;
- showTime=Math.min(END,showTime+dt);
+ const mt=vehicleAudio?.time();showTime=Math.min(END,mt==null?showTime+dt:Math.max(showTime,mt));
  if($('progress'))$('progress').style.width=showTime/END*100+'%';
  once('s1',1.3,()=>meteor(.08,.24,1,-.08));once('s2',CUE.tiltEnd+.3,()=>meteor(.12,.70,1,-.55));once('peak',CUE.peak,()=>{if(!reduced){const c=sceneCamera(A),p=projectPoint([0,FLOOR_Y,0],0,c.sc,0,c.y);addRipple(p[0],p[1],.55)}});
  if(showTime>=END)finished=true;
@@ -828,9 +828,9 @@ function bindPointer(){
   e.preventDefault();contextLosses++;fallback('WebGL context lost');toast('已切换兼容模式');
  });
 }
-function updateDiag(){if(!$('diag'))return;if($('actualQuality')){$('actualQuality').textContent='实际画质：'+active.toUpperCase()+' · '+renderer+(requested!==active&&requested!=='auto'?'（请求 '+requested.toUpperCase()+'）':'');$('actualQuality').classList.toggle('degraded',requested!=='auto'&&requested!==active)}let p=profiles[active];let data={version:BUILD,frameIntervals:frameStats(),renderSerial,glErrors,lastGLError,contextLosses,glassContextLosses,cue:cueAt(showTime),events:[...events],pools:{sparks:sparks.length,comets:comets.length,ripples:ripples.length,snow:snow.length},paused,finished,requestedProfile:requested,profile:active,renderer,gpu,webgl:glVersion,viewport:`${W}×${H}`,render:`${canvas.width}×${canvas.height}`,fps:Math.round(fps),layout:square?'square':'wide',galaxyParticles:p.galaxy,galaxyLayers:galaxyBudget(p.galaxy),galaxyState:galaxyState(showTime,clock,reduced),layoutPrototype,dockVariant:dockVariant(square,layoutPrototype),writingEffectsBudget:writingEffectBudget(active),wordCacheReady,festiveBudget:festiveBudget(active),festiveActual,festiveLayers,treeParticles:p.tree,effectsBudget:p.fx,decorParticles:18*decorBudget(active),occlusion:occlusionMode,glass:glassMode,glassError,brushCursor,brushPainted,snowParticles:snow.length,gestureDistance:Math.round(clamp(Math.min(W,H)*.22,120,240)),gestureSpeed:1.25,gestureCount,meteorCount,fireCount,showTime:Math.round(showTime*10)/10,audio:{mode:outputChannels>=6?'multichannel PCM':outputChannels?'stereo/mono PCM':'inactive',outputChannels,maxChannelCount:ac?.destination.maxChannelCount??null},viewportFullscreen:Boolean(document.fullscreenElement||document.webkitFullscreenElement),userAgent:navigator.userAgent,webglError};window.NOEL_DIAG=data;$('diag').textContent=JSON.stringify(data,null,2);if($('profile'))$('profile').textContent=`${active.toUpperCase()} · ${renderer} · ${fps?Math.round(fps)+' FPS':'测速中'}`}
+function updateDiag(){if(!$('diag'))return;if($('actualQuality')){$('actualQuality').textContent='实际画质：'+active.toUpperCase()+' · '+renderer+(requested!==active&&requested!=='auto'?'（请求 '+requested.toUpperCase()+'）':'');$('actualQuality').classList.toggle('degraded',requested!=='auto'&&requested!==active)}let p=profiles[active];let data={version:BUILD,frameIntervals:frameStats(),renderSerial,glErrors,lastGLError,contextLosses,glassContextLosses,cue:cueAt(showTime),events:[...events],pools:{sparks:sparks.length,comets:comets.length,ripples:ripples.length,snow:snow.length},paused,finished,requestedProfile:requested,profile:active,renderer,gpu,webgl:glVersion,viewport:`${W}×${H}`,render:`${canvas.width}×${canvas.height}`,fps:Math.round(fps),layout:square?'square':'wide',galaxyParticles:p.galaxy,galaxyLayers:galaxyBudget(p.galaxy),galaxyState:galaxyState(showTime,clock,reduced),layoutPrototype,dockVariant:dockVariant(square,layoutPrototype),writingEffectsBudget:writingEffectBudget(active),wordCacheReady,festiveBudget:festiveBudget(active),festiveActual,festiveLayers,treeParticles:p.tree,effectsBudget:p.fx,decorParticles:18*decorBudget(active),occlusion:occlusionMode,glass:glassMode,glassError,brushCursor,brushPainted,snowParticles:snow.length,gestureDistance:Math.round(clamp(Math.min(W,H)*.22,120,240)),gestureSpeed:1.25,gestureCount,meteorCount,fireCount,showTime:Math.round(showTime*10)/10,vehicleAudio:vehicleAudio?.diag()??null,audio:{mode:outputChannels>=6?'multichannel PCM':outputChannels?'stereo/mono PCM':'inactive',outputChannels,maxChannelCount:ac?.destination.maxChannelCount??null},viewportFullscreen:Boolean(document.fullscreenElement||document.webkitFullscreenElement),userAgent:navigator.userAgent,webglError};window.NOEL_DIAG=data;$('diag').textContent=JSON.stringify(data,null,2);if($('profile'))$('profile').textContent=`${active.toUpperCase()} · ${renderer} · ${fps?Math.round(fps)+' FPS':'测速中'}`}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('on'),3000)}
-function start(withMusic){started=true;paused=false;finished=false;reviewSeeking=false;resetFrameStats();last=performance.now();showTime=0;clock=0;seed=924;clearPointer();gestureCount=meteorCount=fireCount=0;events.clear();comets=[];sparks=[];ripples=[];initSnow();initOrnaments();advanceBrush(-1);$('start').hidden=true;document.body.classList.add('playing');revealChrome();$('pause').textContent='Ⅱ 暂停';if(withMusic)music(true);else if(playing&&ac){stopScheduledMusic();ac.resume().then(schedule).catch(()=>{})}updateDiag()}
+function start(withMusic){if(vehicleAudio&&!vehicleAudio.isReady())return;vehicleAudio?.reset();started=true;paused=false;finished=false;reviewSeeking=false;resetFrameStats();last=performance.now();showTime=0;clock=0;seed=924;clearPointer();gestureCount=meteorCount=fireCount=0;events.clear();comets=[];sparks=[];ripples=[];initSnow();initOrnaments();advanceBrush(-1);$('start').hidden=true;document.body.classList.add('playing');revealChrome();$('pause').textContent='Ⅱ 暂停';if(withMusic||vehicleAudio&&playing)music(true);else if(playing&&ac){stopScheduledMusic();ac.resume().then(schedule).catch(()=>{})}updateDiag()}
 let ac,analyser,master,musicTimer,nextNote=0,noteIdx=0,playing=false,bins,noise,voicesByPart,outputChannels=0;
 const musicVoices=new Set();
 const SCORE=[
@@ -944,6 +944,7 @@ function schedule(){
  }
 }
 async function music(on){
+ if(vehicleAudio)return vehicleAudio.play(on);
  try{
   if(on){
    if(!ac){
@@ -965,7 +966,65 @@ async function music(on){
   updateDiag();
  }catch{toast('浏览器暂时无法播放音乐，故事继续')}
 }
-$('start').onclick=()=>start(true);$('replay').onclick=()=>start(false);$('pause').onclick=()=>{if(!started)return;paused=!paused;clearPointer();previousDraw=null;nextDraw=0;$('pause').textContent=paused?'▶ 继续':'Ⅱ 暂停';if(ac&&playing){if(paused)ac.suspend();else ac.resume()}updateDiag()};$('audio').onclick=()=>music(!playing);$('full').onclick=async()=>{
+// W5-C R3 vehicle audition: native media element only; never route multichannel
+// audio through a Web Audio destination. Web Audio is used solely for decoding mono transport.
+function makeVehicleAudio(){
+ const media=$('vehicleAudio'), selector=$('vehicleAudioMode'), status=$('vehicleAudioStatus'), startButton=$('start');
+ if(!media||!selector||!status||!document.body.dataset?.audioRoot)return null;
+ const order=['FL','FR','FC','LFE','BL','BR','SL','SR','TFL','TFR','TBL','TBR'];
+ const rate=48000, frames=rate*99, channels=12, mask=0x2d63f;
+ const base=new URL(document.body.dataset.audioRoot,location.href);
+ let epoch=0, url=null, ready=false, actual='none', wanted=false, controller=null, detail='', sourceInfo=null;
+ const label={online:'R3 7.1.4 PCM（在线重建）',original:'R3 7.1.4 PCM（原始 WAV）',stereo:'R3 立体声对照'};
+ function report(s){detail=s;status.textContent=s;if(!started)startButton.textContent=ready?'Start · '+(actual==='silent'?'静音':actual==='stereo'?'Stereo':'7.1.4 PCM'):'准备音轨…';}
+ function sync(){playing=wanted&&ready; $('audio').textContent=playing?'♫ 音乐开':'♫ 音乐关';$('audio').setAttribute('aria-pressed',String(playing));}
+ function release(){media.pause();media.removeAttribute('src');media.load();if(url)URL.revokeObjectURL(url);url=null;}
+ function setSource(src,kind,info){release();actual=kind;sourceInfo=info;media.src=src;media.load();ready=true;startButton.disabled=false;report(label[kind]+' · 就绪');sync();}
+ function header(n){const b=new ArrayBuffer(68),v=new DataView(b),s=(i,t)=>[...t].forEach((c,j)=>v.setUint8(i+j,c.charCodeAt(0)));
+  s(0,'RIFF');v.setUint32(4,60+n,true);s(8,'WAVE');s(12,'fmt ');v.setUint32(16,40,true);v.setUint16(20,0xfffe,true);v.setUint16(22,channels,true);v.setUint32(24,rate,true);v.setUint32(28,rate*channels*2,true);v.setUint16(32,channels*2,true);v.setUint16(34,16,true);v.setUint16(36,22,true);v.setUint16(38,16,true);v.setUint32(40,mask,true);new Uint8Array(b,44,16).set([1,0,0,0,0,0,16,0,128,0,0,170,0,56,155,113]);s(60,'data');v.setUint32(64,n,true);return b;
+ }
+ async function prepare(kind,file){
+  const token=++epoch;controller?.abort();controller=new AbortController(); const signal=controller.signal;
+  wanted=false;ready=false;actual='none';sourceInfo=null;release();sync();startButton.disabled=true;
+  try{
+   if(kind==='silent'){actual='silent';ready=true;startButton.disabled=false;report('仅动画 · 静音');return;}
+   if(kind==='stereo'){setSource(new URL('stereo.mp3',base).href,kind,{channels:2,transport:'R3 stereo render MP3'});return;}
+   if(kind==='original'){
+    if(!file){report('请选择 R3 原始 7.1.4 WAV 文件');return}
+    const b=await file.slice(0,68).arrayBuffer(),v=new DataView(b);
+    if(token!==epoch)return;
+    if(b.byteLength!==68||v.getUint32(0)!==0x52494646||v.getUint32(8)!==0x57415645||v.getUint16(20,true)!==0xfffe||v.getUint16(22,true)!==12||v.getUint32(24,true)!==rate||v.getUint16(34,true)!==24||v.getUint32(40,true)!==mask||v.getUint32(64,true)!==frames*36||file.size!==68+frames*36)throw Error('并非预期的 R3 99 秒 24-bit / 12 声道 WAV 格式');
+    const src=URL.createObjectURL(file);setSource(src,kind,{channels:12,bits:24,sampleRate:rate,channelMask:'0x2d63f',transport:'local WAV; header validated'});url=src;return;
+   }
+   const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OC)throw Error('浏览器不支持音轨重建');
+   const ctx=new OC(1,1,rate),pcm=new ArrayBuffer(frames*channels*2),view=new Int16Array(pcm);
+   for(let ch=0;ch<channels;ch++){
+    report('准备 R3 7.1.4 音轨 '+(ch+1)+'/12');
+    const response=await fetch(new URL(order[ch]+'.opus',base),{signal});if(!response.ok)throw Error('音轨下载失败 '+response.status);
+    const decoded=await ctx.decodeAudioData(await response.arrayBuffer());
+    if(token!==epoch)return;
+    if(decoded.numberOfChannels!==1||decoded.sampleRate!==rate||decoded.length!==frames)throw Error('声道 '+order[ch]+' 的解码规格或长度不一致');
+    const samples=decoded.getChannelData(0);for(let i=0;i<frames;i++){const x=Math.max(-1,Math.min(1,samples[i]));view[i*channels+ch]=Math.round(x*(x<0?32768:32767));}
+   }
+   if(token!==epoch)return;
+   const src=URL.createObjectURL(new Blob([header(pcm.byteLength),pcm],{type:'audio/wav'}));
+   setSource(src,kind,{channels:12,bits:16,sampleRate:rate,channelMask:'0x2d63f',transport:'12 independent lossy Opus mono streams → native 12ch PCM WAV'});url=src;
+  }catch(e){if(token!==epoch)return;console.warn('W5-C audio preparation',e);if(kind==='online'){selector.value='stereo';await prepare('stereo');report('7.1.4 准备失败，已切换 R3 立体声：'+e.message);}else {report(e.message);startButton.disabled=true;}}
+ }
+ async function play(on){if(actual==='silent'){wanted=false;sync();return;}if(on&&!wanted&&started&&ready&&media.currentTime<showTime){try{media.currentTime=showTime}catch{}}wanted=on;sync();if(!on){media.pause();return;}if(!ready)return;if(!paused&&!document.hidden){try{await media.play();report(label[actual]+' · 播放中（物理声道未验证）');}catch(e){wanted=false;sync();report('播放未成功：'+e.message+'；请选择立体声或原始 WAV 后重播');toast('音乐播放失败，请在设置内切换音轨');}}}
+ function suspend(){if(paused||document.hidden)media.pause();else if(wanted&&ready&&!media.ended)play(true);}
+ media.addEventListener('error',()=>{if(!ready||!media.error)return;wanted=false;sync();report(label[actual]+' · 浏览器拒绝播放，请切换音轨后重播');toast('音轨播放失败，请切换立体声');});
+ media.addEventListener('ended',()=>{wanted=false;sync();report(label[actual]+' · 播放结束');});
+ selector.onchange=()=>{const kind=selector.value;$('vehicleAudioFile').hidden=kind!=='original';prepare(kind);if(started)toast('音轨切换后请点击重播');};
+ $('vehicleAudioFile').onchange=e=>{if(e.target.files[0])prepare('original',e.target.files[0]);};
+ const initial=new URLSearchParams(location.search).get('audio');if(initial==='stereo')selector.value='stereo';
+ if(location.protocol==='file:'){selector.value='original';$('vehicleAudioFile').hidden=false;}
+ prepare(selector.value);
+ return {play,suspend,reset(){if(ready&&actual!=='silent'){media.pause();try{media.currentTime=0}catch{}}},isReady:()=>ready,time:()=>actual!=='silent'&&wanted&&ready&&!media.error&&!media.ended?media.currentTime:null,diag:()=>({kind:actual,source:sourceInfo,status:detail,ready,playing:actual!=='silent'&&!media.paused,currentTime:media.currentTime,duration:Number.isFinite(media.duration)?media.duration:null,physicalOutput:'UNKNOWN',dolbyAtmosJOC:false})};
+}
+
+const vehicleAudio=makeVehicleAudio();
+$('start').onclick=()=>start(true);$('replay').onclick=()=>start(Boolean(vehicleAudio));$('pause').onclick=()=>{if(!started)return;paused=!paused;clearPointer();previousDraw=null;nextDraw=0;$('pause').textContent=paused?'▶ 继续':'Ⅱ 暂停';vehicleAudio?.suspend();if(ac&&playing){if(paused)ac.suspend();else ac.resume()}updateDiag()};$('audio').onclick=()=>music(!playing);$('full').onclick=async()=>{
  const root=document.documentElement;
  try{
   if(document.fullscreenElement||document.webkitFullscreenElement)
@@ -1020,7 +1079,7 @@ document.addEventListener('fullscreenchange',syncFullscreen);
 document.addEventListener('webkitfullscreenchange',syncFullscreen);
 window.visualViewport?.addEventListener('resize',()=>{
  if((document.documentElement?.clientWidth||innerWidth)!==W||(document.documentElement?.clientHeight||innerHeight)!==H)syncFullscreen();
-});document.addEventListener('visibilitychange',()=>{clearPointer();last=lastDraw=performance.now();resetFrameStats();if(ac&&playing){if(document.hidden||paused)ac.suspend();else ac.resume()}});try{if(requested==='safe')throw Error('manual compatibility mode');initGL()}catch(e){fallback(String(e.message||e))}
+});document.addEventListener('visibilitychange',()=>{clearPointer();last=lastDraw=performance.now();resetFrameStats();vehicleAudio?.suspend();if(ac&&playing){if(document.hidden||paused)ac.suspend();else ac.resume()}});try{if(requested==='safe')throw Error('manual compatibility mode');initGL()}catch(e){fallback(String(e.message||e))}
 if(gl)bindPointer();installChrome();initGeometry();initOcclusion();initHand();initOrnaments();applyProfile(requested);resize();loadGlassBackground();
 // Explicitly opt-in review controls for deterministic screenshots and visual QA.
 // Review frames exclude historical stochastic transient events (natural playback is a separate gate).
