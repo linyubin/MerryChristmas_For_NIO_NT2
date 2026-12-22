@@ -1,0 +1,688 @@
+{
+  "schema": "nt2.w5c.object-master.v2",
+  "sample_rate": 48000,
+  "frames": 4752000,
+  "tracks": 33,
+  "bed_tracks": [
+    "FL",
+    "FR",
+    "FC",
+    "LFE",
+    "SL",
+    "SR",
+    "BL",
+    "BR"
+  ],
+  "objects": [
+    {
+      "name": "violin",
+      "role": "violin",
+      "track_index": 9,
+      "keys": [
+        [
+          0,
+          -34,
+          0
+        ],
+        [
+          99,
+          -34,
+          0
+        ]
+      ],
+      "source_sha256": "e56632656f847b832827a2b09aca0061193470cf6da3e1bdf5e6d1441bb410cb"
+    },
+    {
+      "name": "viola",
+      "role": "viola",
+      "track_index": 10,
+      "keys": [
+        [
+          0,
+          27,
+          0
+        ],
+        [
+          99,
+          27,
+          0
+        ]
+      ],
+      "source_sha256": "33cbe1d5181375a78a0c37fa7e3c451bcae8de5c44de10608e9e2301708b3ac1"
+    },
+    {
+      "name": "cello",
+      "role": "cello",
+      "track_index": 11,
+      "keys": [
+        [
+          0,
+          -12,
+          0
+        ],
+        [
+          99,
+          -12,
+          0
+        ]
+      ],
+      "source_sha256": "bf09c3e8087ed9390e1e2118b1403987579a95a14ab132d8e42ea216b0002758"
+    },
+    {
+      "name": "bass",
+      "role": "bass",
+      "track_index": 12,
+      "keys": [
+        [
+          0,
+          15,
+          0
+        ],
+        [
+          99,
+          15,
+          0
+        ]
+      ],
+      "source_sha256": "4dfa997144fd8fe0168df3645912a47f38dbfc63d4cf15bc26358f9deb6d036d"
+    },
+    {
+      "name": "pizz",
+      "role": "pizz",
+      "track_index": 13,
+      "keys": [
+        [
+          0,
+          42,
+          5
+        ],
+        [
+          99,
+          42,
+          5
+        ]
+      ],
+      "source_sha256": "93843c05acfb9032eea7d8481d086d302daa48655c811273b3e184974b78da28"
+    },
+    {
+      "name": "horn",
+      "role": "horn",
+      "track_index": 14,
+      "keys": [
+        [
+          0,
+          -29,
+          0
+        ],
+        [
+          99,
+          -29,
+          0
+        ]
+      ],
+      "source_sha256": "fa8cbca4eef2502e31310849d81dc25dde445bc5d6c30b98998ffbf77407d3d9"
+    },
+    {
+      "name": "trumpet",
+      "role": "trumpet",
+      "track_index": 15,
+      "keys": [
+        [
+          0,
+          23,
+          0
+        ],
+        [
+          99,
+          23,
+          0
+        ]
+      ],
+      "source_sha256": "50e29a77d182bd36c534b72bd078e7fb20d1f6b70b928cc116717053f4d99d81"
+    },
+    {
+      "name": "trombone",
+      "role": "trombone",
+      "track_index": 16,
+      "keys": [
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          99,
+          12,
+          0
+        ]
+      ],
+      "source_sha256": "d5c38cb0d734e0fbbcbb5d9e763ad0a2e9b1a9b8b64c5a9e24243cf8fa47c927"
+    },
+    {
+      "name": "flute",
+      "role": "flute",
+      "track_index": 17,
+      "keys": [
+        [
+          0,
+          64,
+          8
+        ],
+        [
+          99,
+          64,
+          8
+        ]
+      ],
+      "source_sha256": "5e4fd98cee3f0fab37c689d21e4acd9fbaf88bb43f8cdbf1bcc7ccb2f303b50a"
+    },
+    {
+      "name": "oboe",
+      "role": "oboe",
+      "track_index": 18,
+      "keys": [
+        [
+          0,
+          -65,
+          5
+        ],
+        [
+          99,
+          -65,
+          5
+        ]
+      ],
+      "source_sha256": "59b0d9c4b7cedda3cc9dbf3980cbaf2cd292be2cf522690dde6f01c89ae745af"
+    },
+    {
+      "name": "choir",
+      "role": "choir",
+      "track_index": 19,
+      "keys": [
+        [
+          0,
+          158,
+          14
+        ],
+        [
+          99,
+          158,
+          14
+        ]
+      ],
+      "source_sha256": "680f7a7db3e340f5070fb48d9e5ac819f1c267bc51f68d194556251a250fd147"
+    },
+    {
+      "name": "harp",
+      "role": "harp",
+      "track_index": 20,
+      "keys": [
+        [
+          0,
+          -53,
+          7
+        ],
+        [
+          99,
+          -53,
+          7
+        ]
+      ],
+      "source_sha256": "bdcdcca77966a5856b25d11bcef22fe173f47af2f6e5fe6a6257b8e0f1834ec1"
+    },
+    {
+      "name": "celesta",
+      "role": "celesta",
+      "track_index": 21,
+      "keys": [
+        [
+          0,
+          32,
+          10
+        ],
+        [
+          99,
+          32,
+          10
+        ]
+      ],
+      "source_sha256": "3a0b2698e43097e3af294603dfb5088f7d699541582af8bdd6018b5f11357525"
+    },
+    {
+      "name": "glock",
+      "role": "glock",
+      "track_index": 22,
+      "keys": [
+        [
+          0,
+          -40,
+          18
+        ],
+        [
+          5.8,
+          -10,
+          42
+        ],
+        [
+          8.8,
+          55,
+          55
+        ],
+        [
+          13,
+          100,
+          35
+        ],
+        [
+          17,
+          25,
+          20
+        ],
+        [
+          25,
+          -25,
+          20
+        ],
+        [
+          30,
+          0,
+          28
+        ],
+        [
+          46,
+          180,
+          40
+        ],
+        [
+          62,
+          350,
+          35
+        ],
+        [
+          78,
+          540,
+          50
+        ],
+        [
+          94,
+          690,
+          25
+        ],
+        [
+          99,
+          720,
+          15
+        ]
+      ],
+      "source_sha256": "9bc413bd637f5197606cd5d518d9303441f766937120e3a694860643e5658c39"
+    },
+    {
+      "name": "tubular",
+      "role": "tubular",
+      "track_index": 23,
+      "keys": [
+        [
+          0,
+          -105,
+          15
+        ],
+        [
+          99,
+          -105,
+          15
+        ]
+      ],
+      "source_sha256": "2869f1aa8af17fdad8b0c5159ed04cb002d180a7618b18e02b3164bbd7102008"
+    },
+    {
+      "name": "sleigh",
+      "role": "sleigh",
+      "track_index": 24,
+      "keys": [
+        [
+          0,
+          70,
+          12
+        ],
+        [
+          5.8,
+          100,
+          25
+        ],
+        [
+          13,
+          180,
+          30
+        ],
+        [
+          25,
+          290,
+          15
+        ],
+        [
+          30,
+          360,
+          25
+        ],
+        [
+          46,
+          540,
+          30
+        ],
+        [
+          62,
+          720,
+          25
+        ],
+        [
+          78,
+          900,
+          35
+        ],
+        [
+          94,
+          1060,
+          20
+        ],
+        [
+          99,
+          1080,
+          10
+        ]
+      ],
+      "source_sha256": "eab8d983b98325844b3a12161cbc17456bb685f79156a74ec2c8a8b0222a87c0"
+    },
+    {
+      "name": "timpani",
+      "role": "timpani",
+      "track_index": 25,
+      "keys": [
+        [
+          0,
+          -18,
+          0
+        ],
+        [
+          99,
+          -18,
+          0
+        ]
+      ],
+      "source_sha256": "bc840dcfcd52d107914f40d22417a0a6334d8f4ef8a864959e53ab90c4a747c3"
+    },
+    {
+      "name": "drum",
+      "role": "drum",
+      "track_index": 26,
+      "keys": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          99,
+          0,
+          0
+        ]
+      ],
+      "source_sha256": "39f22ccaf4758dd5d52c43d52dfc1185b1cb56f702c697862deda3b5103566a6"
+    },
+    {
+      "name": "cymbal",
+      "role": "cymbal",
+      "track_index": 27,
+      "keys": [
+        [
+          0,
+          25,
+          4
+        ],
+        [
+          99,
+          25,
+          4
+        ]
+      ],
+      "source_sha256": "ec75df211fb9246150c88f413ca866ba1dcb1d7e2759b27cc275699054129b12"
+    },
+    {
+      "name": "snare",
+      "role": "snare",
+      "track_index": 28,
+      "keys": [
+        [
+          0,
+          -15,
+          0
+        ],
+        [
+          99,
+          -15,
+          0
+        ]
+      ],
+      "source_sha256": "6999dff2d98928d8df0f55cb908386c04259d1b2b1f6581d98085b08239cc242"
+    },
+    {
+      "name": "triangle",
+      "role": "triangle",
+      "track_index": 29,
+      "keys": [
+        [
+          0,
+          105,
+          32
+        ],
+        [
+          99,
+          105,
+          32
+        ]
+      ],
+      "source_sha256": "8232ba03966a6bc21b693c00ba9bca2c826d29e3aa28d4aabe7c61e13d82b87f"
+    },
+    {
+      "name": "spark",
+      "role": "spark",
+      "track_index": 30,
+      "keys": [
+        [
+          0,
+          -135,
+          40
+        ],
+        [
+          5.8,
+          -55,
+          65
+        ],
+        [
+          8.8,
+          30,
+          70
+        ],
+        [
+          13,
+          120,
+          45
+        ],
+        [
+          17,
+          180,
+          60
+        ],
+        [
+          19.5,
+          230,
+          45
+        ],
+        [
+          25,
+          300,
+          55
+        ],
+        [
+          30,
+          360,
+          55
+        ],
+        [
+          62,
+          540,
+          65
+        ],
+        [
+          78,
+          660,
+          68
+        ],
+        [
+          94,
+          720,
+          35
+        ],
+        [
+          99,
+          720,
+          20
+        ]
+      ],
+      "source_sha256": "4772f5f605a4fc82469c0c8061140a8c871192e4c3afa3be0830c54c277c5900"
+    },
+    {
+      "name": "swell",
+      "role": "swell",
+      "track_index": 31,
+      "keys": [
+        [
+          0,
+          140,
+          25
+        ],
+        [
+          5.8,
+          65,
+          45
+        ],
+        [
+          13,
+          -30,
+          50
+        ],
+        [
+          17,
+          -90,
+          55
+        ],
+        [
+          25,
+          -160,
+          45
+        ],
+        [
+          30,
+          -220,
+          45
+        ],
+        [
+          46,
+          -380,
+          50
+        ],
+        [
+          62,
+          -540,
+          60
+        ],
+        [
+          78,
+          -660,
+          65
+        ],
+        [
+          94,
+          -720,
+          40
+        ],
+        [
+          99,
+          -720,
+          10
+        ]
+      ],
+      "source_sha256": "2b1609d307ce45cfc3cb75fec841c53d3f7639df10702b328ca42fa86dfea243"
+    },
+    {
+      "name": "piano_L",
+      "role": "piano",
+      "track_index": 32,
+      "keys": [
+        [
+          0,
+          -24,
+          0
+        ],
+        [
+          99,
+          -24,
+          0
+        ]
+      ],
+      "source_sha256": "04057932a4dd23f24ffe45a02201ed11f22ad437b397adb4a73dfa15317a5b45"
+    },
+    {
+      "name": "piano_R",
+      "role": "piano",
+      "track_index": 33,
+      "keys": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          99,
+          24,
+          0
+        ]
+      ],
+      "source_sha256": "04057932a4dd23f24ffe45a02201ed11f22ad437b397adb4a73dfa15317a5b45"
+    }
+  ],
+  "source_manifest_sha256": "c18ce504c6caac7377729282c46b2ad6c661b532dd503ed07f7a7abb349c111c",
+  "scene_sha256": "13fab644b5747f759ca28c158d61de83bfe6854c1429b93971c9b20dba6a68f1",
+  "r4_source_master_sha256": "c8de92fff9c7e1c5755ad055187fc5978b8f8ca9bd8a8071f7f8b7b9d0c55cdb",
+  "shared_gain": 0.8055220668046781,
+  "fold_gain": 0.8258672054089956,
+  "files": {
+    "tracks.npy": {
+      "sha256": "45e6b9173d8381c1c3c8047a6b1420387dc0590e25eb55fca415ce1c75304949",
+      "bytes": 627264128
+    },
+    "Starfall-Noel-W5C-R2-7.1.4-PCM.wav": {
+      "sha256": "7a4d8ba59ba18f69f518afa1b917952b171c9dd832f839ac5d23837b60e61ef2",
+      "bytes": 171072068
+    },
+    "w5c-r2-fold.wav": {
+      "sha256": "5f49b2cd7d50b3e56ec8a57001749f6239eaa027b07de4ffe48799ba01a5b112",
+      "bytes": 28512044
+    },
+    "w5c-r2-fold.mp3": {
+      "sha256": "4ebc1109c78494eefa8eb545cf7ed028bd2e31e02a3ea2b89a8cfa668688de5f",
+      "bytes": 1981004
+    }
+  },
+  "stereo_loudness": {
+    "input_i": "-21.97",
+    "input_tp": "-2.43",
+    "input_lra": "6.80",
+    "input_thresh": "-32.02",
+    "output_i": "-22.95",
+    "output_tp": "-3.32",
+    "output_lra": "5.10",
+    "output_thresh": "-32.98",
+    "normalization_type": "dynamic",
+    "target_offset": "-1.05"
+  }
+}
