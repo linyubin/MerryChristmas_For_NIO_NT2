@@ -8,6 +8,7 @@ for(const [name,src,tag] of [['CSS',css,'style'],['heart',heart,'script'],['app'
 let root=inject(html,'<link href="style.css" rel="stylesheet"/>','<style>'+css.trimEnd()+'</style>');
 root=inject(root,'<script src="heart.js"></script>','<script>'+heart+'</script>');
 root=inject(root,'<script src="app.js"></script>','<script>'+app+'</script>');
+root=inject(root,'data-audio-root="../audio/w5c-r3/"','data-audio-root="audio/w5c-r3/"');
 const out=new URL('../index.html',import.meta.url);
 if(process.argv.includes('--check'))assert.equal(await readFile(out,'utf8'),root,'standalone is stale');
 else await writeFile(out,root);

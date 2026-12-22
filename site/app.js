@@ -4,7 +4,8 @@ let seed=924;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294
 const profiles={high:{galaxy:48000,tree:34000,family:15000,stars:10000,rings:4200,fx:1900,pixels:3600000,dpr:1.85,fps:60},balanced:{galaxy:26000,tree:18000,family:8500,stars:5200,rings:2300,fx:960,pixels:1800000,dpr:1.35,fps:45},car:{galaxy:12000,tree:8500,family:4200,stars:2800,rings:1200,fx:560,pixels:1100000,dpr:1.12,fps:30},lite:{galaxy:7200,tree:5200,family:2800,stars:1500,rings:650,fx:320,pixels:650000,dpr:1,fps:24},safe:{galaxy:2400,tree:2400,family:1600,stars:520,rings:280,fx:220,pixels:650000,dpr:1,fps:24}};
 const params=new URLSearchParams(location.search),frag=new URLSearchParams(location.hash.slice(1));let requested=profiles[params.get('quality')]?params.get('quality'):'auto',layout=['square','wide'].includes(params.get('layout'))?params.get('layout'):'auto',active='car',gl,ctx,prog,attrs,unis,renderer='unknown',gpu='unknown',glVersion='none',webglError='',canvas=$('stage'),overlay=$('effects'),ox=overlay.getContext('2d'),W=1,H=1,A=1,dpr=1,scale=3,square=true,clock=0,showTime=0,started=false,paused=false,finished=false,last=performance.now(),lastDraw=0,perfStart=last,perfFrames=0,fps=0,badWindows=0,beat=0,mode='wish',greeting={name:(frag.get('to')||'').slice(0,24),msg:(frag.get('message')||'').slice(0,100)};
 const CUE=Object.freeze({formEnd:2.5,tiltStart:5.8,tiltEnd:8.8,treeEnd:13,decorStart:11,decorEnd:16,peak:17,gather:18,writeStart:19.5,writeEnd:25,dockStart:26.3,dockEnd:29,end:30});
-const BUILD='2.1-beta1-w4-r2';
+const BUILD='2.1-beta1-w4-r3-w5c-r3-vehicle';
+const BACKGROUND_BLEED=.04;
 const FLOOR_Y=-3.76, TREE_BASE_Y=-3.02, HOLD_MS=650, TAP_SLOP=14;
 const END=CUE.end,WRITE_START=CUE.writeStart,WRITE_END=CUE.writeEnd,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('quality').value=requested;$('layout').value=layout;
@@ -19,7 +20,7 @@ function cueAt(t){return t>=CUE.end?'terminal':t>=CUE.dockEnd?'terminal-entry':t
 const pointer={id:null,down:false,x:0,y:0,sx:0,sy:0,start:0,held:false,dragged:false,fired:false,force:0,history:[]};let gestureCount=0,meteorCount=0,fireCount=0,comets=[],sparks=[],snow=[],ripples=[],ornaments=[],events=new Set(),toastTimer;
 const RIPPLE_LIMIT=3, rippleField=new Float32Array(RIPPLE_LIMIT*4), warpedPoint=[0,0];
 let rippleWidth=0;
-const VS=`attribute vec3 a_pos,a_alt,a_color;attribute vec2 a_meta;uniform float u_time,u_angle,u_aspect,u_scale,u_dpr,u_beat,u_kind,u_force,u_alpha,u_morph,u_size,u_tilt,u_flat;uniform mediump float u_depthPass;uniform vec2 u_offset,u_pointer;uniform vec4 u_waves[3];uniform float u_waveWidth,u_spiral;varying mediump vec3 v_color;varying mediump float v_alpha;
+const VS=`attribute vec3 a_pos,a_alt,a_color;attribute vec2 a_meta;uniform float u_time,u_angle,u_aspect,u_scale,u_dpr,u_beat,u_kind,u_force,u_alpha,u_morph,u_size,u_tilt,u_flat;uniform mediump float u_depthPass;uniform vec2 u_offset,u_pointer;uniform vec4 u_waves[3];uniform float u_waveWidth,u_spiral,u_giftMotion;varying mediump vec3 v_color;varying mediump float v_alpha;
 vec2 waveShift(vec2 p,vec4 w){
  if(w.w==0.)return vec2(0.);
  vec2 d=p-w.xy;
@@ -33,7 +34,12 @@ void main(){float morph=u_morph;float reveal=1.,angle=u_angle;
   reveal=smoothstep(0.,.34,morph);
   angle-=u_spiral*(1.-morph)*(6.55+2.5*h);
  }
- vec3 p=mix(a_pos,a_alt,morph);float c=cos(angle),s=sin(angle);if(u_kind>2.5){p.xy=mat2(c,s,-s,c)*p.xy;float ct=cos(u_tilt),st=sin(u_tilt);p.yz=mat2(ct,st,-st,ct)*p.yz;p.xz*=mix(1.,.72,u_flat);p.y+=${FLOOR_Y}*u_flat;}else if(u_kind<.5){p.xz=mat2(c,-s,s,c)*p.xz;p.y+=sin(u_time*1.2+a_meta.y*51.)*.008*(1.-u_depthPass);}else if(u_kind<1.5){p.x+=sin(u_time*.13+a_meta.y*33.)*.12;p.y+=cos(u_time*.1+a_meta.y*27.)*.07;}float dep=max(4.,11.5-p.z);vec2 clip=vec2(p.x*u_scale/dep/u_aspect,p.y*u_scale/dep)+u_offset;vec2 v=(u_pointer-clip)*vec2(u_aspect,1.);float f=exp(-dot(v,v)*23.)*u_force;clip+=vec2(v.x/u_aspect,v.y)*f*.34;
+ vec3 p=mix(a_pos,a_alt,morph);float c=cos(angle),s=sin(angle);if(u_kind>2.5&&u_kind<3.5){p.xy=mat2(c,s,-s,c)*p.xy;float ct=cos(u_tilt),st=sin(u_tilt);p.yz=mat2(ct,st,-st,ct)*p.yz;p.xz*=mix(1.,.72,u_flat);p.y+=${FLOOR_Y}*u_flat;}else if(u_kind<.5){p.xz=mat2(c,-s,s,c)*p.xz;p.y+=sin(u_time*1.2+a_meta.y*51.)*.008*(1.-u_depthPass);}else if(u_kind<1.5){p.x+=sin(u_time*.13+a_meta.y*33.)*.12;p.y+=cos(u_time*.1+a_meta.y*27.)*.07;}float dep=max(4.,11.5-p.z);vec2 clip=vec2(p.x*u_scale/dep/u_aspect,p.y*u_scale/dep)+u_offset;if(u_kind>3.5&&u_giftMotion>0.){
+  float phase=a_meta.y*6.2831853,speed=.51+.23*a_meta.y;
+  clip+=u_giftMotion*vec2((.70*sin(u_time*speed+phase)+.30*sin(u_time*speed*1.53-phase))/u_aspect,
+       .72*sin(u_time*speed*.84+phase*1.71)+.28*cos(u_time*speed*1.38-phase));
+ }
+ vec2 v=(u_pointer-clip)*vec2(u_aspect,1.);float f=exp(-dot(v,v)*23.)*u_force;clip+=vec2(v.x/u_aspect,v.y)*f*.34;
  if(u_waveWidth>0.){
   vec2 pos=clip*vec2(u_aspect,1.);
   vec2 shift=waveShift(pos,u_waves[0])+waveShift(pos,u_waves[1])+waveShift(pos,u_waves[2]);
@@ -42,10 +48,17 @@ void main(){float morph=u_morph;float reveal=1.,angle=u_angle;
  gl_Position=vec4(clip*dep,(44./36.)*dep-320./36.,dep);float tw=.83+.17*sin(u_time*(1.+a_meta.y*2.)+a_meta.y*67.);gl_PointSize=clamp(a_meta.x*u_dpr*u_size*(11.5/dep)*(1.18+u_beat*.13),.9,36.);float facing=u_kind<-.5&&u_kind> -1.5?mix(.17,1.,smoothstep(-.22,.28,p.z)):1.;float flow=(u_kind< -1.1&&u_kind> -1.4)?mix(.38,1.,.5+.5*sin(p.y*4.2-u_time*2.7)):1.;v_alpha=u_alpha*tw*facing*reveal*flow;v_color=a_color*(u_kind<.5?mix(.74,1.,smoothstep(-2.8,2.8,p.z)):1.);}`;
 const FS=`precision mediump float;varying mediump vec3 v_color;varying mediump float v_alpha;uniform mediump float u_depthPass;void main(){if(u_depthPass>.5){gl_FragColor=vec4(0.);return;}float r=length(gl_PointCoord-.5)*2.;float a=(.86*exp(-r*r*7.5)+.27*exp(-r*r*2.6))*(1.-smoothstep(.76,1.,r));gl_FragColor=vec4(v_color,a*v_alpha);}`;
 function shader(type,src){let sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
-function initGL(){gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:true,premultipliedAlpha:true,powerPreference:requested==='high'?'high-performance':'low-power'});if(!gl)throw Error('WebGL unavailable');let ext=gl.getExtension('WEBGL_debug_renderer_info');gpu=gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER);glVersion=gl.getParameter(gl.VERSION);prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);attrs=['a_pos','a_alt','a_color','a_meta'].map(n=>gl.getAttribLocation(prog,n));unis={};for(let k of ['time','angle','aspect','scale','dpr','beat','kind','force','alpha','morph','size','tilt','flat','depthPass','offset','pointer','waveWidth','spiral'])unis[k]=gl.getUniformLocation(prog,'u_'+k);unis.waves=gl.getUniformLocation(prog,'u_waves[0]');gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.uniform1f(unis.depthPass,0);renderer='WebGL 1';}
+function initGL(){gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:true,premultipliedAlpha:true,powerPreference:requested==='high'?'high-performance':'low-power'});if(!gl)throw Error('WebGL unavailable');let ext=gl.getExtension('WEBGL_debug_renderer_info');gpu=gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER);glVersion=gl.getParameter(gl.VERSION);prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);attrs=['a_pos','a_alt','a_color','a_meta'].map(n=>gl.getAttribLocation(prog,n));unis={};for(let k of ['time','angle','aspect','scale','dpr','beat','kind','force','alpha','morph','size','tilt','flat','depthPass','offset','pointer','waveWidth','spiral','giftMotion'])unis[k]=gl.getUniformLocation(prog,'u_'+k);unis.waves=gl.getUniformLocation(prog,'u_waves[0]');gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.uniform1f(unis.depthPass,0);renderer='WebGL 1';}
 function fallback(reason){webglError=reason;gl=null;resetFrameStats();clearPointer();occlusionProxy=null;occlusionMode='attenuation';const c=canvas.cloneNode();canvas.replaceWith(c);canvas=c;ctx=canvas.getContext('2d');renderer='Canvas 2D';active='safe';sparks.length=Math.min(sparks.length,profiles.safe.fx);$('quality').value='safe';bindPointer();resize();if(requested!=='safe')toast('WebGL 初始化失败，实际运行：Canvas 兼容模式')}
-function detect(){if(!gl)return 'safe';let ua=navigator.userAgent||'',near=innerWidth/innerHeight>.72&&innerWidth/innerHeight<1.25,touch=navigator.maxTouchPoints>0,coarse=matchMedia('(pointer: coarse)').matches;if(/NIO|Banyan|Automotive|SA8155|Adreno\s*\(?6[34]0|SwiftShader|llvmpipe|software/i.test(ua+' '+gpu)||near&&(touch||coarse)||/Android/i.test(ua)&&touch)return 'car';if(/Mobile|iPhone|iPad|Android/i.test(ua)||coarse)return 'balanced';return 'high'}
-function resize(){W=Math.max(1,innerWidth);H=Math.max(1,innerHeight);A=W/H;square=layout==='square'||layout==='auto'&&A<1.28;document.body.classList.toggle('square',square);let p=profiles[active];dpr=Math.min(devicePixelRatio||1,p.dpr,Math.sqrt(p.pixels/(W*H)));canvas.width=Math.max(1,Math.round(W*dpr));canvas.height=Math.max(1,Math.round(H*dpr));overlay.width=canvas.width;overlay.height=canvas.height;if(gl)gl.viewport(0,0,canvas.width,canvas.height);scale=Math.min(3.05,A*3.65);initSnow();initGiftGeometry();updateDiag()}
+function detect(){
+ if(!gl)return 'safe';
+ const ua=navigator.userAgent||'',near=W/H>.72&&W/H<1.25,touch=navigator.maxTouchPoints>0,coarse=matchMedia('(pointer: coarse)').matches;
+ if(/NIO|Banyan|Automotive|SA8155|Adreno\s*\(?6[34]0/i.test(ua+' '+gpu))return 'balanced';
+ if(/SwiftShader|llvmpipe|software/i.test(gpu))return 'car';
+ if(near&&(touch||coarse)||/Mobile|iPhone|iPad|Android/i.test(ua)||coarse)return 'balanced';
+ return 'high';
+}
+function resize(){W=Math.max(1,document.documentElement?.clientWidth||innerWidth);H=Math.max(1,document.documentElement?.clientHeight||innerHeight);A=W/H;square=layout==='square'||layout==='auto'&&A<1.28;document.body.classList.toggle('square',square);let p=profiles[active];dpr=Math.min(devicePixelRatio||1,p.dpr,Math.sqrt(p.pixels/(W*H)));canvas.width=Math.max(1,Math.round(W*dpr));canvas.height=Math.max(1,Math.round(H*dpr));overlay.width=canvas.width;overlay.height=canvas.height;if(gl)gl.viewport(0,0,canvas.width,canvas.height);scale=Math.min(3.05,A*3.65);initSnow();initGiftGeometry();updateDiag()}
 function applyProfile(q){requested=q;if(q==='safe'&&gl)fallback('manual compatibility mode');active=gl?(q==='auto'?detect():q):'safe';badWindows=0;sparks.length=Math.min(sparks.length,profiles[active].fx);resetFrameStats();resize()}
 function batch(n){return {n,pos:new Float32Array(n*3),alt:new Float32Array(n*3),color:new Float32Array(n*3),meta:new Float32Array(n*2),buffers:null,sprites:[]}}
 function set(b,i,p,c,s,alt=p){b.pos.set(p,i*3);b.alt.set(alt,i*3);b.color.set(c,i*3);b.meta.set([s,rnd()],i*2)}
@@ -192,7 +205,7 @@ function draw(b,n,{kind=0,angle=0,sc=scale,x=0,y=0,alpha=1,m=0,size=1,tilt=.4,fl
  }
  if(!ctx)return;
  const c=Math.cos(angle),s=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
- const pixelW=canvas.width,pixelH=canvas.height,time=reduced?0:clock,isTree=kind< -1.5;
+ const pixelW=canvas.width,pixelH=canvas.height,time=reduced?0:clock,isTree=kind< -1.5,giftMotion=kind===4&&!reduced?giftMotionAmplitude():0;
  for(let i=0;i<n;i++){
   const k=i*3,j=i*2,height01=clamp((b.alt[k+1]+3.02)/6.02,0,1);
   const local=isTree?ease((m-height01*.44)/.56):m,reveal=isTree?ease(local/.34):1;
@@ -215,6 +228,11 @@ function draw(b,n,{kind=0,angle=0,sc=scale,x=0,y=0,alpha=1,m=0,size=1,tilt=.4,fl
   }
   const depth=Math.max(4,11.5-pz);
   let clipX=px*sc/depth/A+x,clipY=py*sc/depth+y;
+  if(giftMotion){
+   const p=b.meta[j+1],phase=p*TAU,speed=.51+.23*p,amp=giftMotion;
+   clipX+=amp*(.70*Math.sin(time*speed+phase)+.30*Math.sin(time*speed*1.53-phase))/A;
+   clipY+=amp*(.72*Math.sin(time*speed*.84+phase*1.71)+.28*Math.cos(time*speed*1.38-phase));
+  }
   const dx=(pointer.x-clipX)*A,dy=pointer.y-clipY,pull=Math.exp(-(dx*dx+dy*dy)*23)*pointer.force*.34;
   clipX+=dx/A*pull;clipY+=dy*pull;
   if(rippleWidth){
@@ -293,42 +311,67 @@ function drawFestiveForeground(state,budget,ambient){
  for(let i=0;i<budget.foreground;i++){const u=((i*.754877666+ambient*(.010+.002*(i%5)))%1+1)%1,x=((i*.61803398875)%1)*W+Math.sin(ambient*.18+i)*short*.025,y=u*H,edge=clamp(Math.abs(x/W-.5)*3,0,1),a=state.envelope*(.12+.16*edge)*(1-.5*state.focus)*Math.sin(Math.PI*u);festiveDot(i%7===0?'gold':'ice',x,y,2.5+(i%9===0?short*.009:short*.002),a)}
  ox.restore();return budget.foreground;
 }
-const GIFT_COLORS=[[1,.40,.52],[.36,1,.80],[1,.77,.40],[.80,.56,1]];
+const GIFT_COLORS=[[1,.48,.56],[.44,1,.79],[1,.78,.40],[.81,.62,1]];
+// Anchors reserve the upper right text lane and leave space around the tree crown.
 const GIFT_SLOTS=[
- [.25,.85,.066,0],[.36,.91,.048,2],[.64,.91,.049,3],[.75,.86,.066,1],
- [.09,.63,.052,1],[.90,.67,.057,0],[.19,.75,.046,3],[.82,.78,.047,2],
- [.13,.29,.041,2],[.87,.27,.040,3],[.055,.82,.039,0],[.945,.86,.041,1]
+ [.25,.85,.066,0,'parcel'],[.36,.91,.047,2,'bell'],[.64,.91,.048,3,'parcel'],[.75,.86,.066,1,'parcel'],
+ [.10,.61,.055,0,'cane'],[.89,.67,.058,2,'bell'],[.18,.73,.045,2,'star'],[.83,.77,.045,1,'parcel'],
+ [.13,.28,.049,2,'star'],[.87,.25,.041,3,'snow'],[.063,.82,.040,3,'snow'],[.935,.86,.045,0,'cane']
 ];
 const giftCloud=batch(GIFT_SLOTS.length*230);
 let giftSlots=GIFT_SLOTS.length;
+function giftMotionAmplitude(){return .021*Math.min(W,H)*2/H}
+function sampleParcel(j,u,v,side){
+ const face=j%12,edge=Math.floor(j/12)%4,bow=face===0||face===7;
+ let a=u-.5,b=v-.5,z=.5,light=1,ribbon=Math.abs(a)<.10||Math.abs(b-.22)<.045;
+ if(face>=1&&face<=3){a=side*.5;z=u-.5;light=.66;ribbon=Math.abs(z)<.09}
+ else if(face===4||face===5){b=.5;z=v-.5;light=1.14;ribbon=Math.abs(a)<.09||Math.abs(z)<.09}
+ else if(face===6){a=edge<2?(edge?-.5:.5):a;b=edge<2?b:(edge===2?-.5:.5);light=1.42}
+ if(bow){
+  const theta=u*TAU,loop=face===0?1:-1;
+  a=loop*(.21-.20*Math.cos(theta));b=.60+.16*Math.sin(theta);z=.02;ribbon=true;light=1.48;
+ }
+ return [a-side*.32*z,b*.88-z*.26,z,light,ribbon,bow?1.32:1];
+}
+function sampleGift(shape,j,u,v,side){
+ if(shape==='parcel')return sampleParcel(j,u,v,side);
+ if(shape==='cane'){
+  const along=u*1.6,r=.26,t=clamp((along-.80)/.80,0,1)*Math.PI,thick=(v-.5)*.15;
+  const a=along<.8?-.18+thick:.08-(r+thick)*Math.cos(t);
+  const b=along<.8?-.54+along:.26+(r+thick)*Math.sin(t);
+  return [a,b,(v-.5)*.14,1,Math.floor(along*10)%2===0,1.10];
+ }
+ if(shape==='bell'){
+  const rim=j%7===0,clapper=j%7===1,h=rim?-.37:clapper?-.49-v*.085:lerp(-.37,.47,u);
+  const r=clapper?.085:.075+.39*((.47-h)/.84)**2,angle=v*TAU;
+  return [r*Math.cos(angle),h,r*.72*Math.sin(angle),.68+.38*(.5+.5*Math.sin(angle)),rim||clapper,1.08];
+ }
+ if(shape==='star'){
+  const arm=j%5,t=v,phase=TAU*arm/5+Math.PI/2,z=(u-.5)*.22;
+  const a=(j%3===0?1:Math.sqrt(u))*lerp(.53*Math.cos(phase),.22*Math.cos(phase+Math.PI/5),t);
+  const b=(j%3===0?1:Math.sqrt(u))*lerp(.53*Math.sin(phase),.22*Math.sin(phase+Math.PI/5),t);
+  return [j%2?-a:a,b,z,1,j%3===0,1.12];
+ }
+ const arm=j%6,angle=TAU*arm/6,r=.08+.44*u,hook=j%3?(v-.5)*.27*Math.sin(u*Math.PI):0;
+ return [r*Math.cos(angle)-hook*Math.sin(angle),r*Math.sin(angle)+hook*Math.cos(angle),(v-.5)*.12,.92,j%5===0,1];
+}
 function initGiftGeometry(){
  giftSlots=A<.67?8:GIFT_SLOTS.length;
- const narrow=giftSlots===8,short=Math.min(W,H);
+ const short=Math.min(W,H);
  for(let j=0;j<230;j++)for(let i=0;i<giftSlots;i++){
-  let [x,y,size,palette]=GIFT_SLOTS[i];
-  if(narrow&&i<4)y-=.12;
-  const side=x<.5?1:-1,u=(.23+j*.61803398875+i*.071)%1,v=(.47+j*.754877666+i*.113)%1;
-  const face=j%12,edge=Math.floor(j/12)%4,bow=face===0||face===7;
-  let a=u-.5,b=v-.5,z=.5,light=1,ribbon=Math.abs(a)<.10||Math.abs(b-.22)<.045;
-  if(face===1||face===2||face===3){a=side*.5;z=u-.5;light=.66;ribbon=Math.abs(z)<.09}
-  else if(face===4||face===5){b=.5;z=v-.5;light=1.14;ribbon=Math.abs(a)<.09||Math.abs(z)<.09}
-  else if(face===6){
-   a=edge<2?(edge?-.5:.5):a;b=edge<2?b:(edge===2?-.5:.5);
-   light=1.42;
-  }
-  if(bow){
-   const theta=u*TAU,loop=face===0?1:-1;
-   a=loop*(.21-.20*Math.cos(theta));b=.60+.16*Math.sin(theta);
-   z=.02;ribbon=true;light=1.48;
-  }
-  const dx=(a-side*.32*z)*size*short,dy=(-b*.88+z*.26)*size*short,depth=.44*z,dep=11.5-depth;
-  const px=((2*x-1)*W+2*dx)*dep/H,py=(1-2*y-2*dy/H)*dep;
-  const c=(ribbon?[1,.85,.46]:GIFT_COLORS[palette]).map(k=>clamp(k*light*(.70+.30*u),0,1));
-  const k=j*giftSlots+i,offset=size*short*2*dep/H;
+  let [x,y,size,palette,shape]=GIFT_SLOTS[i];
+  if(giftSlots===8&&i<4)y-=.11;
+  const phase=(.17+i*.61803398875)%1,u=(.23+j*.61803398875+i*.071)%1,v=(.47+j*.754877666+i*.113)%1;
+  const [a,b,z,light,ribbon,pointSize]=sampleGift(shape,j,u,v,x<.5?1:-1);
+  const depth=.44*z,dep=11.5-depth,offset=size*short*2*dep/H;
+  const px=(2*x-1)*W*dep/H+a*offset,py=(1-2*y)*dep+b*offset;
+  const accent=shape==='cane'?[1,.96,.84]:[1,.85,.46];
+  const c=(ribbon?accent:GIFT_COLORS[palette]).map(k=>clamp(k*light*(.73+.27*u),0,1));
+  const k=j*giftSlots+i;
   giftCloud.pos.set([px+Math.cos(j*2.399)*offset*(.16+.53*v),py+Math.sin(j*2.399)*offset*(.16+.53*v),depth],k*3);
   giftCloud.alt.set([px,py,depth],k*3);
   giftCloud.color.set(c,k*3);
-  giftCloud.meta.set([(.94+.65*v)*(bow?1.32:1),u],k*2);
+  giftCloud.meta.set([(.94+.65*v)*pointSize,phase],k*2);
  }
  giftCloud.sprites.length=0;
  upload(giftCloud);
@@ -336,7 +379,7 @@ function initGiftGeometry(){
 function drawParticleGifts(t,focus){
  const fade=ease((t-12.1)/3.0);
  const density=({high:230,balanced:204,car:180,lite:130,safe:108})[active];
- draw(giftCloud,giftSlots*density,{kind:2,sc:1,alpha:fade*(.98-.31*focus),m:reduced?1:fade,size:2.18});
+ draw(giftCloud,giftSlots*density,{kind:4,sc:1,alpha:fade*(.92-.31*focus),m:reduced?1:fade,size:2.18});
 }
 function drawHolidayLights(t,cam,angle,ambient,focus){
  if(!festiveLayers.ribbon)return;
@@ -428,7 +471,7 @@ function captureGlass(x,y,w,h){
  if(glassSample.width!==tw||glassSample.height!==th){glassSample.width=tw;glassSample.height=th}
  const sx=sw/w,sy=sh/h;glass2D.setTransform(1,0,0,1,0,0);glass2D.fillStyle='#060a14';glass2D.fillRect(0,0,tw,th);glass2D.setTransform(sx,0,0,sy,pad-x*sx,pad-y*sy);
  loadGlassBackground();
- if(nebulaImage&&nebulaImage.complete&&nebulaImage.naturalWidth){const z=Math.max(W/nebulaImage.naturalWidth,H/nebulaImage.naturalHeight),iw=nebulaImage.naturalWidth*z,ih=nebulaImage.naturalHeight*z;glass2D.globalAlpha=.44;glass2D.drawImage(nebulaImage,(W-iw)/2,(H-ih)/2,iw,ih);glass2D.globalAlpha=1}
+ if(nebulaImage&&nebulaImage.complete&&nebulaImage.naturalWidth){const bleed=1+2*BACKGROUND_BLEED,z=bleed*Math.max(W/nebulaImage.naturalWidth,H/nebulaImage.naturalHeight),iw=nebulaImage.naturalWidth*z,ih=nebulaImage.naturalHeight*z;glass2D.globalAlpha=.44;glass2D.drawImage(nebulaImage,(W-iw)/2+bleed*W*nebulaX/100,(H-ih)/2+bleed*H*nebulaY/100,iw,ih);glass2D.globalAlpha=1}
  glass2D.drawImage(canvas,0,0,W,H);glass2D.drawImage(overlay,0,0,W,H);glass2D.setTransform(1,0,0,1,0,0);return g;
 }
 
@@ -457,16 +500,16 @@ function addRipple(x,y,power=1){
  if(ripples.length>RIPPLE_LIMIT)ripples.shift();
 }
 function updateParticleRipples(){
- const duration=reduced?.42:1.18,short=Math.min(W,H)*2/H;
+ const duration=reduced?.36:.72,short=Math.min(W,H)*2/H;
  ripples=ripples.filter(r=>clock-r.start<duration);
- rippleWidth=ripples.length?short*(reduced?.03:.064):0;
+ rippleWidth=ripples.length?short*(reduced?.022:.040):0;
  rippleField.fill(0);
  for(const [i,r] of ripples.entries()){
   const q=clamp((clock-r.start)/duration,0,1),k=i*4;
   rippleField[k]=(2*r.x-1)*A;
   rippleField[k+1]=1-2*r.y;
-  rippleField[k+2]=short*(reduced?.048:lerp(.014,.83,q));
-  rippleField[k+3]=short*r.power*(reduced?.006:.036)*(1-q)**1.12;
+  rippleField[k+2]=short*(reduced?.042:lerp(.014,.31,q));
+  rippleField[k+3]=short*r.power*(reduced?.004:.021)*(1-q)**1.12;
  }
 }
 function applyParticleWave(x,y,out){
@@ -694,18 +737,19 @@ function updateBless(t,f){}
 function once(key,at,fn){if(showTime>=at&&!events.has(key)){events.add(key);fn()}}
 function timeline(dt){
  if(!started||paused||finished)return;
- showTime=Math.min(END,showTime+dt);
+ const mt=vehicleAudio?.time();showTime=Math.min(END,mt==null?showTime+dt:Math.max(showTime,mt));
  if($('progress'))$('progress').style.width=showTime/END*100+'%';
  once('s1',1.3,()=>meteor(.08,.24,1,-.08));once('s2',CUE.tiltEnd+.3,()=>meteor(.12,.70,1,-.55));once('peak',CUE.peak,()=>{if(!reduced){const c=sceneCamera(A),p=projectPoint([0,FLOOR_Y,0],0,c.sc,0,c.y);addRipple(p[0],p[1],.55)}});
  if(showTime>=END)finished=true;
 }
+let nebulaX=0,nebulaY=0;
 function render(now){let dt=Math.max(0,(now-last)/1000);last=now;if(document.hidden){requestAnimationFrame(render);return}if(!paused){clock+=dt;timeline(dt);triggerHold(now);if(playing&&analyser){analyser.getByteFrequencyData(bins);let n=0;for(let i=1;i<15;i++)n+=bins[i];beat+=(n/14/255-beat)*.13}else beat*=.95}let p=profiles[active];if(Number.isFinite(lastDraw)&&nextDraw&&now+1<nextDraw){requestAnimationFrame(render);return}
  let rd=paused||!Number.isFinite(lastDraw)?0:Math.min(.12,Math.max(0,(now-lastDraw)/1000));nextDraw=drawDeadline(now,Number.isFinite(lastDraw)?nextDraw:0,p.fps);lastDraw=now;let t=started?showTime:0,s=stage(t);
  const flatten=started?s.flatten:0,treeAlpha=started?s.tree*(1-.35*s.focus):0,ornAlpha=started?s.orn*(1-.42*s.focus):0,gAlpha=started?s.galaxy:.84,camera=reviewCamera(cachedCamera(A),t),treeX=0,treeSc=camera.sc,treeY=camera.y,angle=reduced?0:clock*.075,gd=$('galaxyDust'),g=galaxyState(started?t:CUE.formEnd,clock,reduced),gcam=galaxyCamera(g,A,camera),fest=festivalState(t,clock,reduced),fb=festiveBudget(active),rb=started?festiveRibbonOpts(fest,camera,angle,fb):null;
- document.body.style.setProperty('--scene-dim',String(lerp(.76,.48,flatten)));gd.style.opacity='0';document.body.style.setProperty('--nebula-drift-x',(reduced?0:Math.sin(clock*.034)*1.2)+'%');document.body.style.setProperty('--nebula-drift-y',(reduced?0:Math.cos(clock*.027)*.9)+'%');
+ document.body.style.setProperty('--scene-dim',String(lerp(.76,.48,flatten)));gd.style.opacity='0';nebulaX=reduced?0:Math.sin(clock*.034)*1.2;nebulaY=reduced?0:Math.cos(clock*.027)*.9;document.body.style.setProperty('--nebula-drift-x',nebulaX+'%');document.body.style.setProperty('--nebula-drift-y',nebulaY+'%');
 
 updateParticleRipples();
-if(gl){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4fv(unis.waves,rippleField);for(let [k,v] of Object.entries({time:reduced?0:clock,aspect:A,dpr,beat,force:reduced?0:pointer.force,waveWidth:rippleWidth,spiral:reduced?0:1}))gl.uniform1f(unis[k],v);gl.uniform2f(unis.pointer,pointer.x,pointer.y)}else if(ctx){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.globalCompositeOperation='lighter'}
+if(gl){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4fv(unis.waves,rippleField);for(let [k,v] of Object.entries({time:reduced?0:clock,aspect:A,dpr,beat,force:reduced?0:pointer.force,waveWidth:rippleWidth,spiral:reduced?0:1,giftMotion:reduced?0:giftMotionAmplitude()}))gl.uniform1f(unis[k],v);gl.uniform2f(unis.pointer,pointer.x,pointer.y)}else if(ctx){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.globalCompositeOperation='lighter'}
 draw(stars,p.stars,{kind:1,sc:scale*1.65,alpha:lerp(.55,.32,flatten),size:.92});
  drawGalaxy(g,gcam,p);
  draw(rings,p.rings,{angle:clock*.05,sc:treeSc,x:treeX,y:treeY,alpha:treeAlpha*.08,size:.85});
@@ -764,7 +808,6 @@ function bindPointer(){
   if(!pointer.fired&&dist>=threshold&&recent>=1.25&&avg>=.92){
    pointer.fired=true;
    gestureCount++;
-   addRipple(e.clientX,e.clientY,1.4);
    meteor((pointer.sx+dx*.18)/W,(pointer.sy+dy*.18)/H,dx,dy);
   }
  });
@@ -785,14 +828,215 @@ function bindPointer(){
   e.preventDefault();contextLosses++;fallback('WebGL context lost');toast('已切换兼容模式');
  });
 }
-function updateDiag(){if(!$('diag'))return;if($('actualQuality')){$('actualQuality').textContent='实际画质：'+active.toUpperCase()+' · '+renderer+(requested!==active&&requested!=='auto'?'（请求 '+requested.toUpperCase()+'）':'');$('actualQuality').classList.toggle('degraded',requested!=='auto'&&requested!==active)}let p=profiles[active];let data={version:BUILD,frameIntervals:frameStats(),renderSerial,glErrors,lastGLError,contextLosses,glassContextLosses,cue:cueAt(showTime),events:[...events],pools:{sparks:sparks.length,comets:comets.length,ripples:ripples.length,snow:snow.length},paused,finished,requestedProfile:requested,profile:active,renderer,gpu,webgl:glVersion,viewport:`${W}×${H}`,render:`${canvas.width}×${canvas.height}`,fps:Math.round(fps),layout:square?'square':'wide',galaxyParticles:p.galaxy,galaxyLayers:galaxyBudget(p.galaxy),galaxyState:galaxyState(showTime,clock,reduced),layoutPrototype,dockVariant:dockVariant(square,layoutPrototype),writingEffectsBudget:writingEffectBudget(active),wordCacheReady,festiveBudget:festiveBudget(active),festiveActual,festiveLayers,treeParticles:p.tree,effectsBudget:p.fx,decorParticles:18*decorBudget(active),occlusion:occlusionMode,glass:glassMode,glassError,brushCursor,brushPainted,snowParticles:snow.length,gestureDistance:Math.round(clamp(Math.min(W,H)*.22,120,240)),gestureSpeed:1.25,gestureCount,meteorCount,fireCount,showTime:Math.round(showTime*10)/10,userAgent:navigator.userAgent,webglError};window.NOEL_DIAG=data;$('diag').textContent=JSON.stringify(data,null,2);if($('profile'))$('profile').textContent=`${active.toUpperCase()} · ${renderer} · ${fps?Math.round(fps)+' FPS':'测速中'}`}
+function updateDiag(){if(!$('diag'))return;if($('actualQuality')){$('actualQuality').textContent='实际画质：'+active.toUpperCase()+' · '+renderer+(requested!==active&&requested!=='auto'?'（请求 '+requested.toUpperCase()+'）':'');$('actualQuality').classList.toggle('degraded',requested!=='auto'&&requested!==active)}let p=profiles[active];let data={version:BUILD,frameIntervals:frameStats(),renderSerial,glErrors,lastGLError,contextLosses,glassContextLosses,cue:cueAt(showTime),events:[...events],pools:{sparks:sparks.length,comets:comets.length,ripples:ripples.length,snow:snow.length},paused,finished,requestedProfile:requested,profile:active,renderer,gpu,webgl:glVersion,viewport:`${W}×${H}`,render:`${canvas.width}×${canvas.height}`,fps:Math.round(fps),layout:square?'square':'wide',galaxyParticles:p.galaxy,galaxyLayers:galaxyBudget(p.galaxy),galaxyState:galaxyState(showTime,clock,reduced),layoutPrototype,dockVariant:dockVariant(square,layoutPrototype),writingEffectsBudget:writingEffectBudget(active),wordCacheReady,festiveBudget:festiveBudget(active),festiveActual,festiveLayers,treeParticles:p.tree,effectsBudget:p.fx,decorParticles:18*decorBudget(active),occlusion:occlusionMode,glass:glassMode,glassError,brushCursor,brushPainted,snowParticles:snow.length,gestureDistance:Math.round(clamp(Math.min(W,H)*.22,120,240)),gestureSpeed:1.25,gestureCount,meteorCount,fireCount,showTime:Math.round(showTime*10)/10,vehicleAudio:vehicleAudio?.diag()??null,audio:{mode:outputChannels>=6?'multichannel PCM':outputChannels?'stereo/mono PCM':'inactive',outputChannels,maxChannelCount:ac?.destination.maxChannelCount??null},viewportFullscreen:Boolean(document.fullscreenElement||document.webkitFullscreenElement),userAgent:navigator.userAgent,webglError};window.NOEL_DIAG=data;$('diag').textContent=JSON.stringify(data,null,2);if($('profile'))$('profile').textContent=`${active.toUpperCase()} · ${renderer} · ${fps?Math.round(fps)+' FPS':'测速中'}`}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('on'),3000)}
-function start(withMusic){started=true;paused=false;finished=false;reviewSeeking=false;resetFrameStats();last=performance.now();showTime=0;clock=0;seed=924;clearPointer();gestureCount=meteorCount=fireCount=0;events.clear();comets=[];sparks=[];ripples=[];initSnow();initOrnaments();advanceBrush(-1);$('start').hidden=true;document.body.classList.add('playing');revealChrome();$('pause').textContent='Ⅱ 暂停';if(withMusic)music(true);else if(playing&&ac)ac.resume();updateDiag()}
-let ac,analyser,master,musicTimer,nextNote=0,noteIdx=0,playing=false,bins;const chords=[[48,55,60,64,67],[45,52,57,60,64],[41,48,53,57,60],[43,50,55,59,62]],melody=[72,76,79,76,74,72,67,69,72,77,81,77,74,71,74,67,76,79,84,79,76,72,69,72,77,81,84,81,79,74,71,67];
-function tone(midi,t,dur,amp,type='sine'){let o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=440*2**((midi-69)/12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(master);o.start(t);o.stop(t+dur+.02)}
-function schedule(){if(!playing||ac.state!=='running')return;if(nextNote<ac.currentTime-.3)nextNote=ac.currentTime+.03;while(nextNote<ac.currentTime+.20){let step=noteIdx%32,ch=chords[Math.floor(step/8)],energy=showTime>14&&showTime<17?1.15:.85;tone(melody[step],nextNote,1.45,.052*energy);tone(ch[step%5]+12,nextNote+.04,1,.021,'triangle');if(step%4===0){tone(ch[0],nextNote,2.4,.064);for(let k=1;k<ch.length;k++)tone(ch[k],nextNote+k*.03,2,.018*energy)}nextNote+=.42;noteIdx++}}
-async function music(on){try{if(on){if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Web Audio unavailable');ac=new AC();master=ac.createGain();analyser=ac.createAnalyser();analyser.fftSize=256;bins=new Uint8Array(analyser.frequencyBinCount);master.connect(analyser).connect(ac.destination)}await ac.resume();if(playing)return;playing=true;master.gain.setTargetAtTime(.40,ac.currentTime,.08);nextNote=ac.currentTime+.04;noteIdx=0;schedule();musicTimer=setInterval(schedule,80)}else{playing=false;clearInterval(musicTimer);if(master)master.gain.setTargetAtTime(.0001,ac.currentTime,.08)}$('audio').textContent=playing?'♫ 音乐开':'♫ 音乐关';$('audio').setAttribute('aria-pressed',String(playing))}catch(e){toast('浏览器暂时无法播放音乐，故事继续')}}
-$('start').onclick=()=>start(true);$('replay').onclick=()=>start(false);$('pause').onclick=()=>{if(!started)return;paused=!paused;clearPointer();previousDraw=null;nextDraw=0;$('pause').textContent=paused?'▶ 继续':'Ⅱ 暂停';if(ac&&playing){if(paused)ac.suspend();else ac.resume()}updateDiag()};$('audio').onclick=()=>music(!playing);$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else toast('浏览器不支持网页全屏')}catch{toast('浏览器不允许网页全屏')}};$('settings').onclick=()=>{$('panel').hidden=!$('panel').hidden;$('formPanel').hidden=true;updateDiag()};$('closePanel').onclick=()=>$('panel').hidden=true;$('quality').onchange=e=>{let q=e.target.value;if(!gl&&q!=='safe'){let u=new URL(location.href);if(q==='auto')u.searchParams.delete('quality');else u.searchParams.set('quality',q);location.href=u.href;return}applyProfile(q)};$('layout').onchange=e=>{layout=e.target.value;resize()};$('copyDiag').onclick=async()=>{try{await navigator.clipboard.writeText($('diag').textContent);toast('诊断信息已复制')}catch{toast('请截图诊断面板')}};
+function start(withMusic){if(vehicleAudio&&!vehicleAudio.isReady())return;vehicleAudio?.reset();started=true;paused=false;finished=false;reviewSeeking=false;resetFrameStats();last=performance.now();showTime=0;clock=0;seed=924;clearPointer();gestureCount=meteorCount=fireCount=0;events.clear();comets=[];sparks=[];ripples=[];initSnow();initOrnaments();advanceBrush(-1);$('start').hidden=true;document.body.classList.add('playing');revealChrome();$('pause').textContent='Ⅱ 暂停';if(withMusic||vehicleAudio&&playing)music(true);else if(playing&&ac){stopScheduledMusic();ac.resume().then(schedule).catch(()=>{})}updateDiag()}
+let ac,analyser,master,musicTimer,nextNote=0,noteIdx=0,playing=false,bins,noise,voicesByPart,outputChannels=0;
+const musicVoices=new Set();
+const SCORE=[
+ {chord:[48,55,60,64,67],notes:[72,0,76,79,84,0,79,76]},
+ {chord:[43,55,59,62,67],notes:[74,0,79,83,86,0,83,79]},
+ {chord:[45,52,57,60,64],notes:[81,0,84,79,76,0,79,81]},
+ {chord:[41,53,57,60,65],notes:[84,0,81,77,81,0,79,77]},
+ {chord:[48,55,60,64,67],notes:[88,0,84,79,84,0,88,91]},
+ {chord:[41,53,57,60,65],notes:[89,0,84,81,84,0,81,77]},
+ {chord:[43,50,55,59,65],notes:[79,0,83,86,89,0,86,83]},
+ {chord:[48,55,60,64,67],notes:[84,0,79,76,84,0,0,79]}
+];
+const MUSIC_STEP=60/120/2;
+function chooseOutputChannels(maximum){return maximum>=8?8:maximum>=6?6:maximum===1?1:2}
+function initMusicGraph(){
+ const reported=ac.destination.maxChannelCount;
+ outputChannels=chooseOutputChannels(reported);
+ try{ac.destination.channelCount=outputChannels}
+ catch{outputChannels=ac.destination.channelCount}
+ master=ac.createGain();master.gain.value=.0001;
+ analyser=ac.createAnalyser();analyser.fftSize=256;bins=new Uint8Array(analyser.frequencyBinCount);
+ master.connect(analyser).connect(ac.destination);
+ const merger=ac.createChannelMerger(outputChannels);
+ merger.connect(master);
+ const multichannel=outputChannels>=6;
+ // Web Audio's first six speaker slots are L, R, C, LFE, SL and SR.
+ // Rear sends are used only when the destination exposes two further channels.
+ const sends={
+  lead:multichannel?[[0,.66],[1,.66],[2,.34]]:[[0,.88],[1,.69]],
+  bells:multichannel?[[0,.50],[1,.44],[4,.63],[5,.71],...(outputChannels===8?[[6,.31],[7,.37]]:[])]:[[0,.62],[1,.89]],
+  strings:multichannel?[[0,.75],[1,.75],[4,.52],[5,.52]]:[[0,.85],[1,.85]],
+  brass:multichannel?[[0,.68],[1,.68],[2,.58]]:[[0,.88],[1,.80]],
+  bass:multichannel?[[0,.59],[1,.59],[2,.21]]:[[0,.72],[1,.72]],
+  drums:multichannel?[[0,.58],[1,.63],[4,.27],[5,.35]]:[[0,.69],[1,.78]],
+  low:multichannel?[[3,.51]]:[]
+ };
+ voicesByPart={};
+ for(const [part,route] of Object.entries(sends)){
+  const bus=ac.createGain();
+  bus.channelCount=1;bus.channelCountMode='explicit';
+  voicesByPart[part]=bus;
+  for(const [channel,level] of (outputChannels===1&&route.length?[[0,.84]]:route)){
+   const send=ac.createGain();send.gain.value=level;
+   bus.connect(send);send.connect(merger,0,channel);
+  }
+ }
+ noise=ac.createBuffer(1,Math.round(ac.sampleRate*.19),ac.sampleRate);
+ const samples=noise.getChannelData(0);
+ let state=79087;
+ for(let i=0;i<samples.length;i++){
+  state=(Math.imul(state,1664525)+1013904223)>>>0;
+  samples[i]=(state/4294967296*2-1)*(1-i/samples.length)**2;
+ }
+}
+function playVoice(source,part,t,duration,level,attack){
+ const envelope=ac.createGain();
+ envelope.gain.setValueAtTime(.0001,t);
+ envelope.gain.exponentialRampToValueAtTime(level,t+attack);
+ envelope.gain.exponentialRampToValueAtTime(Math.max(.0001,level*.58),t+attack+(duration-attack)*.36);
+ envelope.gain.exponentialRampToValueAtTime(.0001,t+duration);
+ source.connect(envelope).connect(voicesByPart[part]);
+ musicVoices.add(source);
+ source.onended=()=>musicVoices.delete(source);
+ source.start(t);source.stop(t+duration+.01);
+}
+function tone(midi,t,duration,level,part,type,attack=.025,detune=0){
+ const source=ac.createOscillator();
+ source.type=type;source.frequency.value=440*2**((midi-69)/12);source.detune.value=detune;
+ playVoice(source,part,t,duration,level,attack);
+}
+function percussion(t,energy,accent){
+ const kick=ac.createOscillator();kick.frequency.setValueAtTime(96,t);kick.frequency.exponentialRampToValueAtTime(42,t+.19);
+ playVoice(kick,'drums',t,.30,.095*energy,.012);
+ if(outputChannels>=6){
+  const sub=ac.createOscillator();sub.frequency.value=46;playVoice(sub,'low',t,.29,.12*energy,.016);
+ }
+ if(accent){
+  const shimmer=ac.createBufferSource();shimmer.buffer=noise;
+  playVoice(shimmer,'drums',t,.18,.045*energy,.008);
+ }
+}
+function stopScheduledMusic(){
+ for(const voice of musicVoices){try{voice.stop()}catch{}}
+ musicVoices.clear();
+ nextNote=ac.currentTime+.05;noteIdx=0;
+}
+function schedule(){
+ if(!playing||ac.state!=='running')return;
+ if(nextNote<ac.currentTime-.25)nextNote=ac.currentTime+.035;
+ while(nextNote<ac.currentTime+.15){
+  const bar=Math.floor(noteIdx/8)%SCORE.length,step=noteIdx%8,{chord,notes}=SCORE[bar],t=nextNote;
+  const energy=.60+.35*ease((showTime-4)/10)+.21*ease((showTime-13)/4);
+  if(notes[step]){
+   tone(notes[step],t,.59,.052*energy,'lead','triangle',.025);
+   tone(notes[step]+12,t+.026,.55,.018*energy,'bells','sine',.008);
+   tone(notes[step]+19,t+.031,.27,.009*energy,'bells','sine',.008);
+  }
+  if(step===0||step===4){
+   tone(chord[step===0?0:1],t,.63,.074*energy,'bass','triangle',.036);
+   if(showTime>=4)percussion(t,energy,step===4);
+  }
+  if(step===0){
+   for(const note of chord.slice(1))tone(note,t,1.92,.024*energy,'strings','triangle',.16,note%2?7:-7);
+  }
+  if((step===0||step===6)&&showTime>=8){
+   tone(chord[4],t,.59,.036*energy,'brass','sawtooth',.045);
+   tone(chord[3],t+.012,.53,.029*energy,'brass','triangle',.045);
+  }
+  if(step%2===1)tone(chord[2+step%3]+12,t,.21,.019*energy,'bells','sine',.008);
+  nextNote+=MUSIC_STEP;noteIdx++;
+ }
+}
+async function music(on){
+ if(vehicleAudio)return vehicleAudio.play(on);
+ try{
+  if(on){
+   if(!ac){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)throw Error('Web Audio unavailable');
+    ac=new AC();initMusicGraph();
+   }
+   if(!paused&&!document.hidden)await ac.resume();
+   if(!playing){
+    playing=true;stopScheduledMusic();master.gain.setTargetAtTime(.66,ac.currentTime,.075);
+    schedule();musicTimer=setInterval(schedule,55);
+   }
+  }else{
+   playing=false;clearInterval(musicTimer);
+   if(master)master.gain.setTargetAtTime(.0001,ac.currentTime,.06);
+  }
+  $('audio').textContent=playing?'♫ 音乐开':'♫ 音乐关';
+  $('audio').setAttribute('aria-pressed',String(playing));
+  updateDiag();
+ }catch{toast('浏览器暂时无法播放音乐，故事继续')}
+}
+// W5-C R3 vehicle audition: native media element only; never route multichannel
+// audio through a Web Audio destination. Web Audio is used solely for decoding mono transport.
+function makeVehicleAudio(){
+ const media=$('vehicleAudio'), selector=$('vehicleAudioMode'), status=$('vehicleAudioStatus'), startButton=$('start');
+ if(!media||!selector||!status||!document.body.dataset?.audioRoot)return null;
+ const order=['FL','FR','FC','LFE','BL','BR','SL','SR','TFL','TFR','TBL','TBR'];
+ const rate=48000, frames=rate*99, channels=12, mask=0x2d63f;
+ const base=new URL(document.body.dataset.audioRoot,location.href);
+ let epoch=0, url=null, ready=false, actual='none', wanted=false, controller=null, detail='', sourceInfo=null;
+ const label={online:'R3 7.1.4 PCM（在线重建）',original:'R3 7.1.4 PCM（原始 WAV）',stereo:'R3 立体声对照'};
+ function report(s){detail=s;status.textContent=s;if(!started)startButton.textContent=ready?'Start · '+(actual==='silent'?'静音':actual==='stereo'?'Stereo':'7.1.4 PCM'):'准备音轨…';}
+ function sync(){playing=wanted&&ready; $('audio').textContent=playing?'♫ 音乐开':'♫ 音乐关';$('audio').setAttribute('aria-pressed',String(playing));}
+ function release(){media.pause();media.removeAttribute('src');media.load();if(url)URL.revokeObjectURL(url);url=null;}
+ function setSource(src,kind,info){release();actual=kind;sourceInfo=info;media.src=src;media.load();ready=true;startButton.disabled=false;report(label[kind]+' · 就绪');sync();}
+ function header(n){const b=new ArrayBuffer(68),v=new DataView(b),s=(i,t)=>[...t].forEach((c,j)=>v.setUint8(i+j,c.charCodeAt(0)));
+  s(0,'RIFF');v.setUint32(4,60+n,true);s(8,'WAVE');s(12,'fmt ');v.setUint32(16,40,true);v.setUint16(20,0xfffe,true);v.setUint16(22,channels,true);v.setUint32(24,rate,true);v.setUint32(28,rate*channels*2,true);v.setUint16(32,channels*2,true);v.setUint16(34,16,true);v.setUint16(36,22,true);v.setUint16(38,16,true);v.setUint32(40,mask,true);new Uint8Array(b,44,16).set([1,0,0,0,0,0,16,0,128,0,0,170,0,56,155,113]);s(60,'data');v.setUint32(64,n,true);return b;
+ }
+ async function prepare(kind,file){
+  const token=++epoch;controller?.abort();controller=new AbortController(); const signal=controller.signal;
+  wanted=false;ready=false;actual='none';sourceInfo=null;release();sync();startButton.disabled=true;
+  try{
+   if(kind==='silent'){actual='silent';ready=true;startButton.disabled=false;report('仅动画 · 静音');return;}
+   if(kind==='stereo'){setSource(new URL('stereo.mp3',base).href,kind,{channels:2,transport:'R3 stereo render MP3'});return;}
+   if(kind==='original'){
+    if(!file){report('请选择 R3 原始 7.1.4 WAV 文件');return}
+    const b=await file.slice(0,68).arrayBuffer(),v=new DataView(b);
+    if(token!==epoch)return;
+    if(b.byteLength!==68||v.getUint32(0)!==0x52494646||v.getUint32(8)!==0x57415645||v.getUint16(20,true)!==0xfffe||v.getUint16(22,true)!==12||v.getUint32(24,true)!==rate||v.getUint16(34,true)!==24||v.getUint32(40,true)!==mask||v.getUint32(64,true)!==frames*36||file.size!==68+frames*36)throw Error('并非预期的 R3 99 秒 24-bit / 12 声道 WAV 格式');
+    const src=URL.createObjectURL(file);setSource(src,kind,{channels:12,bits:24,sampleRate:rate,channelMask:'0x2d63f',transport:'local WAV; header validated'});url=src;return;
+   }
+   const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OC)throw Error('浏览器不支持音轨重建');
+   const ctx=new OC(1,1,rate),pcm=new ArrayBuffer(frames*channels*2),view=new Int16Array(pcm);
+   for(let ch=0;ch<channels;ch++){
+    report('准备 R3 7.1.4 音轨 '+(ch+1)+'/12');
+    const response=await fetch(new URL(order[ch]+'.opus',base),{signal});if(!response.ok)throw Error('音轨下载失败 '+response.status);
+    const decoded=await ctx.decodeAudioData(await response.arrayBuffer());
+    if(token!==epoch)return;
+    if(decoded.numberOfChannels!==1||decoded.sampleRate!==rate||decoded.length!==frames)throw Error('声道 '+order[ch]+' 的解码规格或长度不一致');
+    const samples=decoded.getChannelData(0);for(let i=0;i<frames;i++){const x=Math.max(-1,Math.min(1,samples[i]));view[i*channels+ch]=Math.round(x*(x<0?32768:32767));}
+   }
+   if(token!==epoch)return;
+   const src=URL.createObjectURL(new Blob([header(pcm.byteLength),pcm],{type:'audio/wav'}));
+   setSource(src,kind,{channels:12,bits:16,sampleRate:rate,channelMask:'0x2d63f',transport:'12 independent lossy Opus mono streams → native 12ch PCM WAV'});url=src;
+  }catch(e){if(token!==epoch)return;console.warn('W5-C audio preparation',e);if(kind==='online'){selector.value='stereo';await prepare('stereo');report('7.1.4 准备失败，已切换 R3 立体声：'+e.message);}else {report(e.message);startButton.disabled=true;}}
+ }
+ async function play(on){if(actual==='silent'){wanted=false;sync();return;}if(on&&!wanted&&started&&ready&&media.currentTime<showTime){try{media.currentTime=showTime}catch{}}wanted=on;sync();if(!on){media.pause();return;}if(!ready)return;if(!paused&&!document.hidden){try{await media.play();report(label[actual]+' · 播放中（物理声道未验证）');}catch(e){wanted=false;sync();report('播放未成功：'+e.message+'；请选择立体声或原始 WAV 后重播');toast('音乐播放失败，请在设置内切换音轨');}}}
+ function suspend(){if(paused||document.hidden)media.pause();else if(wanted&&ready&&!media.ended)play(true);}
+ media.addEventListener('error',()=>{if(!ready||!media.error)return;wanted=false;sync();report(label[actual]+' · 浏览器拒绝播放，请切换音轨后重播');toast('音轨播放失败，请切换立体声');});
+ media.addEventListener('ended',()=>{wanted=false;sync();report(label[actual]+' · 播放结束');});
+ selector.onchange=()=>{const kind=selector.value;$('vehicleAudioFile').hidden=kind!=='original';prepare(kind);if(started)toast('音轨切换后请点击重播');};
+ $('vehicleAudioFile').onchange=e=>{if(e.target.files[0])prepare('original',e.target.files[0]);};
+ const initial=new URLSearchParams(location.search).get('audio');if(initial==='stereo')selector.value='stereo';
+ if(location.protocol==='file:'){selector.value='original';$('vehicleAudioFile').hidden=false;}
+ prepare(selector.value);
+ return {play,suspend,reset(){if(ready&&actual!=='silent'){media.pause();try{media.currentTime=0}catch{}}},isReady:()=>ready,time:()=>actual!=='silent'&&wanted&&ready&&!media.error&&!media.ended?media.currentTime:null,diag:()=>({kind:actual,source:sourceInfo,status:detail,ready,playing:actual!=='silent'&&!media.paused,currentTime:media.currentTime,duration:Number.isFinite(media.duration)?media.duration:null,physicalOutput:'UNKNOWN',dolbyAtmosJOC:false})};
+}
+
+const vehicleAudio=makeVehicleAudio();
+$('start').onclick=()=>start(true);$('replay').onclick=()=>start(Boolean(vehicleAudio));$('pause').onclick=()=>{if(!started)return;paused=!paused;clearPointer();previousDraw=null;nextDraw=0;$('pause').textContent=paused?'▶ 继续':'Ⅱ 暂停';vehicleAudio?.suspend();if(ac&&playing){if(paused)ac.suspend();else ac.resume()}updateDiag()};$('audio').onclick=()=>music(!playing);$('full').onclick=async()=>{
+ const root=document.documentElement;
+ try{
+  if(document.fullscreenElement||document.webkitFullscreenElement)
+   await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+  else{
+   const request=root.requestFullscreen||root.webkitRequestFullscreen;
+   if(!request){toast('浏览器不支持网页全屏');return}
+   await request.call(root);
+  }
+ }catch{toast('浏览器不允许网页全屏')}
+};
+$('settings').onclick=()=>{$('panel').hidden=!$('panel').hidden;$('formPanel').hidden=true;updateDiag()};$('closePanel').onclick=()=>$('panel').hidden=true;$('quality').onchange=e=>{let q=e.target.value;if(!gl&&q!=='safe'){let u=new URL(location.href);if(q==='auto')u.searchParams.delete('quality');else u.searchParams.set('quality',q);location.href=u.href;return}applyProfile(q)};$('layout').onchange=e=>{layout=e.target.value;resize()};$('copyDiag').onclick=async()=>{try{await navigator.clipboard.writeText($('diag').textContent);toast('诊断信息已复制')}catch{toast('请截图诊断面板')}};
 function openForm(type){mode=type;$('panel').hidden=true;$('formPanel').hidden=false;$('formTitle').textContent=type==='wish'?'把愿望交给星河':'专属圣诞祝福';$('nameLabel').hidden=type==='wish';$('name').value=type==='greet'?greeting.name:'';$('message').value=type==='greet'?greeting.msg:''}
 $('wish').onclick=()=>openForm('wish');
 $('greet').onclick=()=>openForm('greet');
@@ -825,7 +1069,17 @@ $('send').onclick=()=>{
   }).catch(()=>{});
  }
 };
-window.addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{clearPointer();last=lastDraw=performance.now();resetFrameStats();if(ac&&playing){if(document.hidden||paused)ac.suspend();else ac.resume()}});try{if(requested==='safe')throw Error('manual compatibility mode');initGL()}catch(e){fallback(String(e.message||e))}
+window.addEventListener('resize',resize);
+function syncFullscreen(){
+ $('full').setAttribute('aria-pressed',String(Boolean(document.fullscreenElement||document.webkitFullscreenElement)));
+ // Some car WebViews update their layout viewport after the fullscreen event.
+ requestAnimationFrame(()=>{clearPointer();resize();lastDraw=-Infinity});
+}
+document.addEventListener('fullscreenchange',syncFullscreen);
+document.addEventListener('webkitfullscreenchange',syncFullscreen);
+window.visualViewport?.addEventListener('resize',()=>{
+ if((document.documentElement?.clientWidth||innerWidth)!==W||(document.documentElement?.clientHeight||innerHeight)!==H)syncFullscreen();
+});document.addEventListener('visibilitychange',()=>{clearPointer();last=lastDraw=performance.now();resetFrameStats();vehicleAudio?.suspend();if(ac&&playing){if(document.hidden||paused)ac.suspend();else ac.resume()}});try{if(requested==='safe')throw Error('manual compatibility mode');initGL()}catch(e){fallback(String(e.message||e))}
 if(gl)bindPointer();installChrome();initGeometry();initOcclusion();initHand();initOrnaments();applyProfile(requested);resize();loadGlassBackground();
 // Explicitly opt-in review controls for deterministic screenshots and visual QA.
 // Review frames exclude historical stochastic transient events (natural playback is a separate gate).
