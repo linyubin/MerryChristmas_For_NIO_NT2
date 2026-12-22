@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "format": {
+    "codec_name": "pcm_s24le",
+    "sample_rate": "48000",
+    "channels": 12,
+    "channel_layout": "7.1.4",
+    "bits_per_sample": 24,
+    "duration": "99.000000"
+  },
+  "channel_mask": "0x2d63f",
+  "channel_order": [
+    "FL",
+    "FR",
+    "FC",
+    "LFE",
+    "BL",
+    "BR",
+    "SL",
+    "SR",
+    "TFL",
+    "TFR",
+    "TBL",
+    "TBR"
+  ],
+  "raw_decode_sha256": "37e2012668a86fd1de8a9a799c1e4743896a2c7446ac78e5e40c24141c0c7a29",
+  "per_channel_rms_dbfs": {
+    "FL": -22.993,
+    "FR": -23.592,
+    "FC": -36.48,
+    "LFE": -61.761,
+    "BL": -42.153,
+    "BR": -40.81,
+    "SL": -31.912,
+    "SR": -31.189,
+    "TFL": -35.151,
+    "TFR": -35.602,
+    "TBL": -35.031,
+    "TBR": -35.047
+  },
+  "per_channel_peak_dbfs": {
+    "FL": -5.487,
+    "FR": -4.924,
+    "FC": -15.015,
+    "LFE": -36.331,
+    "BL": -22.16,
+    "BR": -20.857,
+    "SL": -10.096,
+    "SR": -11.453,
+    "TFL": -9.269,
+    "TFR": -6.851,
+    "TBL": -9.444,
+    "TBR": -6.911
+  },
+  "per_channel_4x_peak_estimate_dbfs": {
+    "FL": -5.482,
+    "FR": -4.919,
+    "FC": -14.942,
+    "LFE": -36.325,
+    "BL": -22.096,
+    "BR": -20.834,
+    "SL": -10.08,
+    "SR": -11.446,
+    "TFL": -9.094,
+    "TFR": -6.746,
+    "TBL": -9.203,
+    "TBR": -6.845
+  },
+  "max_abs_channel_correlation_decimated": 0.9395,
+  "lfe_energy_above_150hz_fraction": 0.006299920845776796,
+  "fold_reconstruction_max_lsb": 2.12,
+  "fold_mp3_loudness": {
+    "input_i": "-20.59",
+    "input_tp": "-3.07",
+    "input_lra": "7.90"
+  },
+  "24bit_pcm_decode": "PASS",
+  "pan_cardinal_equal_power_and_wrap": "PASS",
+  "atmos_adm": "NOT_RUN",
+  "atmos_joc": "NOT_APPLICABLE",
+  "nt2_physical_playback": "NOT_RUN",
+  "12ch_integrated_loudness": "NOT_MEASURED (no validated 7.1.4 meter)"
+}

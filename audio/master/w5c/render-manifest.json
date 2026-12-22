@@ -1,0 +1,53 @@
+{
+  "format": "WAVE_FORMAT_EXTENSIBLE PCM",
+  "not_atmos": true,
+  "channels": [
+    "FL",
+    "FR",
+    "FC",
+    "LFE",
+    "BL",
+    "BR",
+    "SL",
+    "SR",
+    "TFL",
+    "TFR",
+    "TBL",
+    "TBR"
+  ],
+  "channel_mask": "0x2d63f",
+  "sample_rate": 48000,
+  "bit_depth": 24,
+  "frames": 4752000,
+  "input_manifest_sha256": "8b7782121f81003743f05497ba6e3875c24e215bfb2a03bd49221afef7410321",
+  "scene_sha256": "d6b1de4a27f4ebcb1ced7b2d1dc0813538f2ceabff5efe140e9ab6eee7b7bd20",
+  "shared_gain": 1,
+  "fold_gain": 0.8033506994087304,
+  "raw_peak": 0.5672803521156311,
+  "files": {
+    "Starfall-Noel-W5C-R1-7.1.4-PCM.wav": {
+      "sha256": "daf9600d0cf78ac65560f7fcc24e7f45bb4c813ed9a7e85d7c34623835b07d3d",
+      "bytes": 171072068
+    },
+    "starfall-noel-w5c-r1-fold.wav": {
+      "sha256": "5935857220f89cc67f2f4980f28067e54dcd3df96131071bf82b9c12aa3ef499",
+      "bytes": 28512044
+    },
+    "starfall-noel-w5c-r1-fold.mp3": {
+      "sha256": "b6c2f819c4b290a5eb4a5be450c3282a1cba0e0879f7ec79bdacfa5338bde529",
+      "bytes": 1981004
+    }
+  },
+  "fold_mp3_loudness": {
+    "input_i": "-20.59",
+    "input_tp": "-3.07",
+    "input_lra": "7.90",
+    "input_thresh": "-30.66",
+    "output_i": "-22.84",
+    "output_tp": "-5.26",
+    "output_lra": "5.40",
+    "output_thresh": "-32.87",
+    "normalization_type": "dynamic",
+    "target_offset": "-1.16"
+  }
+}

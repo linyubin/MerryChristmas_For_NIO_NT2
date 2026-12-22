@@ -1,0 +1,20 @@
+{
+  "schema": "nt2.w5c.scene.v1",
+  "title": "Starfall Noel R4.1 – 7.1.4 PCM scene",
+  "coordinate_system": "listener centre; azimuth 0 front, positive right, elevation 0 ear level",
+  "layout": "7.1.4",
+  "sample_rate": 48000,
+  "sources": [
+    {"stem":"piano","gain_db":0,"width_deg":28,"keys":[[0,0,0],[99,0,0]]},
+    {"stem":"strings","gain_db":-0.5,"width_deg":48,"keys":[[0,0,0],[99,0,0]]},
+    {"stem":"woodwinds","gain_db":-0.4,"width_deg":40,"keys":[[0,55,0],[99,55,0]]},
+    {"stem":"brass","gain_db":-1,"width_deg":25,"keys":[[0,0,0],[99,0,0]]},
+    {"stem":"keys","gain_db":-0.4,"width_deg":26,"keys":[[0,-62,9],[99,-62,9]]},
+    {"stem":"choir","gain_db":-1,"width_deg":38,"keys":[[0,160,12],[99,160,12]]},
+    {"stem":"percussion","gain_db":-0.6,"width_deg":52,"keys":[[0,0,0],[99,0,0]]},
+    {"stem":"bells","gain_db":-0.7,"width_deg":26,"keys":[[0,-48,20],[5.8,-25,45],[8.8,80,60],[13,150,40],[17,30,30],[19.5,0,26],[25,-30,30],[30,0,38],[46,180,42],[62,350,38],[78,540,53],[94,690,30],[99,720,10]]},
+    {"stem":"ambience","gain_db":-1.5,"width_deg":40,"keys":[[0,-135,52],[5.8,-70,66],[8.8,30,70],[13,120,52],[17,180,65],[19.5,220,55],[25,300,52],[30,360,55],[46,420,58],[62,540,65],[78,660,68],[94,720,36],[99,720,20]]}
+  ],
+  "lfe": {"source":"percussion mono","lowpass_hz":80,"gain_db":-15,"note":"Optional creative LFE send; not bass management or a subwoofer calibration signal"},
+  "note": "Wet stereo stems are treated as two distinct spatial emitters per family. Scene is a project-specific authoring manifest, NOT ADM, Dolby Atmos metadata or head-tracked rendering."
+}
