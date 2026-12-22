@@ -1,0 +1,123 @@
+{
+  "source_r4_master_sha256": "c8de92fff9c7e1c5755ad055187fc5978b8f8ca9bd8a8071f7f8b7b9d0c55cdb",
+  "knots_db": [
+    [
+      0,
+      0
+    ],
+    [
+      16.8,
+      0
+    ],
+    [
+      17.1,
+      -0.8
+    ],
+    [
+      17.65,
+      0.7
+    ],
+    [
+      18.25,
+      5.0
+    ],
+    [
+      19.2,
+      5.0
+    ],
+    [
+      20.8,
+      5.6
+    ],
+    [
+      22.3,
+      6.2
+    ],
+    [
+      23.4,
+      5.3
+    ],
+    [
+      24.4,
+      3.9
+    ],
+    [
+      25.1,
+      0
+    ],
+    [
+      26,
+      0
+    ],
+    [
+      99,
+      0
+    ]
+  ],
+  "scope_s": [
+    16.8,
+    25.1
+  ],
+  "sample_rate": 48000,
+  "bit_depth": 24,
+  "music_seconds": 96,
+  "tail_seconds": 3,
+  "stems": [
+    "ambience",
+    "bells",
+    "brass",
+    "choir",
+    "keys",
+    "percussion",
+    "piano",
+    "strings",
+    "woodwinds"
+  ],
+  "files": {
+    "starfall-noel-r41.wav": {
+      "sha256": "d1c13e1960bb2116ae5e8209f948e2cf51fbaffa6e662c903a05bb47a97f1c92",
+      "bytes": 28512044
+    },
+    "percussion.wav": {
+      "sha256": "5a7bcdf3a9848fc8f8f2b191e9bdbb5ca830bf341ee8af190b4d0128f0048bcc",
+      "bytes": 28512044
+    },
+    "ambience.wav": {
+      "sha256": "e91f2b01a0adbcc67ac4ca4679ed7b1cedb480ee9c74dc87c6aad8cb553f2812",
+      "bytes": 28512044
+    },
+    "strings.wav": {
+      "sha256": "47257f5eff5560fb321a128f77fcbff2b75f60e319157a82d8f0752380558b93",
+      "bytes": 28512044
+    },
+    "piano.wav": {
+      "sha256": "25310806d8643897fdc7c74a38cc073d69b145a3ff3d64028984529f56e172f3",
+      "bytes": 28512044
+    },
+    "choir.wav": {
+      "sha256": "61b9fa3d2ba12e6f0228a301425dd98325aa39a1cf48faf3b9118a6ade6dc048",
+      "bytes": 28512044
+    },
+    "bells.wav": {
+      "sha256": "2435407e6951cae6b2f81cd24bc540b3928e3ada41a1f9b2f5cc12425b6f236f",
+      "bytes": 28512044
+    },
+    "keys.wav": {
+      "sha256": "395b13c238cbabc405612d12035616af9423109d1ba4a42970d8685f75e20d1e",
+      "bytes": 28512044
+    },
+    "starfall-noel-r41.mp3": {
+      "sha256": "846e0cc635cd6df8524bf23635b7ad8cb50528f528aa3bb55d5567ea2d08cf8a",
+      "bytes": 1981004
+    },
+    "brass.wav": {
+      "sha256": "4c29695c8f3d9cd890b33a4ececaf4d1d2088d26eb66b597d885144fb8c158c3",
+      "bytes": 28512044
+    },
+    "woodwinds.wav": {
+      "sha256": "7ed5b7a7be8bbf4830f61f469e4ff3f2f472a82baec8c30551fe817c587c09eb",
+      "bytes": 28512044
+    }
+  },
+  "local_protection_min_gain": 1.0
+}
