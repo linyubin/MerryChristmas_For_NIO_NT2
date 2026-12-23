@@ -1,0 +1,46 @@
+[
+  {
+    "quality": "safe",
+    "zoom": 2.2,
+    "results": [
+      {
+        "kind": "circle",
+        "dir": 1,
+        "drawn": 2400,
+        "renderer": "Canvas 2D",
+        "glErrors": 0
+      },
+      {
+        "kind": "v",
+        "dir": 1,
+        "drawn": 2400,
+        "renderer": "Canvas 2D",
+        "glErrors": 0
+      },
+      {
+        "kind": "circle",
+        "dir": -1,
+        "drawn": 2400,
+        "renderer": "Canvas 2D",
+        "glErrors": 0
+      },
+      {
+        "kind": "heart",
+        "dir": 1,
+        "drawn": 2400,
+        "renderer": "Canvas 2D",
+        "glErrors": 0
+      },
+      {
+        "kind": "cdp-sparse-open-circle",
+        "inputMs": 16894,
+        "result": "circle"
+      },
+      {
+        "kind": "cdp-touch-hold-release",
+        "result": "hold"
+      }
+    ],
+    "errors": []
+  }
+]

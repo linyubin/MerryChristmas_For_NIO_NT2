@@ -1,5 +1,12 @@
 # Changelog
 
+## NT2 dev13 stable — 2026-12-23
+- User confirmed the dev13 experience and authorized merging and deploying the root page.
+- One-time V-shaped radiant wing expansion; remove circle gesture; preserve six-beat hearts, double-finger zoom and existing gestures.
+- Audio master clock protected: after 1.2 seconds of stall, visual progression uses wall time; normal native 7.1.4 and stereo sync remain.
+- Browser natural playback, injected stalled clock, silent, stereo and 12-channel reconstruction all reach terminal; physical FPS and physical channel output remain unmeasured.
+- Archive previous stable dev9 under vehicle-nt2-dev9/ and retain all independent test pages.
+
 ## NT2 dev9 stable — 2026-12-23
 - User-confirmed in-car experience; stable root release.
 - Randomized 3–8 satellite hearts, six heartbeat cycles, no additional tree particles.

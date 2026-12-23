@@ -1,0 +1,11 @@
+# Wave 6 dev11 · field gesture fixes (2026-12-23)
+Owner feedback on dev10: circle failed on device; V wing not grand enough; requested opening animation. Original stroke was not captured, so field cause remains unconfirmed. Reproduced two contributing problems: overly restrictive near-perfect-circle classifier and touch long-press preemption under slow event delivery.
+- New circular recognition: approximately 79% revolution minimum, winding consistency, elliptical normalization, radial variation and fourth-harmonic square rejection, looser closure/size/sample count and a 20 s upper wall-clock guard to tolerate stalled event dispatch. Heart's original thresholds remain unchanged and V/swipes still separate. Coalesced pointer samples supported.
+- Touch hold is armed at threshold with feedback; later movement wins over the pending hold, holding then releasing fires fireworks once. Mouse hold stays unchanged.
+- Wings share the prior 15,800 tree points, larger geometry and mirrored hinge/lift angles. Gather/fold, open by 1.73 s, broad repeated 1.85 s flaps, fold/restore. Aspect-aware camera bounds; no extra vertices, draw passes, target buffers or render resolution. Reduced motion uses static open pose. See [folded](qa/w6-dev11/nt2-wing-folded.jpg), [open](qa/w6-dev11/nt2-wing-open.jpg), [upstroke](qa/w6-dev11/nt2-wing-upstroke.jpg).
+## Exact build evidence
+`index.html` SHA-256 93d592c1a03c1d6a106c8f541e042c4062f5e34022a3384c08b32db7d342f58b.
+- 48 deterministic synthetic sparse, elliptical, slow, irregular, partly open strokes: dev10 0/48 vs dev11 48/48; not captured field traces.
+- 10 static regression scripts, 22 mock checkpoints, syntax and standalone sync PASS. Negative loops, original hearts, V, pinches retained.
+- Chromium 1000×1100 NT2 WebGL and safe Canvas: rough circles both directions, wing stages, heart, 2.2x zoom and restoration. CDP sparse open circle intentionally waited 780 ms after first touch; delivery 7.842 s NT2 / 16.894 s Canvas due software renderer. Both recognized; no accidental fireworks. Genuine hold-release exactly once. No JS or GL errors.
+- No physical-device frame timing or new field acceptance yet. Test in parked vehicle and verify both clockwise/counterclockwise circles, V wing opening/flaps, heart, real touch responsiveness.

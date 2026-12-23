@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const src=readFileSync(new URL('../site/app.js',import.meta.url),'utf8');
+const make=new Function(src.slice(src.indexOf('function makeShowClock(){'),src.indexOf('const showClock=makeShowClock();'))+';return makeShowClock')();
+let c=make(),t=0,result;
+for(let i=0;i<300;i++){result=c.step(t,.1,0);t=result.time}assert.ok(t>28&&t<30);assert.equal(c.diag().source,'wall-stalled-media');
+result=c.step(t,.1,.1);assert.equal(result.realign,true);t=result.time;
+assert.equal(c.step(t,.1,.2).realign,false);
+c.reset(); t=0;
+for(let i=1;i<=300;i++){t=c.step(t,.1,i*.1).time;assert.equal(t,i*.1)}assert.equal(c.diag().source,'media');
+c.reset();t=0;for(let i=0;i<40;i++)t=c.step(t,.1,null).time;assert.ok(Math.abs(t-4)<1e-9);assert.equal(c.diag().source,'wall');
+c.reset();t=5;for(let i=0;i<10;i++)t=c.step(t,.1,5).time;assert.equal(t,5);assert.equal(c.diag().fallback,false);assert.equal(c.step(t,.1,5.3).time,5.3);
+c.reset();t=2;for(let i=0;i<20;i++)t=c.step(t,.1,0).time;assert.ok(t>=2);assert.equal(c.diag().fallback,true);
+t=c.step(t,.1,null).time;assert.equal(c.diag().fallback,false);
+console.log('PASS media master, permanent freeze, recovery alignment once, short buffer, mute/silent, replay reset, monotonic progression');

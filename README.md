@@ -4,11 +4,13 @@
 
 ## 当前版本
 
-**NT2 dev9 稳定版（2026-12-23）**：已获用户实车确认并批准作为主页面。访问 [正式页面](https://linyubin.github.io/MerryChristmas_For_NIO_NT2/)。后续新交互在独立分支开发。
+**NT2 dev13 稳定版（2026-12-23）**：用户确认效果并批准合并主分支、发布为主页面。访问 [正式页面](https://linyubin.github.io/MerryChristmas_For_NIO_NT2/)。dev9 及此前测试版本仍可独立访问。
 
 - 银河姿态过渡、金色圣诞树、彩色粒子挂件、前景雪花、流星和烟花。
 - 手写 Merry Christmas 粒子终幕，完成后缩小至左上区域。
 - 点击涟漪、长按烟花、快速滑动流星、上滑流星烟花、画心形使树体变为立体爱心（六次心跳、3–8 个随机小心形）。
+- V 字手势触发一次性展翼与金白放射光迹；成形后双指捏合缩放；画圈无动作。
+- 7.1.4 在线重建、立体声或静音选项；音频时钟停滞超过 1.2 秒时切换到独立动画计时。
 - 音乐、许愿及个性化祝福；仅本机处理，分享祝福链接会包含输入的文本。
 - 无家庭人物素材；仅建议在车辆驻车时播放。
 
@@ -32,6 +34,7 @@
 - 车机：`?quality=nt2&layout=square`（默认自动模式亦优先 NT2）
 - PC：`?quality=high&layout=wide`
 - Canvas 兼容：`?quality=safe&layout=square`
+- 立体声：`?quality=nt2&audio=stereo`；仅动画：`?quality=nt2&audio=silent`
 - 开发评审：`?review=1`
 
 ## Vercel
@@ -40,9 +43,10 @@
 
 ## 当前稳定版验收
 
-- dev9 源码：`0588824b2dec5e953ea6cc9ac04515cc7d00214a`；实车效果由用户确认，未测量真实硬件帧率。
+- dev13 源码：`60bac23bfb40dbeb5d532d91e6b902a1d83ecf44`；用户认可效果并授权正式发布。真实车机帧率和物理声道输出未测定。
+- [dev12 放射展翼验收](docs/W6_DEV12_QA.md)、[dev13 自然播放与时钟保护验收](docs/W6_DEV13_QA.md)。
 - [dev9 工程验收](docs/W5_NT2_DEV9_RANDOM_HEARTS_QA.md)，含随机布局、WebGL 和 Canvas 回归。
-- 历史页面（dev4–dev8、R3、V1）保留原路径。
+- [dev9 原稳定页](https://linyubin.github.io/MerryChristmas_For_NIO_NT2/vehicle-nt2-dev9/) 独立归档；dev4–dev8、dev10–dev13、R3、V1 保留原路径。
 
 ## 历史验证状态
 

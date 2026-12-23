@@ -1,0 +1,207 @@
+[
+  {
+    "scenario": "baseline",
+    "observed": {
+      "t": 0,
+      "diag": {
+        "kind": "stereo",
+        "source": {
+          "channels": 2,
+          "transport": "R3 stereo render MP3"
+        },
+        "status": "R3 立体声对照 · 播放中（物理声道未验证）",
+        "ready": true,
+        "prepMs": 1,
+        "completedChannels": 0,
+        "parallelLimit": 3,
+        "playing": false,
+        "currentTime": 0,
+        "duration": 99,
+        "physicalOutput": "UNKNOWN",
+        "dolbyAtmosJOC": false
+      },
+      "cue": "accretion",
+      "err": 0
+    }
+  },
+  {
+    "scenario": "stalled",
+    "tree": {
+      "t": 13.016199999999996,
+      "clock": {
+        "source": "wall-stalled-media",
+        "stalledSeconds": 14.15,
+        "mediaTime": 0,
+        "fallback": true,
+        "realigned": false
+      },
+      "diag": {
+        "kind": "stereo",
+        "source": {
+          "channels": 2,
+          "transport": "R3 stereo render MP3"
+        },
+        "status": "R3 立体声对照 · 播放中（物理声道未验证）",
+        "ready": true,
+        "prepMs": 0,
+        "completedChannels": 0,
+        "parallelLimit": 3,
+        "playing": false,
+        "currentTime": 0,
+        "duration": 99,
+        "physicalOutput": "UNKNOWN",
+        "dolbyAtmosJOC": false
+      },
+      "cue": "decorate",
+      "err": 0
+    },
+    "terminal": {
+      "t": 30,
+      "clock": {
+        "source": "wall-stalled-media",
+        "stalledSeconds": 31.25,
+        "mediaTime": 0,
+        "fallback": true,
+        "realigned": false
+      },
+      "diag": {
+        "kind": "stereo",
+        "source": {
+          "channels": 2,
+          "transport": "R3 stereo render MP3"
+        },
+        "status": "R3 立体声对照 · 播放中（物理声道未验证）",
+        "ready": true,
+        "prepMs": 0,
+        "completedChannels": 0,
+        "parallelLimit": 3,
+        "playing": false,
+        "currentTime": 0,
+        "duration": 99,
+        "physicalOutput": "UNKNOWN",
+        "dolbyAtmosJOC": false
+      },
+      "cue": "terminal",
+      "err": 0
+    },
+    "errors": []
+  },
+  {
+    "scenario": "stereo",
+    "tree": {
+      "t": 13.053827,
+      "clock": {
+        "source": "media",
+        "stalledSeconds": 0,
+        "mediaTime": 13.053827,
+        "fallback": false,
+        "realigned": false
+      },
+      "diag": {
+        "kind": "stereo",
+        "source": {
+          "channels": 2,
+          "transport": "R3 stereo render MP3"
+        },
+        "status": "R3 立体声对照 · 播放中（物理声道未验证）",
+        "ready": true,
+        "prepMs": 0,
+        "completedChannels": 0,
+        "parallelLimit": 3,
+        "playing": true,
+        "currentTime": 12.360685,
+        "duration": 99,
+        "physicalOutput": "UNKNOWN",
+        "dolbyAtmosJOC": false
+      },
+      "cue": "decorate",
+      "err": 0
+    },
+    "terminal": {
+      "t": 30,
+      "clock": {
+        "source": "media",
+        "stalledSeconds": 0,
+        "mediaTime": 30.056289,
+        "fallback": false,
+        "realigned": false
+      },
+      "diag": {
+        "kind": "stereo",
+        "source": {
+          "channels": 2,
+          "transport": "R3 stereo render MP3"
+        },
+        "status": "R3 立体声对照 · 播放中（物理声道未验证）",
+        "ready": true,
+        "prepMs": 0,
+        "completedChannels": 0,
+        "parallelLimit": 3,
+        "playing": true,
+        "currentTime": 27.886502,
+        "duration": 99,
+        "physicalOutput": "UNKNOWN",
+        "dolbyAtmosJOC": false
+      },
+      "cue": "terminal",
+      "err": 0
+    },
+    "errors": []
+  },
+  {
+    "scenario": "silent",
+    "tree": {
+      "t": 13.129600000000002,
+      "clock": {
+        "source": "wall",
+        "stalledSeconds": 0,
+        "mediaTime": null,
+        "fallback": false,
+        "realigned": false
+      },
+      "diag": {
+        "kind": "silent",
+        "source": null,
+        "status": "仅动画 · 静音",
+        "ready": true,
+        "prepMs": 0,
+        "completedChannels": 0,
+        "parallelLimit": 3,
+        "playing": false,
+        "currentTime": 0,
+        "duration": null,
+        "physicalOutput": "UNKNOWN",
+        "dolbyAtmosJOC": false
+      },
+      "cue": "decorate",
+      "err": 0
+    },
+    "terminal": {
+      "t": 30,
+      "clock": {
+        "source": "wall",
+        "stalledSeconds": 0,
+        "mediaTime": null,
+        "fallback": false,
+        "realigned": false
+      },
+      "diag": {
+        "kind": "silent",
+        "source": null,
+        "status": "仅动画 · 静音",
+        "ready": true,
+        "prepMs": 0,
+        "completedChannels": 0,
+        "parallelLimit": 3,
+        "playing": false,
+        "currentTime": 0,
+        "duration": null,
+        "physicalOutput": "UNKNOWN",
+        "dolbyAtmosJOC": false
+      },
+      "cue": "terminal",
+      "err": 0
+    },
+    "errors": []
+  }
+]
