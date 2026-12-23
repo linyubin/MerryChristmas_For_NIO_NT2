@@ -1,0 +1,70 @@
+[
+  {
+    "scenario": "online",
+    "tree": {
+      "t": 13.005978,
+      "clock": {
+        "source": "media",
+        "stalledSeconds": 0,
+        "mediaTime": 13.005978,
+        "fallback": false,
+        "realigned": false
+      },
+      "diag": {
+        "kind": "online",
+        "source": {
+          "channels": 12,
+          "bits": 16,
+          "sampleRate": 48000,
+          "channelMask": "0x2d63f",
+          "transport": "12 independent lossy Opus mono streams → native 12ch PCM WAV"
+        },
+        "status": "R3 7.1.4 PCM（在线重建） · 播放中（物理声道未验证）",
+        "ready": true,
+        "prepMs": 11368,
+        "completedChannels": 12,
+        "parallelLimit": 3,
+        "playing": true,
+        "currentTime": 12.348923,
+        "duration": 99,
+        "physicalOutput": "UNKNOWN",
+        "dolbyAtmosJOC": false
+      },
+      "cue": "decorate",
+      "err": 0
+    },
+    "terminal": {
+      "t": 30,
+      "clock": {
+        "source": "media",
+        "stalledSeconds": 0,
+        "mediaTime": 30.094126,
+        "fallback": false,
+        "realigned": false
+      },
+      "diag": {
+        "kind": "online",
+        "source": {
+          "channels": 12,
+          "bits": 16,
+          "sampleRate": 48000,
+          "channelMask": "0x2d63f",
+          "transport": "12 independent lossy Opus mono streams → native 12ch PCM WAV"
+        },
+        "status": "R3 7.1.4 PCM（在线重建） · 播放中（物理声道未验证）",
+        "ready": true,
+        "prepMs": 11368,
+        "completedChannels": 12,
+        "parallelLimit": 3,
+        "playing": true,
+        "currentTime": 28.139902,
+        "duration": 99,
+        "physicalOutput": "UNKNOWN",
+        "dolbyAtmosJOC": false
+      },
+      "cue": "terminal",
+      "err": 0
+    },
+    "errors": []
+  }
+]
