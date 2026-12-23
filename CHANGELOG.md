@@ -1,5 +1,11 @@
 # Changelog
 
+## NT2 dev9 stable — 2026-12-23
+- User-confirmed in-car experience; stable root release.
+- Randomized 3–8 satellite hearts, six heartbeat cycles, no additional tree particles.
+- Retain dev4–dev8, R3, and V1 vehicle pages; subsequent interactions isolated in a new branch.
+- See docs/W5_NT2_DEV9_RANDOM_HEARTS_QA.md for browser and synthetic evidence; no physical FPS claim.
+
 ## V2.1 Beta 1 W4 — 2026-12-18 (development, not released)
 - Fix frame cadence quantization, add bounded draw-submit timing and cue/GL/context-loss diagnostics; improve render-settle, replay, pointer cancellation and LOD fallback.
 - Add deterministic standalone build, true browser acceptance harness, native shader/depth/refraction and mock runtime regressions.
