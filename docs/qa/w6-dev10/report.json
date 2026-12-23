@@ -1,0 +1,72 @@
+[
+  {
+    "quality": "nt2",
+    "zoom": 2.2,
+    "results": [
+      {
+        "kind": "circle",
+        "dir": 1,
+        "drawn": 15800,
+        "renderer": "WebGL 1",
+        "glErrors": 0
+      },
+      {
+        "kind": "v",
+        "dir": 1,
+        "drawn": 15800,
+        "renderer": "WebGL 1",
+        "glErrors": 0
+      },
+      {
+        "kind": "circle",
+        "dir": -1,
+        "drawn": 15800,
+        "renderer": "WebGL 1",
+        "glErrors": 0
+      },
+      {
+        "kind": "heart",
+        "dir": 1,
+        "drawn": 15800,
+        "renderer": "WebGL 1",
+        "glErrors": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "quality": "safe",
+    "zoom": 2.2,
+    "results": [
+      {
+        "kind": "circle",
+        "dir": 1,
+        "drawn": 2400,
+        "renderer": "Canvas 2D",
+        "glErrors": 0
+      },
+      {
+        "kind": "v",
+        "dir": 1,
+        "drawn": 2400,
+        "renderer": "Canvas 2D",
+        "glErrors": 0
+      },
+      {
+        "kind": "circle",
+        "dir": -1,
+        "drawn": 2400,
+        "renderer": "Canvas 2D",
+        "glErrors": 0
+      },
+      {
+        "kind": "heart",
+        "dir": 1,
+        "drawn": 2400,
+        "renderer": "Canvas 2D",
+        "glErrors": 0
+      }
+    ],
+    "errors": []
+  }
+]

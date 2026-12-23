@@ -1,0 +1,79 @@
+{
+  "notes": "Fixed NT2 tier 0, equal view, silent, review-mode terminal gesture. Completed draw serial delta / wall time only, not presented FPS; short and noisy software-rendered comparison.",
+  "runs": [
+    {
+      "version": "dev9",
+      "trial": 1,
+      "ms": 9899,
+      "submissions": 11,
+      "submitRate": 1.11,
+      "tier": 0,
+      "warmup": {
+        "ready": true,
+        "ms": 311,
+        "treeAtlas": true,
+        "wordCache": true,
+        "brushChunks": 332,
+        "brushChunkBytes": 2285328,
+        "depthProxyVertices": 5328
+      }
+    },
+    {
+      "version": "dev9",
+      "trial": 2,
+      "ms": 11614,
+      "submissions": 21,
+      "submitRate": 1.81,
+      "tier": 0,
+      "warmup": {
+        "ready": true,
+        "ms": 311,
+        "treeAtlas": true,
+        "wordCache": true,
+        "brushChunks": 332,
+        "brushChunkBytes": 2285328,
+        "depthProxyVertices": 5328
+      }
+    },
+    {
+      "version": "dev10",
+      "trial": 1,
+      "ms": 11157,
+      "submissions": 19,
+      "submitRate": 1.7,
+      "tier": 0,
+      "warmup": {
+        "ready": true,
+        "ms": 420,
+        "treeAtlas": true,
+        "wordCache": true,
+        "brushChunks": 332,
+        "brushChunkBytes": 2285328,
+        "depthProxyVertices": 5328
+      }
+    },
+    {
+      "version": "dev10",
+      "trial": 2,
+      "ms": 11904,
+      "submissions": 23,
+      "submitRate": 1.93,
+      "tier": 0,
+      "warmup": {
+        "ready": true,
+        "ms": 420,
+        "treeAtlas": true,
+        "wordCache": true,
+        "brushChunks": 332,
+        "brushChunkBytes": 2285328,
+        "depthProxyVertices": 5328
+      }
+    }
+  ],
+  "hashes": {
+    "dev9": "6cb2c5021bfbab5520d27eb7dfcb9fecb02c56ee5c37eb2f6132b6f1a274d7fb",
+    "dev10": "ba29e0540fe6fb8b82109580269c89bd9ae0a6e5062cbfc5a294819b9efc1c2d"
+  },
+  "browser": "159.0.8154.6",
+  "status": "PASS"
+}
