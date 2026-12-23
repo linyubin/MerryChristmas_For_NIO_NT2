@@ -31,7 +31,7 @@ const out=process.env.NT2_QA_OUT||'qa-output/wave6';fs.mkdirSync(out,{recursive:
   return page.evaluate(({kind,dir})=>{
    document.getElementById('pause').onclick();
    const c=document.querySelector('#stage'),ev=(type,pt)=>c.dispatchEvent(new PointerEvent(type,{pointerId:4242,button:0,clientX:pt[0],clientY:pt[1],bubbles:true}));
-   const pts=Array.from({length:65},(_,i)=>{const t=i/64,a=dir*t*2*Math.PI;if(kind==='circle')return [500+170*Math.cos(a),510+170*Math.sin(a)];if(kind==='v')return [300+400*t,380+275*(1-Math.abs(2*t-1))];return [500+16*Math.sin(a)**3*13,500-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*13]});
+   const steps=kind==='circle'?12:64,pts=Array.from({length:steps+1},(_,i)=>{const t=i/steps,a=dir*t*2*Math.PI;if(kind==='circle'){const v=dir*t*Math.PI*2*.92+.4,r=130*(1+.10*Math.sin(v*3));return [500+1.34*r*Math.cos(v),510+r*Math.sin(v)];}if(kind==='v')return [300+400*t,380+275*(1-Math.abs(2*t-1))];return [500+16*Math.sin(a)**3*13,500-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*13]});
    ev('pointerdown',pts[0]);pts.slice(1,-1).forEach(p=>ev('pointermove',p));ev('pointerup',pts.at(-1));const s=NOEL_REVIEW.inspect();document.getElementById('pause').onclick();return s;
   },{kind,dir});
  }
@@ -45,9 +45,22 @@ const out=process.env.NT2_QA_OUT||'qa-output/wave6';fs.mkdirSync(out,{recursive:
   else{assert.equal(state.wave6.drawn,n);assert.equal(state.wave6.extraParticles,0);assert.equal(state.wave6.type,kind==='circle'?'ring':'wing');assert.equal(state.wave6.direction,dir);assert.ok(state.wave6.mix>.999);assert.equal(state.heartDrawn,0);assert.equal(state.violetDrawn,0)}
   assert.ok(Math.abs(state.wave6.zoom.effective-1)<.001);assert.equal(state.wave6.zoom.scale,retained);
   if(kind!=='circle'||dir===1)await shot(kind);
+  if(kind==='v'){for(const [age,tag] of [[.94,'wing-folded'],[1.73,'wing-open'],[2.655,'wing-upstroke'],[3.58,'wing-open2']]){
+   const w=await page.evaluate(t=>NOEL_REVIEW.settleAmbient(t),start+age);assert.ok(w.wave6.wingPose);assert.equal(w.wave6.drawn,n);assert.equal(w.glErrors,0);await shot(tag);
+  }}
   results.push({kind,dir,drawn:kind==='heart'?state.heartDrawn:state.wave6.drawn,renderer:state.renderer,glErrors:state.glErrors});
   state=await page.evaluate(t=>NOEL_REVIEW.settleAmbient(t),start+(kind==='heart'?11.1:8.4));assert.equal(state.wave6.drawn,0);assert.equal(state.heartDrawn,0);assert.equal(state.wave6.mix,0);assert.ok(state.violetDrawn>0);assert.equal(state.wave6.zoom.effective,retained);
  }
+ // Actual touch events with a nonuniform 10-segment, slightly open circle.
+ await page.evaluate(()=>{document.getElementById('resetZoom').click();document.getElementById('pause').onclick()});
+ const pts=Array.from({length:11},(_,i)=>{const t=i/10,a=.45+t*Math.PI*2*.91,r=100*(1+.09*Math.sin(a*3));return [500+1.37*r*Math.cos(a),500+r*Math.sin(a)]});
+ await page.evaluate(()=>{window.__gestureQA=[];for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])document.getElementById('stage').addEventListener(type,e=>window.__gestureQA.push([type,e.clientX,e.clientY,performance.now(),e.pointerType]))});const t0=Date.now();await touch('touchStart',[pts[0]]);await page.waitForTimeout(780);for(const p of pts.slice(1))await touch('touchMove',[p]);await touch('touchEnd',[]);
+ const live=await inspect();assert.equal(live.fireCount,before.fireCount,'armed long press must not fire for a circle');assert.equal(live.lastGesture,'circle',JSON.stringify({wave6:live.wave6,inputMs:Date.now()-t0,events:await page.evaluate(()=>window.__gestureQA)}));assert.equal(live.wave6.ringCount,3);
+ results.push({kind:'cdp-sparse-open-circle',inputMs:Date.now()-t0,result:live.lastGesture});await page.evaluate(()=>document.getElementById('pause').onclick());
+ await page.evaluate(t=>NOEL_REVIEW.settleAmbient(t+8.4),live.ambientTime);
+ await page.evaluate(()=>document.getElementById('pause').onclick());const startHold=await inspect();
+ await touch('touchStart',[[520,550]]);await page.waitForTimeout(780);await touch('touchEnd',[]);
+ const held=await inspect();assert.equal(held.fireCount,startHold.fireCount+1);assert.equal(held.lastGesture,'hold');await page.evaluate(()=>document.getElementById('pause').onclick());results.push({kind:'cdp-touch-hold-release',result:held.lastGesture});
  assert.deepEqual(errors,[]);report.push({quality,zoom,results,errors});await page.close();console.log(JSON.stringify(report.at(-1)));
  }
  }finally{await b.close();server.close();fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2))}

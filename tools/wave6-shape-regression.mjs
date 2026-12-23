@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=readFileSync(new URL('../site/app.js',import.meta.url),'utf8');
 const code=src.slice(src.indexOf('const shapeCache='),src.indexOf('function launchSwipeRocket('));
-const api=new Function('const TAU=Math.PI*2,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};let seed=924;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296),R=(a,b)=>lerp(a,b,rnd());let gl=null,clock=0,heartAt=null,heartQueued=false,reduced=false,viewZoom={scale:1,x:0,y:0},frameZoom={scale:1},zoomCount=0;const CUE={treeEnd:13};let calls=[];const draw=(b,n,o)=>calls.push({b,n,o});'+code+';return {initShape,shapeState,draw(type,source,age,m){calls=[];shapeType=type;drawTreeShape(source,{tree:source.n},{alpha:1,size:1.42},m,age);return calls},begin(type,t){shapeType=type;shapeAt=t;},seed:()=>seed,SHAPE_DURATION}')();
+const api=new Function('const TAU=Math.PI*2,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};let seed=924;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296),R=(a,b)=>lerp(a,b,rnd());let A=1000/1100,gl=null,clock=0,heartAt=null,heartQueued=false,reduced=false,viewZoom={scale:1,x:0,y:0},frameZoom={scale:1},zoomCount=0;const CUE={treeEnd:13};let calls=[];const draw=(b,n,o)=>calls.push({b,n,o});'+code+';return {initShape,shapeState,draw(type,source,age,m){calls=[];shapeType=type;drawTreeShape(source,{tree:source.n},{alpha:1,size:1.42,sc:2.35},m,age);return calls},begin(type,t){shapeType=type;shapeAt=t;},seed:()=>seed,wingPose,wingCamera,SHAPE_DURATION}')();
 for(const n of [2400,15800,42000]){
  const source={n,alt:new Float32Array(n*3),color:new Float32Array(n*3),meta:new Float32Array(n*2),sprites:[]};
  for(const type of ['ring','wing']){
@@ -14,4 +14,7 @@ for(const n of [2400,15800,42000]){
  api.begin(type,30);assert.equal(api.shapeState(30,32).mix,1);assert.equal(api.shapeState(30,38.2).mix,0);
  }
 }
+assert.ok(api.wingPose(.5).spread<.40);assert.ok(api.wingPose(1.73).spread>.99);
+assert.ok(api.wingPose(2.655).spread<.85);assert.ok(api.wingPose(3.58).spread>.99);assert.ok(api.wingPose(7.9).spread<.60);
+assert.equal(api.wingPose(.2,true).spread,1);
 console.log('PASS: shared source buffers; 2 static targets per profile; equal wing sides; one draw; full restoration');

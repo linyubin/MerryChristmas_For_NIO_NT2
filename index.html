@@ -56,7 +56,7 @@ let seed=924;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294
 const profiles={high:{galaxy:48000,tree:34000,family:15000,stars:10000,rings:4200,fx:1900,pixels:3600000,dpr:1.85,fps:60},balanced:{galaxy:26000,tree:18000,family:8500,stars:5200,rings:2300,fx:960,pixels:1800000,dpr:1.35,fps:45},nt2:{galaxy:17500,tree:15800,family:1,stars:3000,rings:900,fx:640,pixels:1250000,dpr:1.12,fps:30},car:{galaxy:15000,tree:11000,family:4200,stars:2800,rings:1200,fx:560,pixels:1000000,dpr:1.12,fps:30},lite:{galaxy:7200,tree:5200,family:2800,stars:1500,rings:650,fx:320,pixels:650000,dpr:1,fps:24},safe:{galaxy:2400,tree:2400,family:1600,stars:520,rings:280,fx:220,pixels:650000,dpr:1,fps:24}};
 const params=new URLSearchParams(location.search),frag=new URLSearchParams(location.hash.slice(1));let requested=profiles[params.get('quality')]?params.get('quality'):'auto',layout=['square','wide'].includes(params.get('layout'))?params.get('layout'):'auto',active='car',gl,ctx,prog,attrs,unis,renderer='unknown',gpu='unknown',glVersion='none',webglError='',canvas=$('stage'),overlay=$('effects'),ox=overlay.getContext('2d'),W=1,H=1,A=1,dpr=1,scale=3,square=true,clock=0,showTime=0,started=false,paused=false,finished=false,last=performance.now(),lastDraw=0,perfStart=last,perfFrames=0,fps=0,badWindows=0,beat=0,mode='wish',greeting={name:(frag.get('to')||'').slice(0,24),msg:(frag.get('message')||'').slice(0,100)};
 const CUE=Object.freeze({formEnd:2.5,tiltStart:5.8,tiltEnd:8.8,treeEnd:13,decorStart:11,decorEnd:16,peak:17,gather:18,writeStart:19.5,writeEnd:25,dockStart:26.3,dockEnd:29,end:30});
-const BUILD='2.1-beta1-w5c-r3-nt2-interactive-dev10';
+const BUILD='2.1-beta1-w5c-r3-nt2-interactive-dev11';
 const BACKGROUND_BLEED=.04;
 const FLOOR_Y=-3.76, TREE_BASE_Y=-3.02, HOLD_MS=650, TAP_SLOP=14;
 const END=CUE.end,WRITE_START=CUE.writeStart,WRITE_END=CUE.writeEnd,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -106,7 +106,7 @@ void main(){float morph=u_morph;float heartGroupID=0.;float reveal=1.,angle=u_an
  }
  vec3 p=mix(a_pos,a_alt,morph);float c=cos(angle),s=sin(angle);if(u_kind>5.5){
   vec3 from=a_pos,to=a_alt;from.xz=mat2(c,-s,s,c)*from.xz;float cc=cos(u_tilt),ss=sin(u_tilt);
-  if(u_kind<6.5){float ca=cos(u_flat),sa=sin(u_flat);to.xy=mat2(ca,sa,-sa,ca)*to.xy;to.yz=mat2(cc,ss,-ss,cc)*to.yz;}else{float side=sign(to.x);to.xz=mat2(cc,-side*ss,side*ss,cc)*to.xz;}
+  if(u_kind<6.5){float ca=cos(u_flat),sa=sin(u_flat);to.xy=mat2(ca,sa,-sa,ca)*to.xy;to.yz=mat2(cc,ss,-ss,cc)*to.yz;}else{float side=sign(to.x),ca=cos(u_flat),sa=sin(u_flat);to.x-=side*.12;to.xz=mat2(cc,-side*ss,side*ss,cc)*to.xz;to.xy=mat2(ca,side*sa,-side*sa,ca)*to.xy;to.x+=side*.12;}
   p=mix(from,to,morph);
  }else if(u_kind>4.5){
   vec3 from=a_pos,to=a_alt;from.xz=mat2(c,-s,s,c)*from.xz;
@@ -390,7 +390,7 @@ function draw(b,n,{kind=0,angle=0,sc=scale,x=0,y=0,alpha=1,m=0,size=1,tilt=.4,fl
    const fx=c*b.pos[k]+s*b.pos[k+2],fz=-s*b.pos[k]+c*b.pos[k+2];
    let tx=b.alt[k],ty=b.alt[k+1],tz=b.alt[k+2];
    if(kind===6){const ca=Math.cos(flat),sa=Math.sin(flat),xx=ca*tx-sa*ty;ty=sa*tx+ca*ty;tx=xx;const yy=ct*ty-st*tz;tz=st*ty+ct*tz;ty=yy}
-   else{const side=Math.sign(tx),xx=ct*tx+side*st*tz;tz=-side*st*tx+ct*tz;tx=xx}
+   else{const side=Math.sign(tx),hx=tx-side*.12,xx=ct*hx+side*st*tz;tz=-side*st*hx+ct*tz;const ca=Math.cos(flat),sa=Math.sin(flat);tx=ca*xx-side*sa*ty+side*.12;ty=side*sa*xx+ca*ty}
    px=lerp(fx,tx,m);py=lerp(b.pos[k+1],ty,m);pz=lerp(fz,tz,m);
   }else if(kind===3){
    const xx=c*px-s*py;py=s*px+c*py;px=xx;
@@ -540,8 +540,8 @@ function shapeTarget(type,i){
   return [(r+.09*Math.cos(b))*Math.cos(a),(r+.09*Math.cos(b))*Math.sin(a)*[.79,.93,.74][lane],z];
  }
  const side=i%2?1:-1,j=Math.floor(i/2),covert=Math.floor(j/12)%4===0,k=j%12,t=k/11,u=Math.pow(rnd(),.82);
- const rootX=.25+.62*t,rootY=.28-.58*t,tipX=lerp(3.52,1.12,t*t),tipY=lerp(2.65,-2.45,t);
- const q=covert?u*.61:u,dx=tipX-rootX,dy=tipY-rootY,l=Math.hypot(dx,dy),width=(covert?.18:.24)*Math.pow(Math.sin(Math.PI*q),.67)*R(-1,1);
+ const rootX=.12+.64*t,rootY=.22-.66*t,tipX=lerp(4.33,1.24,t*t),tipY=lerp(3.03,-2.72,t);
+ const q=covert?u*.61:u,dx=tipX-rootX,dy=tipY-rootY,l=Math.hypot(dx,dy),width=(covert?.20:.27)*Math.pow(Math.sin(Math.PI*q),.67)*R(-1,1);
  const x=rootX+dx*q+.35*Math.sin(Math.PI*q)-dy/l*width,y=rootY+dy*q+.28*Math.sin(Math.PI*q)+dx/l*width;
  return [side*x,y,.32*Math.sin(Math.PI*q)+R(-.20,.20)+(covert?.22:0)];
 }
@@ -566,14 +566,24 @@ function shapeState(t,now){
 function triggerShape(type,direction=1){
  if(heartAt!==null||heartQueued||shapeAt!==null||shapeQueued){toast('当前特效结束后再试');return}
  if(showTime<CUE.treeEnd){shapeQueued={type,direction};toast('光之树成形后绽放')}else{shapeAt=clock;shapeType=type;shapeDirection=direction;sparks=[];comets=[];ripples=[]}
- if(type==='ring')ringCount++;else wingCount++;gestureCount++;lastGesture=type==='ring'?'circle':'v';
+ if(type==='ring')ringCount++;else wingCount++;gestureCount++;lastGesture=type==='ring'?'circle':'v';if(showTime>=CUE.treeEnd)toast(type==='ring'?'星轨银河':'天使之翼');
 }
+function wingPose(age,quiet=false){
+ if(quiet)return {hinge:0,lift:0,spread:1,phase:'open'};
+ const unfold=ease((age-.55)/1.18),fold=ease((age-6.4)/1.35);
+ const flap=age<1.73?0:(.5-.5*Math.cos((age-1.73)*TAU/1.85))*.60;
+ const hinge=lerp(1.18,flap,unfold)+(1.04-flap)*fold;
+ const lift=lerp(-.26,.09+.12*Math.sin((age-1.73)*TAU/1.85),unfold)*(1-fold)-.18*fold;
+ return {hinge,lift,spread:Math.cos(hinge),phase:age<.55?'gather':age<1.73?'unfold':age<6.4?'flap':'return'};
+}
+function wingCamera(sc,aspect){return Math.min(sc,aspect*10.8*.94/4.35,2.94)}
 function drawTreeShape(source,p,opts,m,age){
  shapeDrawn=Math.min(p.tree,source.n);
- const ring=shapeType==='ring',tilt=ring?(reduced?.32:.34+.22*Math.sin(age*.72)):(reduced?0:.25+.24*Math.sin(age*TAU/1.62));
- draw(initShape(source,shapeType),shapeDrawn,{...opts,kind:ring?6:7,m,tilt,flat:reduced?0:-shapeDirection*age*.66,alpha:lerp(opts.alpha,gl?1.26:1,m),size:lerp(opts.size,1.75,m)});
+ const ring=shapeType==='ring',pose=ring?null:wingPose(age,reduced),tilt=ring?(reduced?.32:.34+.22*Math.sin(age*.72)):pose.hinge;
+ const sc=ring?opts.sc:lerp(opts.sc,wingCamera(opts.sc,A),m);
+ draw(initShape(source,shapeType),shapeDrawn,{...opts,sc,kind:ring?6:7,m,tilt,flat:ring?(reduced?0:-shapeDirection*age*.66):pose.lift,alpha:lerp(opts.alpha,gl?1.26:1,m),size:lerp(opts.size,1.75,m)});
 }
-function shapeDiag(){return {type:shapeType,queued:shapeQueued?.type??null,direction:shapeDirection,mix:shapeMix,drawn:shapeDrawn,extraParticles:0,ringCount,wingCount,zoom:{...viewZoom,effective:frameZoom.scale,count:zoomCount}}}
+function shapeDiag(){return {wingPose:shapeType==='wing'&&shapeAt!==null?wingPose(Math.max(0,clock-shapeAt),reduced):null,type:shapeType,queued:shapeQueued?.type??null,direction:shapeDirection,mix:shapeMix,drawn:shapeDrawn,extraParticles:0,ringCount,wingCount,zoom:{...viewZoom,effective:frameZoom.scale,count:zoomCount}}}
 function launchSwipeRocket(x0,y0,x1,y1){
  const sx=clamp(x0,0,W),sy=clamp(y0,0,H),ex=clamp(x1,W*.13,W*.87),ey=clamp(y1,H*.10,H*.42);
  const dx=ex-sx,dy=ey-sy;
@@ -1145,23 +1155,33 @@ function normalizeStroke(input,n=48){
 let gestureTemplates=null;
 function templateScore(points,template){let best=Infinity;const n=points.length;
  for(let direction of [1,-1])for(let offset=0;offset<n;offset++){let sum=0;for(let i=0;i<n;i++)sum+=strokeDistance(points[i],template[(offset+direction*i+n)%n]);best=Math.min(best,sum/n)}return best}
+// Device touch paths can have only a handful of samples, elliptical distortion and an open seam.
+function roundStroke(points,bw,bh,x0,y0){
+ const center=[x0+bw*.5,y0+bh*.5],q=points.map(p=>[(p[0]-center[0])/(bw*.5),(p[1]-center[1])/(bh*.5)]);
+ let turn=0,travel=0;for(let i=1;i<q.length;i++){const a=q[i-1],b=q[i],d=Math.atan2(a[0]*b[1]-a[1]*b[0],a[0]*b[0]+a[1]*b[1]);turn+=d;travel+=Math.abs(d)}
+ if(Math.abs(turn)<TAU*.79||Math.abs(turn)>TAU*1.35||Math.abs(turn)/Math.max(travel,.001)<.83)return false;
+ // Angular radial profile rejects square-like loops while tolerating gradual wobble and tilted ellipses.
+ const closed=normalizeStroke([...points,points[0]]),mx=Math.max(bw,bh),rs=closed.map(p=>[p[0]*mx/bw,p[1]*mx/bh]);
+ const radii=rs.map(p=>Math.hypot(...p)),r=radii.reduce((a,b)=>a+b,0)/radii.length;
+ if(!r||Math.min(...radii)<r*.50)return false;
+ const cv=Math.sqrt(radii.reduce((a,b)=>a+(b-r)**2,0)/radii.length)/r;
+ let re4=0,im4=0;
+ for(let i=0;i<rs.length;i++){const a=Math.atan2(rs[i][1],rs[i][0]),v=radii[i]/r-1;re4+=v*Math.cos(a*4);im4+=v*Math.sin(a*4)}
+ return cv<.20&&2*Math.hypot(re4,im4)/rs.length<.075;
+}
 function classifyStroke(points,w,h){
  if(points.length<2)return 'none';
  const a=points[0],b=points.at(-1),dx=b[0]-a[0],dy=b[1]-a[1],dist=Math.hypot(dx,dy),duration=Math.max(1,b[2]-a[2]);
  const length=points.slice(1).reduce((s,p,i)=>s+strokeDistance(p,points[i]),0);
  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),bw=Math.max(...xs)-Math.min(...xs),bh=Math.max(...ys)-Math.min(...ys),diag=Math.hypot(bw,bh),short=Math.min(w,h);
- if(points.length>=12&&Math.min(bw,bh)>=Math.max(70,short*.085)&&bw/bh>.48&&bw/bh<1.9&&dist<diag*.26&&length>diag*1.55&&duration<4500){
+ if(points.length>=7&&Math.min(bw,bh)>=Math.max(40,short*.050)&&bw/bh>.48&&bw/bh<1.95&&dist<diag*.43&&length>diag*1.40&&duration<20000){
   const closed=[...points,b===a?a:points[0]],p=normalizeStroke(closed);
   if(!gestureTemplates){const shapes=[];for(const tilt of [-.32,-.16,0,.16,.32]){
     const c=Math.cos(tilt),s=Math.sin(tilt),r=Array.from({length:193},(_,i)=>{const [x,y]=heartPathPoint(i/192*TAU);return [c*x-s*y,s*x+c*y]});shapes.push(normalizeStroke(r))}
    const circle=normalizeStroke(Array.from({length:193},(_,i)=>[Math.cos(i/192*TAU),Math.sin(i/192*TAU)]));gestureTemplates={shapes,circle}}
   const score=Math.min(...gestureTemplates.shapes.map(s=>templateScore(p,s))),round=templateScore(p,gestureTemplates.circle);
-  if(score<.115&&score+.018<round)return 'heart';
-  if(round<.083&&round+.016<score&&bw/bh>.71&&bw/bh<1.41){
-   const radii=p.map(q=>Math.hypot(q[0]*Math.max(bw,bh)/bw,q[1]*Math.max(bw,bh)/bh)),r=radii.reduce((a,b)=>a+b,0)/p.length;
-   const cv=Math.sqrt(radii.reduce((a,b)=>a+(b-r)**2,0)/p.length)/r;
-   if(cv<.075&&Math.max(...radii)/Math.min(...radii)<1.16)return 'circle';
-  }
+  if(points.length>=12&&Math.min(bw,bh)>=Math.max(70,short*.085)&&bw/bh<1.9&&dist<diag*.26&&length>diag*1.55&&duration<4500&&score<.115&&score+.018<round)return 'heart';
+  if(round<.155&&round<=score+.012&&bw/bh>.53&&bw/bh<1.85&&roundStroke(points,bw,bh,Math.min(...xs),Math.min(...ys)))return 'circle';
  }
  if(points.length>=4&&duration<=3200&&bw>=short*.12&&bh>=short*.09&&dist>diag*.48){
   let k=0;for(let i=1;i<points.length;i++)if(points[i][1]>points[k][1])k=i;
@@ -1188,7 +1208,11 @@ function clearSinglePointer(){
 }
 function triggerHold(now){
  if(!pointer.down||pointer.dragged||pointer.held||now-pointer.start<HOLD_MS)return;
- pointer.held=true;lastGesture='hold';
+ pointer.held=true;
+ // On touchscreens the next move can arrive late under heavy rendering. Arm the
+ // long press, but let a subsequent stroke win until release.
+ if(pointer.touch){toast('松开释放烟花');return}
+ pointer.fired=true;lastGesture='hold';
  burst((pointer.x+1)/2,(1-pointer.y)/2,Math.floor(profiles[active].fx*.60));
 }
 function circleDirection(points){let area=0;for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length];area+=a[0]*b[1]-a[1]*b[0]}return area>=0?1:-1}
@@ -1210,20 +1234,21 @@ function bindPointer(){
   if(pointer.down)return;
   const now=performance.now();
   Object.assign(pointer,{id:e.pointerId,down:true,start:now,sx:e.clientX,sy:e.clientY,
-   x:e.clientX/W*2-1,y:1-e.clientY/H*2,held:false,dragged:false,fired:false,
+   x:e.clientX/W*2-1,y:1-e.clientY/H*2,touch:e.pointerType==='touch',held:false,dragged:false,fired:false,
    force:0,history:[[e.clientX,e.clientY,now]],stroke:[[e.clientX,e.clientY,now]]});
   try{canvas.setPointerCapture(e.pointerId)}catch{}
  });
  canvas.addEventListener('pointermove',e=>{
   if(contacts.has(e.pointerId))contacts.set(e.pointerId,[e.clientX,e.clientY]);
   if(multiTouch){if(pinch&&contacts.size===2){const m=pinchMetrics();Object.assign(viewZoom,zoomCamera(pinch.base,m.distance/pinch.distance,pinch.center,m.center));updateZoomControl()}return}
-  if(e.pointerId!==pointer.id||pointer.held)return;
+  if(e.pointerId!==pointer.id||(pointer.held&&!pointer.touch))return;
   const now=performance.now(),dx=e.clientX-pointer.sx,dy=e.clientY-pointer.sy,dist=Math.hypot(dx,dy);
   pointer.x=e.clientX/W*2-1;
   pointer.y=1-e.clientY/H*2;
-  if(dist>TAP_SLOP)pointer.dragged=true;
+  if(dist>TAP_SLOP){pointer.dragged=true;if(pointer.touch)pointer.held=false}
   if(!pointer.dragged)return;
   pointer.force=1.25;
+  for(const q of (e.getCoalescedEvents?.()||[]))appendStroke(q.clientX,q.clientY,now);
   appendStroke(e.clientX,e.clientY,now);
  });
  canvas.addEventListener('pointerup',e=>{
@@ -1231,10 +1256,11 @@ function bindPointer(){
   contacts.delete(e.pointerId);
   if(e.pointerId!==pointer.id)return;
   const now=performance.now();
-  if(Math.hypot(e.clientX-pointer.sx,e.clientY-pointer.sy)>TAP_SLOP)pointer.dragged=true;
+  if(Math.hypot(e.clientX-pointer.sx,e.clientY-pointer.sy)>TAP_SLOP){pointer.dragged=true;if(pointer.touch)pointer.held=false}
   pointer.x=e.clientX/W*2-1;
   pointer.y=1-e.clientY/H*2;
   triggerHold(now);
+  if(pointer.held&&pointer.touch&&!pointer.dragged&&!pointer.fired){pointer.fired=true;lastGesture='hold';burst((pointer.x+1)/2,(1-pointer.y)/2,Math.floor(profiles[active].fx*.60))}
   if(!pointer.held&&!pointer.dragged){addRipple(e.clientX,e.clientY,1.35);lastGesture='tap'}
   else if(!pointer.held&&pointer.dragged){appendStroke(e.clientX,e.clientY,now,true);const kind=classifyStroke(pointer.stroke,W,H);
    if(kind==='heart')triggerHeart();
