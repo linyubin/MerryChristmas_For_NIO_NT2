@@ -54,7 +54,7 @@ let seed=924;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294
 const profiles={high:{galaxy:48000,tree:34000,family:15000,stars:10000,rings:4200,fx:1900,pixels:3600000,dpr:1.85,fps:60},balanced:{galaxy:26000,tree:18000,family:8500,stars:5200,rings:2300,fx:960,pixels:1800000,dpr:1.35,fps:45},nt2:{galaxy:17500,tree:15800,family:1,stars:3000,rings:900,fx:640,pixels:1250000,dpr:1.12,fps:30},car:{galaxy:15000,tree:11000,family:4200,stars:2800,rings:1200,fx:560,pixels:1000000,dpr:1.12,fps:30},lite:{galaxy:7200,tree:5200,family:2800,stars:1500,rings:650,fx:320,pixels:650000,dpr:1,fps:24},safe:{galaxy:2400,tree:2400,family:1600,stars:520,rings:280,fx:220,pixels:650000,dpr:1,fps:24}};
 const params=new URLSearchParams(location.search),frag=new URLSearchParams(location.hash.slice(1));let requested=profiles[params.get('quality')]?params.get('quality'):'auto',layout=['square','wide'].includes(params.get('layout'))?params.get('layout'):'auto',active='car',gl,ctx,prog,attrs,unis,renderer='unknown',gpu='unknown',glVersion='none',webglError='',canvas=$('stage'),overlay=$('effects'),ox=overlay.getContext('2d'),W=1,H=1,A=1,dpr=1,scale=3,square=true,clock=0,showTime=0,started=false,paused=false,finished=false,last=performance.now(),lastDraw=0,perfStart=last,perfFrames=0,fps=0,badWindows=0,beat=0,mode='wish',greeting={name:(frag.get('to')||'').slice(0,24),msg:(frag.get('message')||'').slice(0,100)};
 const CUE=Object.freeze({formEnd:2.5,tiltStart:5.8,tiltEnd:8.8,treeEnd:13,decorStart:11,decorEnd:16,peak:17,gather:18,writeStart:19.5,writeEnd:25,dockStart:26.3,dockEnd:29,end:30});
-const BUILD='2.1-beta1-w5c-r3-nt2-interactive-dev8';
+const BUILD='2.1-beta1-w5c-r3-nt2-interactive-dev9';
 const BACKGROUND_BLEED=.04;
 const FLOOR_Y=-3.76, TREE_BASE_Y=-3.02, HOLD_MS=650, TAP_SLOP=14;
 const END=CUE.end,WRITE_START=CUE.writeStart,WRITE_END=CUE.writeEnd,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -74,15 +74,15 @@ function cueAt(t){return t>=CUE.end?'terminal':t>=CUE.dockEnd?'terminal-entry':t
 const pointer={id:null,down:false,x:0,y:0,sx:0,sy:0,start:0,held:false,dragged:false,fired:false,force:0,history:[],stroke:[]};let gestureCount=0,meteorCount=0,fireCount=0,heartCount=0,swipeFireCount=0,lastGesture='none',heartAt=null,rocketBoomAt=null,comets=[],sparks=[],snow=[],ripples=[],ornaments=[],events=new Set(),toastTimer;
 const RIPPLE_LIMIT=3, rippleField=new Float32Array(RIPPLE_LIMIT*4), warpedPoint=[0,0];
 let rippleWidth=0;
-const VS=`attribute vec3 a_pos,a_alt,a_color;attribute vec2 a_meta;uniform float u_time,u_angle,u_aspect,u_scale,u_dpr,u_beat,u_kind,u_force,u_alpha,u_morph,u_size,u_tilt,u_flat;uniform mediump float u_depthPass;uniform vec2 u_offset,u_pointer;uniform vec4 u_waves[3];uniform float u_waveWidth,u_spiral,u_giftMotion,u_heartPulse;uniform vec3 u_heartTint;uniform vec4 u_heartGroups[6];uniform vec3 u_heartColors[6];varying mediump vec3 v_color;varying mediump float v_alpha;
+const VS=`attribute vec3 a_pos,a_alt,a_color;attribute vec2 a_meta;uniform float u_time,u_angle,u_aspect,u_scale,u_dpr,u_beat,u_kind,u_force,u_alpha,u_morph,u_size,u_tilt,u_flat;uniform mediump float u_depthPass;uniform vec2 u_offset,u_pointer;uniform vec4 u_waves[3];uniform float u_waveWidth,u_spiral,u_giftMotion,u_heartPulse,u_heartCount;uniform vec3 u_heartTint;uniform vec4 u_heartGroups[8];uniform vec3 u_heartColors[8];varying mediump vec3 v_color;varying mediump float v_alpha;
 vec2 waveShift(vec2 p,vec4 w){
  if(w.w==0.)return vec2(0.);
  vec2 d=p-w.xy;
  float r=length(d),side=(w.z-r)/u_waveWidth,envelope=max(0.,1.-abs(side));
  return d*(w.w*6.75*side*envelope*envelope/max(r,.001));
 }
-vec4 heartGroup(float g){if(g<1.5)return u_heartGroups[0];if(g<2.5)return u_heartGroups[1];if(g<3.5)return u_heartGroups[2];if(g<4.5)return u_heartGroups[3];if(g<5.5)return u_heartGroups[4];return u_heartGroups[5];}
-vec3 heartColor(float g){if(g<.5)return u_heartTint;if(g<1.5)return u_heartColors[0];if(g<2.5)return u_heartColors[1];if(g<3.5)return u_heartColors[2];if(g<4.5)return u_heartColors[3];if(g<5.5)return u_heartColors[4];return u_heartColors[5];}
+vec4 heartGroup(float g){if(g<1.5)return u_heartGroups[0];if(g<2.5)return u_heartGroups[1];if(g<3.5)return u_heartGroups[2];if(g<4.5)return u_heartGroups[3];if(g<5.5)return u_heartGroups[4];if(g<6.5)return u_heartGroups[5];if(g<7.5)return u_heartGroups[6];return u_heartGroups[7];}
+vec3 heartColor(float g){if(g<.5)return u_heartTint;if(g<1.5)return u_heartColors[0];if(g<2.5)return u_heartColors[1];if(g<3.5)return u_heartColors[2];if(g<4.5)return u_heartColors[3];if(g<5.5)return u_heartColors[4];if(g<6.5)return u_heartColors[5];if(g<7.5)return u_heartColors[6];return u_heartColors[7];}
 void main(){float morph=u_morph;float heartGroupID=0.;float reveal=1.,angle=u_angle;
  if(u_kind< -1.5){
   float h=clamp((a_alt.y+3.02)/6.02,0.,1.);
@@ -93,7 +93,7 @@ void main(){float morph=u_morph;float heartGroupID=0.;float reveal=1.,angle=u_an
  vec3 p=mix(a_pos,a_alt,morph);float c=cos(angle),s=sin(angle);if(u_kind>4.5){
   vec3 from=a_pos,to=a_alt;from.xz=mat2(c,-s,s,c)*from.xz;
   from.y+=sin(u_time*1.2+a_meta.y*51.)*.008;
-  heartGroupID=floor((a_alt.z+2.5)/5.);to.z-=heartGroupID*5.;
+  heartGroupID=floor((a_alt.z+2.5)/5.);to.z-=heartGroupID*5.;if(heartGroupID>.5)heartGroupID=1.+mod(heartGroupID-1.,max(1.,u_heartCount));
   if(heartGroupID<.5){to*=u_heartPulse;float hc=cos(u_tilt),hs=sin(u_tilt);to.xz=mat2(hc,-hs,hs,hc)*to.xz;}
   else{vec4 f=heartGroup(heartGroupID);to*=f.z;float hc=cos(f.w),hs=sin(f.w);to.xz=mat2(hc,-hs,hs,hc)*to.xz;to.xy+=f.xy;}
   p=mix(from,to,morph);
@@ -111,7 +111,7 @@ void main(){float morph=u_morph;float heartGroupID=0.;float reveal=1.,angle=u_an
  gl_Position=vec4(clip*dep,(44./36.)*dep-320./36.,dep);float tw=.83+.17*sin(u_time*(1.+a_meta.y*2.)+a_meta.y*67.);gl_PointSize=clamp(a_meta.x*u_dpr*u_size*(11.5/dep)*(1.18+u_beat*.13),.9,36.);float facing=u_kind<-.5&&u_kind> -1.5?mix(.17,1.,smoothstep(-.22,.28,p.z)):1.;float flow=(u_kind< -1.1&&u_kind> -1.4)?mix(.38,1.,.5+.5*sin(p.y*4.2-u_time*2.7)):1.;v_alpha=u_alpha*tw*facing*reveal*flow;v_color=a_color*(u_kind<.5?mix(.74,1.,smoothstep(-2.8,2.8,p.z)):1.);if(u_kind>4.5){float light=smoothstep(-1.5,1.5,p.z);vec3 tint=heartColor(heartGroupID);vec3 rose=mix(tint*.67,mix(tint,vec3(1.,.94,.98),.38),light);if(heartGroupID>.5)rose=mix(tint*.80,vec3(1.,.96,.98),.14+light*.20);v_color=mix(a_color*mix(.74,1.,smoothstep(-2.8,2.8,p.z)),rose,morph);}}`;
 const FS=`precision mediump float;varying mediump vec3 v_color;varying mediump float v_alpha;uniform mediump float u_depthPass;void main(){if(u_depthPass>.5){gl_FragColor=vec4(0.);return;}float r=length(gl_PointCoord-.5)*2.;float a=(.86*exp(-r*r*7.5)+.27*exp(-r*r*2.6))*(1.-smoothstep(.76,1.,r));gl_FragColor=vec4(v_color,a*v_alpha);}`;
 function shader(type,src){let sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
-function initGL(){gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:true,premultipliedAlpha:true,powerPreference:requested==='high'?'high-performance':'low-power'});if(!gl)throw Error('WebGL unavailable');let ext=gl.getExtension('WEBGL_debug_renderer_info');gpu=gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER);glVersion=gl.getParameter(gl.VERSION);prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);attrs=['a_pos','a_alt','a_color','a_meta'].map(n=>gl.getAttribLocation(prog,n));unis={};for(let k of ['time','angle','aspect','scale','dpr','beat','kind','force','alpha','morph','size','tilt','flat','depthPass','offset','pointer','waveWidth','spiral','giftMotion'])unis[k]=gl.getUniformLocation(prog,'u_'+k);unis.waves=gl.getUniformLocation(prog,'u_waves[0]');unis.heartPulse=gl.getUniformLocation(prog,'u_heartPulse');unis.heartTint=gl.getUniformLocation(prog,'u_heartTint');unis.heartGroups=gl.getUniformLocation(prog,'u_heartGroups[0]');unis.heartColors=gl.getUniformLocation(prog,'u_heartColors[0]');gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.uniform1f(unis.depthPass,0);renderer='WebGL 1';}
+function initGL(){gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:true,premultipliedAlpha:true,powerPreference:requested==='high'?'high-performance':'low-power'});if(!gl)throw Error('WebGL unavailable');let ext=gl.getExtension('WEBGL_debug_renderer_info');gpu=gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER);glVersion=gl.getParameter(gl.VERSION);prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);attrs=['a_pos','a_alt','a_color','a_meta'].map(n=>gl.getAttribLocation(prog,n));unis={};for(let k of ['time','angle','aspect','scale','dpr','beat','kind','force','alpha','morph','size','tilt','flat','depthPass','offset','pointer','waveWidth','spiral','giftMotion'])unis[k]=gl.getUniformLocation(prog,'u_'+k);unis.waves=gl.getUniformLocation(prog,'u_waves[0]');unis.heartPulse=gl.getUniformLocation(prog,'u_heartPulse');unis.heartCount=gl.getUniformLocation(prog,'u_heartCount');unis.heartTint=gl.getUniformLocation(prog,'u_heartTint');unis.heartGroups=gl.getUniformLocation(prog,'u_heartGroups[0]');unis.heartColors=gl.getUniformLocation(prog,'u_heartColors[0]');gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.uniform1f(unis.depthPass,0);renderer='WebGL 1';}
 function fallback(reason){webglError=reason;gl=null;resetFrameStats();clearPointer();occlusionProxy=null;occlusionMode='attenuation';const c=canvas.cloneNode();canvas.replaceWith(c);canvas=c;ctx=canvas.getContext('2d');renderer='Canvas 2D';active='safe';sparks.length=Math.min(sparks.length,profiles.safe.fx);$('quality').value='safe';bindPointer();resize();if(requested!=='safe')toast('WebGL 初始化失败，实际运行：Canvas 兼容模式')}
 function detect(){
  if(!gl)return 'safe';
@@ -362,7 +362,7 @@ function draw(b,n,{kind=0,angle=0,sc=scale,x=0,y=0,alpha=1,m=0,size=1,tilt=.4,fl
   if(reveal<=0)continue;
   let px=lerp(b.pos[k],b.alt[k],local),py=lerp(b.pos[k+1],b.alt[k+1],local),pz=lerp(b.pos[k+2],b.alt[k+2],local);
   let heartID=0;
-  if(kind===5){const fx=c*b.pos[k]+s*b.pos[k+2],fz=-s*b.pos[k]+c*b.pos[k+2];heartID=heartGroupForZ(b.alt[k+2]);const z=b.alt[k+2]-heartID*5,frame=heartFrame;
+  if(kind===5){const fx=c*b.pos[k]+s*b.pos[k+2],fz=-s*b.pos[k]+c*b.pos[k+2];heartID=heartGroupForZ(b.alt[k+2]);const z=b.alt[k+2]-heartID*5,frame=heartFrame;if(heartID>0)heartID=1+(heartID-1)%frame.groups.length;
    let tx,ty,tz;
    if(heartID===0){tx=(ct*b.alt[k]+st*z)*frame.pulse;ty=b.alt[k+1]*frame.pulse;tz=(-st*b.alt[k]+ct*z)*frame.pulse}
    else{const f=frame.groups[heartID-1];tx=(f.c*b.alt[k]+f.s*z)*f.size+f.x;ty=b.alt[k+1]*f.size+f.y;tz=(-f.s*b.alt[k]+f.c*z)*f.size}
@@ -412,7 +412,7 @@ function flare(x,y,r,alpha=1){if(active==='nt2'){ox.save();ox.globalAlpha=alpha;
 function ribbon(points,width,alpha){if(points.length<2)return;ox.lineCap='round';ox.lineJoin='round';for(let i=1;i<points.length;i++){let t=i/(points.length-1),a=points[i-1],b=points[i],v=Math.pow(t,1.65)*alpha;ox.beginPath();ox.moveTo(...a);ox.lineTo(...b);ox.strokeStyle=`rgba(255,154,57,${v*.16})`;ox.lineWidth=Math.max(.25,width*4*t);ox.stroke();ox.strokeStyle=`rgba(255,208,125,${v*.86})`;ox.lineWidth=Math.max(.18,width*t);ox.stroke();ox.strokeStyle=`rgba(255,252,222,${v*.75})`;ox.lineWidth=Math.max(.14,width*.33*t);ox.stroke()}}
 function heartPathPoint(t){return [16*Math.sin(t)**3,-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))]}
 let gestureHeartBatch=null,heartDrawn=0,heartMainDrawn=0,heartSatelliteDrawn=0,heartSatelliteCount=0,heartQueued=false,heartMix=0,heartFlights=null,heartFrame=null;
-const heartTreeCache=new Map(),heartSprites=new Map(),HEART_SAT_GROUPS=6,HEART_SAT_STRIDE=8;
+const heartTreeCache=new Map(),heartSprites=new Map(),HEART_SAT_GROUPS=8,HEART_SAT_STRIDE=8,HEART_BEAT_START=1,HEART_PERIOD=1.36,HEART_BEATS=6,HEART_HOLD_END=HEART_BEAT_START+HEART_PERIOD*HEART_BEATS,HEART_RETURN=1.7,HEART_DURATION=HEART_HOLD_END+HEART_RETURN;
 // Equal projected-area rejection sampling of a heart implicit surface.
 // Unlike radial sampling of sin^3(t), it has no singular density at x=0.
 function heartField(x,y,z=0){const q=x*x+y*y+2.25*z*z-1;return q*q*q-(x*x+.1125*z*z)*y*y*y}
@@ -435,19 +435,40 @@ function initGestureHeart(source=tree){
  if(gl){const target=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,target);gl.bufferData(gl.ARRAY_BUFFER,b.alt,gl.STATIC_DRAW);b.buffers=[source.buffers[1],target,source.buffers[2],source.buffers[3]]}
  heartTreeCache.set(source,b);if(source===tree)gestureHeartBatch=b;return b;
 }
-const SAT_COLORS=[[1,.32,.51],[.38,.83,1],[.52,1,.69],[1,.75,.26],[.84,.48,1],[1,.49,.78]];
-function newHeartFlights(random=Math.random){
- const colors=SAT_COLORS.slice();for(let i=colors.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[colors[i],colors[j]]=[colors[j],colors[i]]}
- const first=random()<.5?-1:1;
- return Array.from({length:HEART_SAT_GROUPS},(_,i)=>({color:colors[i],side:i%2? -first:first, lane:Math.floor(i/2),x:.83+random()*.035,y:[-.52,.04,.60][Math.floor(i/2)]+(random()-.5)*.11,delay:.56+i*.12+random()*.09,size:.120+random()*.034,turn:(random()-.5)*.8,phase:random()*TAU}));
+const SAT_COLORS=[[1,.32,.51],[.38,.83,1],[.52,1,.69],[1,.75,.26],[.84,.48,1],[1,.49,.78],[1,.55,.24],[.57,.62,1]];
+function heartPerimeter(u){
+ const t=((u%4)+4)%4,i=Math.floor(t),v=(t-i)*2-1;
+ return i===0?[v,-1]:i===1?[1,v]:i===2?[-v,1]:[-1,-v];
 }
-function heartBeat(age,still=false){if(still||age<1)return 1;const t=((age-1)%1.36+1.36)%1.36;return 1+.052*Math.exp(-Math.pow((t-.12)/.085,2))+.028*Math.exp(-Math.pow((t-.34)/.11,2))}
+function newHeartFlights(random=Math.random){
+ const count=3+Math.min(5,Math.floor(random()*6)),colors=SAT_COLORS.slice(),phase=random()*4,step=4/count;
+ for(let i=colors.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[colors[i],colors[j]]=[colors[j],colors[i]]}
+ // Randomized, evenly separated perimeter samples: all four sides, not six fixed lanes.
+ const flights=Array.from({length:count},(_,i)=>{
+  const u=phase+step*(i+(random()-.5)*.58),[px,py]=heartPerimeter(u),size=.085+random()*.075;
+  const corner=Math.min(Math.abs(px),Math.abs(py)),cap=.97-.79*size,inner=(Math.abs(px)>Math.abs(py)?.84:.78)-.10*corner,edge=lerp(Math.min(inner,cap),cap,random());
+  let x=px*edge,y=py*edge;
+  // Give the transient top-right controls and bottom toolbar room, too.
+  if(x>.38&&y>.77)y=.72+random()*.025;
+  if(x>.10&&y<-.81)y=-.74-random()*.025;
+  return {color:colors[i],x,y,size,turn:(random()-.5)*.9,phase:random()*TAU,bend:(random()-.5)*.15,delay:0};
+ });
+ // Launch order independent of spatial ordering; stagger and drift continue while holding.
+ for(let i=flights.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[flights[i],flights[j]]=[flights[j],flights[i]]}
+ return flights.map((f,i)=>({...f,delay:.36+i*.105+random()*.14}));
+}
+function heartBeat(age,still=false){
+ if(still||age<HEART_BEAT_START||age>=HEART_HOLD_END)return 1;
+ const t=(age-HEART_BEAT_START)%HEART_PERIOD;
+ return 1+.052*Math.exp(-Math.pow((t-.12)/.085,2))+.028*Math.exp(-Math.pow((t-.34)/.11,2));
+}
+function heartBeatNumber(age){return Math.min(HEART_BEATS,Math.max(0,Math.floor((age-HEART_BEAT_START)/HEART_PERIOD)+1))}
 function heartTint(age,still=false){const wave=still?.35:.5+.5*Math.sin(age*2.15),warm=still?.45:.5+.5*Math.sin(age*1.27+.7);return [lerp(.87,1,warm),lerp(.39,.69,wave),lerp(.63,1,1-warm)]}
 function heartFrameAt(flights,age,sc,aspect,offset,still=false){
  const pulse=heartBeat(age,still),tint=heartTint(age,still),groups=flights.map(f=>{
-  const progress=still?1:ease((age-f.delay)/1.65),drift=still?0:.025*Math.sin(age*1.7+f.phase)*progress;
-  const cx=f.side*lerp(.10,f.x,progress)*Math.min(1,1/aspect),cy=lerp(.015,f.y,progress)+(still?0:.10*Math.sin(Math.PI*progress)+drift);
-  const size=f.size*(still?1:lerp(.18,1,ease((age-f.delay)/.70)));
+  const progress=still?1:ease((age-f.delay)/1.32),drift=still?0:.008*Math.sin(age*1.7+f.phase)*progress,arc=still?0:f.bend*Math.sin(Math.PI*progress);
+  const cx=f.x*lerp(.12,1,progress)-f.y*arc+drift,cy=f.y*lerp(.12,1,progress)+f.x*arc+drift;
+  const size=f.size*(still?1:lerp(.18,1,ease((age-f.delay)/.65)));
   const yaw=still?0:f.turn*Math.sin(age*1.45+f.phase);
   return {x:cx*aspect*11.5/sc,y:(cy-offset)*11.5/sc,size,yaw,c:Math.cos(yaw),s:Math.sin(yaw),color:f.color};
  });
@@ -465,24 +486,24 @@ function resetGestureHeart(){heartAt=null;heartQueued=false;heartFlights=heartFr
 function heartState(t,now,at,queued){
  if(queued&&t>=CUE.treeEnd){at=now;queued=false}
  if(at===null)return {at,queued,mix:0,age:0};
- const age=Math.max(0,now-at);if(age>=5.8)return {at:null,queued:false,mix:0,age:0};
- const mix=ease(age/1.10)*(1-ease((age-4.1)/1.7));
+ const age=Math.max(0,now-at);if(age>=HEART_DURATION)return {at:null,queued:false,mix:0,age:0};
+ const mix=ease(age/1.10)*(1-ease((age-HEART_HOLD_END)/HEART_RETURN));
  return {at,queued,mix,age};
 }
 function triggerHeart(){if(showTime<CUE.treeEnd){heartQueued=true;heartAt=null;heartFlights=newHeartFlights();toast('光之树成形后绽放爱心')}else if(heartAt===null){heartAt=clock;heartQueued=false;heartFlights=newHeartFlights();sparks=[];comets=[];ripples=[]}heartCount++;lastGesture='heart';gestureCount++}
-const heartGroupUniforms=new Float32Array(24),heartColorUniforms=new Float32Array(18);
+const heartGroupUniforms=new Float32Array(HEART_SAT_GROUPS*4),heartColorUniforms=new Float32Array(HEART_SAT_GROUPS*3);
 function drawTreeWithHeart(source,p,opts,focus,age){
  heartDrawn=heartMainDrawn=heartSatelliteDrawn=heartSatelliteCount=0;
  if(focus<=.0001){heartFrame=null;draw(source,p.tree,opts);return}
  const yaw=reduced?0:.30*Math.sin(age*1.35),n=Math.min(p.tree,source.n);
  if(!heartFlights)heartFlights=newHeartFlights();
  heartFrame=heartFrameAt(heartFlights,age,opts.sc,A,opts.y,reduced);
- if(gl){for(let i=0;i<HEART_SAT_GROUPS;i++){const f=heartFrame.groups[i];heartGroupUniforms.set([f.x,f.y,f.size,f.yaw],i*4);heartColorUniforms.set(f.color,i*3)}
-  gl.uniform1f(unis.heartPulse,heartFrame.pulse);gl.uniform3fv(unis.heartTint,heartFrame.tint);gl.uniform4fv(unis.heartGroups,heartGroupUniforms);gl.uniform3fv(unis.heartColors,heartColorUniforms)}
+ if(gl){for(let i=0;i<heartFrame.groups.length;i++){const f=heartFrame.groups[i];heartGroupUniforms.set([f.x,f.y,f.size,f.yaw],i*4);heartColorUniforms.set(f.color,i*3)}
+  gl.uniform1f(unis.heartPulse,heartFrame.pulse);gl.uniform1f(unis.heartCount,heartFrame.groups.length);gl.uniform3fv(unis.heartTint,heartFrame.tint);gl.uniform4fv(unis.heartGroups,heartGroupUniforms);gl.uniform3fv(unis.heartColors,heartColorUniforms)}
  draw(initGestureHeart(source),n,{...opts,kind:5,m:focus,tilt:yaw,alpha:lerp(opts.alpha,gl?1.34:1,focus),size:lerp(opts.size,1.75,focus)});
- heartSatelliteDrawn=Math.ceil(n/HEART_SAT_STRIDE);heartMainDrawn=n-heartSatelliteDrawn;heartSatelliteCount=Math.min(HEART_SAT_GROUPS,heartSatelliteDrawn);heartDrawn=n;
+ heartSatelliteDrawn=Math.ceil(n/HEART_SAT_STRIDE);heartMainDrawn=n-heartSatelliteDrawn;heartSatelliteCount=Math.min(heartFrame.groups.length,heartSatelliteDrawn);heartDrawn=n;
 }
-function heartVisualDiag(){return heartFrame?{pulse:heartFrame.pulse,tint:heartFrame.tint,groups:heartFrame.groups.map(g=>({x:g.x,y:g.y,size:g.size,color:g.color}))}:null}
+function heartVisualDiag(){return heartFrame?{pulse:heartFrame.pulse,beat:heartBeatNumber(Math.max(0,clock-(heartAt??clock))),beatTotal:HEART_BEATS,duration:HEART_DURATION,tint:heartFrame.tint,groups:heartFrame.groups.map(g=>({x:g.x,y:g.y,size:g.size,color:g.color}))}:null}
 function launchSwipeRocket(x0,y0,x1,y1){
  const sx=clamp(x0,0,W),sy=clamp(y0,0,H),ex=clamp(x1,W*.13,W*.87),ey=clamp(y1,H*.10,H*.42);
  const dx=ex-sx,dy=ey-sy;
