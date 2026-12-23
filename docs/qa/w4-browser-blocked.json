@@ -1,0 +1,19 @@
+{
+  "commit": "W4 local working copy (runtime hash recorded in QA report)",
+  "stamp": "2026-12-18T01-47-29-395Z",
+  "base": "http://127.0.0.1:8000/",
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v24.24.0",
+    "softwareGL": false
+  },
+  "cases": [],
+  "status": "BLOCKED_BROWSER_LAUNCH",
+  "failure": "Playwright browserType.launch: Executable does not exist at the expected Chromium headless shell path.",
+  "alternate_browser": {
+    "local_chromium_wrapper": "/usr/bin/chromium points to missing /usr/lib/chromium/chromium",
+    "connected_browser": "No connected browser found",
+    "cloud_browser": "Local test URL returned HTTP 401 Missing or invalid bearer token; different environment, not app response"
+  }
+}

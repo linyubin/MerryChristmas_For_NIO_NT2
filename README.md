@@ -4,7 +4,7 @@
 
 ## 当前版本
 
-V1.0：2026-12-17 导入的视觉基线（非实车验收版本）。
+V2.1 Beta 1 W4 开发分支：工程回归部分通过，真实浏览器、视觉与实车验收未完成。线上版本保持 Alpha 3.2；未批准不发布。
 
 - 银河姿态过渡、金色圣诞树、彩色粒子挂件、前景雪花、流星和烟花。
 - 手写 Merry Christmas 粒子终幕，完成后缩小至左上区域。
@@ -40,6 +40,22 @@ V1.0：2026-12-17 导入的视觉基线（非实车验收版本）。
 
 ## 验证状态
 
-V1.0 是此前交付代码的原样归档，不代表视觉验收通过。此前完成 JavaScript 语法检查；本版 WebGL、车机实测、完整演出及交互回归尚待验收。液态玻璃为 Web 视觉近似而非 iOS 原生材质。Vercel 尚未实际部署。
+V2.0 Alpha 3.2 已实施统一银河变换、枝层几何、三维挂件、笔画面积采样及30秒时序。仅完成 JS 编译及纯函数边界检查；WebGL/Canvas 实际渲染、车机实测、完整演出及交互回归尚待验收。液态玻璃为 Web 视觉近似而非 iOS 原生材质。Vercel 尚未实际部署。
 
 本项目非蔚来官方产品。
+
+
+Alpha 2：WebGL 深度代理、分画质挂件 LOD、背景采样玻璃和增量书法缓存。实际视觉验收仍未完成。详见 `docs/V2_ALPHA2_QA.md`。
+
+
+Alpha 3: 分高度树体聚合、独立星冠、构图及深度修正、视觉验收脚本升级。GitHub Pages 发布说明见 `docs/GITHUB_PAGES.md`。
+
+## V2.1 Beta 1 开发与验收
+
+- [开发任务书：Cinematic Atmosphere Upgrade](docs/V2_1_BETA1_DEV_SPEC.md)
+- [任务台账及决策记录](docs/V2_1_BETA1_TASKS.md)
+
+以 Alpha 3.2 为基线，重构银河开场、庆典氛围及 Merry Christmas 双构图。W1–W4 已进入开发分支：四层银河、横向书法、玻璃采样、彩带、礼花、能量流和帧时诊断。方屏顶中方案仅为待 Owner 确认的原型。
+
+- [Wave 4 验收报告、测试命令和回滚门禁](docs/V2_1_W4_QA.md)
+- 源码同步：`node tools/build-standalone.mjs`；检查：`node tools/build-standalone.mjs --check`。

@@ -1,0 +1,75 @@
+{
+  "egl": "1.5",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "gl": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "programs": "PASS",
+  "hashes": {
+    "VS": "f9be40e11161d2c0fd29006af146ad3efd1a1b862cb06158af8ddce27a7eadb6",
+    "FS": "b509c488acb5e0ba216da792b69ebe61ef930d2e49a3da6566e86ec7e80dd7e2",
+    "GLASS_VS": "c52a92c40e62b11b9c8160d2163ec7ff8912ac4192f1c5409fa4a96b38f8edda",
+    "GLASS_FS": "869633545db3d837908e0791a1d210539f3a6a6acdd76f4b0d26020bf986573e"
+  },
+  "corner": [
+    219,
+    58,
+    159,
+    0
+  ],
+  "center": [
+    32,
+    191,
+    154,
+    194
+  ],
+  "refraction_probe": [
+    5,
+    20,
+    [
+      255,
+      53,
+      178,
+      224
+    ],
+    [
+      49,
+      211,
+      178,
+      224
+    ]
+  ],
+  "depth_probe": {
+    "behind": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "front": [
+      255,
+      255,
+      255,
+      221
+    ]
+  },
+  "projection_parity": [
+    {
+      "angle": 0,
+      "tilt": 0.14,
+      "flat": 0,
+      "centroid_error_px": 0.0022
+    },
+    {
+      "angle": 0.7,
+      "tilt": 0.9,
+      "flat": 0.5,
+      "centroid_error_px": 0.0018
+    },
+    {
+      "angle": 1.2,
+      "tilt": 1.45,
+      "flat": 1,
+      "centroid_error_px": 0.0022
+    }
+  ],
+  "gl_error": 0
+}
