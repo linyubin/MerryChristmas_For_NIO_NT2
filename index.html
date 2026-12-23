@@ -56,7 +56,7 @@ let seed=924;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294
 const profiles={high:{galaxy:48000,tree:34000,family:15000,stars:10000,rings:4200,fx:1900,pixels:3600000,dpr:1.85,fps:60},balanced:{galaxy:26000,tree:18000,family:8500,stars:5200,rings:2300,fx:960,pixels:1800000,dpr:1.35,fps:45},nt2:{galaxy:17500,tree:15800,family:1,stars:3000,rings:900,fx:640,pixels:1250000,dpr:1.12,fps:30},car:{galaxy:15000,tree:11000,family:4200,stars:2800,rings:1200,fx:560,pixels:1000000,dpr:1.12,fps:30},lite:{galaxy:7200,tree:5200,family:2800,stars:1500,rings:650,fx:320,pixels:650000,dpr:1,fps:24},safe:{galaxy:2400,tree:2400,family:1600,stars:520,rings:280,fx:220,pixels:650000,dpr:1,fps:24}};
 const params=new URLSearchParams(location.search),frag=new URLSearchParams(location.hash.slice(1));let requested=profiles[params.get('quality')]?params.get('quality'):'auto',layout=['square','wide'].includes(params.get('layout'))?params.get('layout'):'auto',active='car',gl,ctx,prog,attrs,unis,renderer='unknown',gpu='unknown',glVersion='none',webglError='',canvas=$('stage'),overlay=$('effects'),ox=overlay.getContext('2d'),W=1,H=1,A=1,dpr=1,scale=3,square=true,clock=0,showTime=0,started=false,paused=false,finished=false,last=performance.now(),lastDraw=0,perfStart=last,perfFrames=0,fps=0,badWindows=0,beat=0,mode='wish',greeting={name:(frag.get('to')||'').slice(0,24),msg:(frag.get('message')||'').slice(0,100)};
 const CUE=Object.freeze({formEnd:2.5,tiltStart:5.8,tiltEnd:8.8,treeEnd:13,decorStart:11,decorEnd:16,peak:17,gather:18,writeStart:19.5,writeEnd:25,dockStart:26.3,dockEnd:29,end:30});
-const BUILD='2.1-beta1-w5c-r3-nt2-interactive-dev11';
+const BUILD='2.1-beta1-w5c-r3-nt2-interactive-dev12';
 const BACKGROUND_BLEED=.04;
 const FLOOR_Y=-3.76, TREE_BASE_Y=-3.02, HOLD_MS=650, TAP_SLOP=14;
 const END=CUE.end,WRITE_START=CUE.writeStart,WRITE_END=CUE.writeEnd,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -88,7 +88,7 @@ function zoomClip(x,y){return [x*frameZoom.scale+frameZoom.x,y*frameZoom.scale+f
 function zoomScreen(x,y,w=W,h=H){const v=zoomClip(x/w*2-1,1-y/h*2);return [(v[0]+1)*w/2,(1-v[1])*h/2]}
 const RIPPLE_LIMIT=3, rippleField=new Float32Array(RIPPLE_LIMIT*4), warpedPoint=[0,0];
 let rippleWidth=0;
-const VS=`attribute vec3 a_pos,a_alt,a_color;attribute vec2 a_meta;uniform float u_time,u_angle,u_aspect,u_scale,u_dpr,u_beat,u_kind,u_force,u_alpha,u_morph,u_size,u_tilt,u_flat;uniform mediump float u_depthPass;uniform vec2 u_offset,u_pointer;uniform vec4 u_waves[3];uniform float u_waveWidth,u_spiral,u_giftMotion,u_heartPulse,u_heartCount;uniform vec3 u_heartTint;uniform vec4 u_heartGroups[8];uniform vec3 u_heartColors[8];varying mediump vec3 v_color;varying mediump float v_alpha;
+const VS=`attribute vec3 a_pos,a_alt,a_color;attribute vec2 a_meta;uniform float u_time,u_angle,u_aspect,u_scale,u_dpr,u_beat,u_kind,u_force,u_alpha,u_morph,u_size,u_tilt,u_flat;uniform mediump float u_depthPass;uniform vec2 u_offset,u_pointer;uniform vec4 u_waves[3];uniform float u_waveWidth,u_spiral,u_giftMotion,u_heartPulse,u_heartCount;uniform vec3 u_heartTint;uniform vec4 u_heartGroups[8];uniform vec3 u_heartColors[8];varying mediump vec3 v_color;varying mediump float v_alpha;varying mediump vec3 v_ray;
 vec2 waveShift(vec2 p,vec4 w){
  if(w.w==0.)return vec2(0.);
  vec2 d=p-w.xy;
@@ -97,7 +97,18 @@ vec2 waveShift(vec2 p,vec4 w){
 }
 vec4 heartGroup(float g){if(g<1.5)return u_heartGroups[0];if(g<2.5)return u_heartGroups[1];if(g<3.5)return u_heartGroups[2];if(g<4.5)return u_heartGroups[3];if(g<5.5)return u_heartGroups[4];if(g<6.5)return u_heartGroups[5];if(g<7.5)return u_heartGroups[6];return u_heartGroups[7];}
 vec3 heartColor(float g){if(g<.5)return u_heartTint;if(g<1.5)return u_heartColors[0];if(g<2.5)return u_heartColors[1];if(g<3.5)return u_heartColors[2];if(g<4.5)return u_heartColors[3];if(g<5.5)return u_heartColors[4];if(g<6.5)return u_heartColors[5];if(g<7.5)return u_heartColors[6];return u_heartColors[7];}
-void main(){float morph=u_morph;float heartGroupID=0.;float reveal=1.,angle=u_angle;
+void main(){
+ v_ray=vec3(0.);
+ if(u_kind>7.5){
+  float elapsed=u_angle-a_pos.z,rad=.035+max(0.,elapsed)*a_alt.x;
+  vec2 clip=vec2(a_pos.x/u_aspect,a_pos.y)*rad*u_scale+u_offset;
+  float envelope=smoothstep(0.,.19,elapsed)*(1.-smoothstep(1.12,1.80,rad));
+  gl_Position=vec4(clip,0.89,1.);
+  float streak=a_alt.y;
+  gl_PointSize=clamp(a_meta.x*u_dpr*u_size*(streak>.5?4.2:1.35),1.25,17.);
+  v_ray=vec3(a_pos.x,-a_pos.y,streak);v_alpha=u_alpha*envelope;v_color=a_color;return;
+ }
+ float morph=u_morph;float heartGroupID=0.;float reveal=1.,angle=u_angle;
  if(u_kind< -1.5){
   float h=clamp((a_alt.y+3.02)/6.02,0.,1.);
   morph=smoothstep(h*.44,h*.44+.56,u_morph);
@@ -127,7 +138,10 @@ void main(){float morph=u_morph;float heartGroupID=0.;float reveal=1.,angle=u_an
   clip+=vec2(shift.x/u_aspect,shift.y);
  }
  gl_Position=vec4(clip*dep,(44./36.)*dep-320./36.,dep);float tw=.83+.17*sin(u_time*(1.+a_meta.y*2.)+a_meta.y*67.);gl_PointSize=clamp(a_meta.x*u_dpr*u_size*(11.5/dep)*(1.18+u_beat*.13),.9,36.);float facing=u_kind<-.5&&u_kind> -1.5?mix(.17,1.,smoothstep(-.22,.28,p.z)):1.;float flow=(u_kind< -1.1&&u_kind> -1.4)?mix(.38,1.,.5+.5*sin(p.y*4.2-u_time*2.7)):1.;v_alpha=u_alpha*tw*facing*reveal*flow;v_color=a_color*(u_kind<.5?mix(.74,1.,smoothstep(-2.8,2.8,p.z)):1.);if(u_kind>5.5){float f=fract(a_meta.y*7.31),r=length(a_alt.xy);vec3 tint;if(u_kind<6.5){tint=r<1.05?vec3(1.,.88,.52):r<2.05?vec3(1.,.69,.29):r<2.85?vec3(.72,.35,1.):vec3(.42,.60,1.);float shine=pow(.5+.5*sin(atan(a_alt.y,a_alt.x)*2.+u_flat*2.),5.);tint=mix(tint,vec3(1.,.94,.75),.57*shine+.16*f);}else{tint=mix(vec3(.72,.44,1.),vec3(1.,.94,.72),smoothstep(.10,.64,f));}v_color=mix(a_color,tint*(.82+.18*smoothstep(-1.4,1.4,p.z)),morph);}else if(u_kind>4.5){float light=smoothstep(-1.5,1.5,p.z);vec3 tint=heartColor(heartGroupID);vec3 rose=mix(tint*.67,mix(tint,vec3(1.,.94,.98),.38),light);if(heartGroupID>.5)rose=mix(tint*.80,vec3(1.,.96,.98),.14+light*.20);v_color=mix(a_color*mix(.74,1.,smoothstep(-2.8,2.8,p.z)),rose,morph);}}`;
-const FS=`precision mediump float;varying mediump vec3 v_color;varying mediump float v_alpha;uniform mediump float u_depthPass;void main(){if(u_depthPass>.5){gl_FragColor=vec4(0.);return;}float r=length(gl_PointCoord-.5)*2.;float a=(.86*exp(-r*r*7.5)+.27*exp(-r*r*2.6))*(1.-smoothstep(.76,1.,r));gl_FragColor=vec4(v_color,a*v_alpha);}`;
+const FS=`precision mediump float;varying mediump vec3 v_color;varying mediump float v_alpha;varying mediump vec3 v_ray;uniform mediump float u_depthPass;void main(){if(u_depthPass>.5){gl_FragColor=vec4(0.);return;}if(v_ray.z>.5){
+ vec2 q=(gl_PointCoord-.5)*2.;float along=dot(q,v_ray.xy),across=dot(q,vec2(-v_ray.y,v_ray.x));
+ float a=(.85*exp(-across*across*94.)+.3*exp(-across*across*14.))*(1.-smoothstep(.15,1.,abs(along)));
+ gl_FragColor=vec4(v_color,a*v_alpha);return;}float r=length(gl_PointCoord-.5)*2.;float a=(.86*exp(-r*r*7.5)+.27*exp(-r*r*2.6))*(1.-smoothstep(.76,1.,r));gl_FragColor=vec4(v_color,a*v_alpha);}`;
 function shader(type,src){let sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
 function initGL(){gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:true,premultipliedAlpha:true,powerPreference:requested==='high'?'high-performance':'low-power'});if(!gl)throw Error('WebGL unavailable');let ext=gl.getExtension('WEBGL_debug_renderer_info');gpu=gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER);glVersion=gl.getParameter(gl.VERSION);prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);attrs=['a_pos','a_alt','a_color','a_meta'].map(n=>gl.getAttribLocation(prog,n));unis={};for(let k of ['time','angle','aspect','scale','dpr','beat','kind','force','alpha','morph','size','tilt','flat','depthPass','offset','pointer','waveWidth','spiral','giftMotion'])unis[k]=gl.getUniformLocation(prog,'u_'+k);unis.waves=gl.getUniformLocation(prog,'u_waves[0]');unis.heartPulse=gl.getUniformLocation(prog,'u_heartPulse');unis.heartCount=gl.getUniformLocation(prog,'u_heartCount');unis.heartTint=gl.getUniformLocation(prog,'u_heartTint');unis.heartGroups=gl.getUniformLocation(prog,'u_heartGroups[0]');unis.heartColors=gl.getUniformLocation(prog,'u_heartColors[0]');gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.uniform1f(unis.depthPass,0);renderer='WebGL 1';}
 function fallback(reason){webglError=reason;gl=null;resetFrameStats();clearPointer();occlusionProxy=null;occlusionMode='attenuation';const c=canvas.cloneNode();canvas.replaceWith(c);canvas=c;ctx=canvas.getContext('2d');renderer='Canvas 2D';active='safe';sparks.length=Math.min(sparks.length,profiles.safe.fx);$('quality').value='safe';bindPointer();resize();if(requested!=='safe')toast('WebGL 初始化失败，实际运行：Canvas 兼容模式')}
@@ -175,10 +189,10 @@ function galaxyPoint(layer){
 }
 function galaxyCamera(g,aspect,treeCamera){return {sc:lerp(2.03*Math.min(1,aspect),treeCamera.sc,g.flat),y:lerp(-.10,treeCamera.y,g.flat)}}
 function galaxyCoreScreen(g,cam,w,h){return zoomScreen(w*.5,(1-cam.y-FLOOR_Y*g.flat*cam.sc/11.5)*h*.5,w,h)}
-function drawGalaxy(g,cam,p,focus=0){
+function drawGalaxy(g,cam,p,focus=0,retain=1){
  const counts=galaxyBudget(p.galaxy),baseSize=({high:1.25,balanced:1.4,nt2:1.33,car:1.40,lite:1.85,safe:2.2})[active],open=[.94,.90,.34,.95],floor=[.11,.41,.14,.26];
  for(let i=0;i<4;i++){const intensity=lerp(open[i],floor[i],g.flat)*lerp(i===0?.55:.10,1,g.form);
- draw(galaxyLayers[i],Math.round(counts[i]*lerp(1,.30,focus)),{kind:3,angle:g.layerPhases[i],tilt:g.tilt,sc:cam.sc,y:cam.y,alpha:intensity*(1-.90*focus),size:baseSize*GALAXY_LAYERS[i].size,m:g.form,flat:g.flat})}
+ draw(galaxyLayers[i],Math.floor(counts[i]*lerp(1,.30,focus)*retain),{kind:3,angle:g.layerPhases[i],tilt:g.tilt,sc:cam.sc,y:cam.y,alpha:intensity*(1-.90*focus),size:baseSize*GALAXY_LAYERS[i].size,m:g.form,flat:g.flat})}
 }
 // NT2: precompute soft dust once; compose at bounded low resolution behind live particles.
 const nt2Layer=$('nt2Layer'),nt2Ctx=nt2Layer.getContext('2d');
@@ -376,7 +390,23 @@ function draw(b,n,{kind=0,angle=0,sc=scale,x=0,y=0,alpha=1,m=0,size=1,tilt=.4,fl
  const c=Math.cos(angle),s=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
  const pixelW=canvas.width,pixelH=canvas.height,time=reduced?0:clock,isTree=kind< -1.5,giftMotion=kind===4&&!reduced?giftMotionAmplitude():0;
  for(let i=0;i<n;i++){
-  const k=i*3,j=i*2,height01=clamp((b.alt[k+1]+3.02)/6.02,0,1);
+  const k=i*3,j=i*2;
+  if(kind===8){
+   const elapsed=angle-b.pos[k+2],rad=.035+Math.max(0,elapsed)*b.alt[k],envelope=ease(elapsed/.19)*(1-ease((rad-1.12)/.68));
+   if(envelope<.003)continue;
+   const sx=(1+x+b.pos[k]*rad*sc/A)*pixelW/2,sy=(1-y-b.pos[k+1]*rad*sc)*pixelH/2,sz=clamp(b.meta[j]*dpr*size,1.25,5);
+   if(sx<-sz||sx>pixelW+sz||sy<-sz||sy>pixelH+sz)continue;
+   ctx.globalAlpha=clamp(alpha*envelope,0,1);
+   if(b.alt[k+1]>.5){
+    const len=clamp(b.meta[j]*dpr*size*4.2,4,17)*.5;
+    ctx.strokeStyle=b.sprites[i]||(b.sprites[i]='rgb('+[b.color[k],b.color[k+1],b.color[k+2]].map(v=>Math.round(v*255)).join(',')+')');
+    ctx.lineWidth=Math.max(.9,dpr);ctx.lineCap='round';ctx.beginPath();
+    ctx.moveTo(sx-b.pos[k]*len,sy+b.pos[k+1]*len);ctx.lineTo(sx+b.pos[k]*len*.55,sy-b.pos[k+1]*len*.55);ctx.stroke();continue;
+   }
+   const sp=b.sprites[i]||(b.sprites[i]=sprite([b.color[k],b.color[k+1],b.color[k+2]]));
+   ctx.drawImage(sp,sx-sz/2,sy-sz/2,sz,sz);continue;
+  }
+  const height01=clamp((b.alt[k+1]+3.02)/6.02,0,1);
   const local=isTree?ease((m-height01*.44)/.56):m,reveal=isTree?ease(local/.34):1;
   if(reveal<=0)continue;
   let px=lerp(b.pos[k],b.alt[k],local),py=lerp(b.pos[k+1],b.alt[k+1],local),pz=lerp(b.pos[k+2],b.alt[k+2],local);
@@ -529,16 +559,28 @@ function drawTreeWithHeart(source,p,opts,focus,age){
  heartSatelliteDrawn=Math.ceil(n/HEART_SAT_STRIDE);heartMainDrawn=n-heartSatelliteDrawn;heartSatelliteCount=Math.min(heartFrame.groups.length,heartSatelliteDrawn);heartDrawn=n;
 }
 function heartVisualDiag(){return heartFrame?{pulse:heartFrame.pulse,beat:heartBeatNumber(Math.max(0,clock-(heartAt??clock))),beatTotal:HEART_BEATS,duration:HEART_DURATION,tint:heartFrame.tint,groups:heartFrame.groups.map(g=>({x:g.x,y:g.y,size:g.size,color:g.color}))}:null}
-// Two additional target buffers, sharing exactly the same tree source vertices.
+// One wing target sharing the tree buffers; precomputed radial background replaces galaxy particles.
 const shapeCache=new Map(),shapeSprites=new Map(),SHAPE_HOLD=6.4,SHAPE_DURATION=8.1;
+let rayBatch=null,rayDrawn=0;
+function initWingRays(){
+ if(rayBatch)return rayBatch;
+ const b=batch(Math.ceil(profiles.high.galaxy*.30)),saved=seed;seed=41891;
+ try{for(let i=0;i<b.n;i++){
+  // A dense set of fine radial streaks interspersed with scattered motes.
+  const lane=i%72,a=lane*TAU/72+R(-.013,.013)+(i%5===0?R(-.10,.10):0);
+  const delay=i%5<2?R(.13,.68):R(.55,3.65),speed=R(.35,1.15),color=pick([[1,.85,.48],[1,.98,.82],[1,.94,.66],[1,.65,.31],[.88,.76,1]]);
+  set(b,i,[Math.cos(a),Math.sin(a),delay],color,R(1.65,3.3),[speed,i%4===0?1:0,0]);
+ }}finally{seed=saved}
+ upload(b);return rayBatch=b;
+}
+function wingRayWeight(age,quiet=false){return quiet?0:ease((age-.10)/.42)*(1-ease((age-5.6)/.8))}
+function wingRayBudget(galaxy,focus,weight){return Math.min(Math.floor(galaxy*.30),galaxyBudget(galaxy).reduce((n,c)=>n+Math.floor(c*lerp(1,.30,focus))-Math.floor(c*lerp(1,.30,focus)*(1-weight)),0))}
+function drawWingRays(p,opts,age,focus,weight){
+ rayDrawn=wingRayBudget(p.galaxy,focus,weight);
+ if(rayDrawn)draw(initWingRays(),rayDrawn,{kind:8,angle:age,sc:1,y:opts.y,alpha:1.55,size:active==='safe'?1.4:1.2});
+}
 let shapeAt=null,shapeType=null,shapeDirection=1,shapeQueued=null,shapeDrawn=0,shapeMix=0,ringCount=0,wingCount=0;
 function shapeTarget(type,i){
- if(type==='ring'){
-  const lane=i%3,a=TAU*((i*.61803398875)%1),b=TAU*rnd();
-  if(i%10===0){const r=.92*Math.sqrt(rnd()),th=a+r*3.2;return [r*Math.cos(th),r*Math.sin(th)*.76,R(-.34,.34)]}
-  const r=[1.78,2.65,3.48][lane]+R(-.19,.19),z=.22*Math.sin(b)+[.26,-.55,.85][lane]*Math.sin(a+lane*.80);
-  return [(r+.09*Math.cos(b))*Math.cos(a),(r+.09*Math.cos(b))*Math.sin(a)*[.79,.93,.74][lane],z];
- }
  const side=i%2?1:-1,j=Math.floor(i/2),covert=Math.floor(j/12)%4===0,k=j%12,t=k/11,u=Math.pow(rnd(),.82);
  const rootX=.12+.64*t,rootY=.22-.66*t,tipX=lerp(4.33,1.24,t*t),tipY=lerp(3.03,-2.72,t);
  const q=covert?u*.61:u,dx=tipX-rootX,dy=tipY-rootY,l=Math.hypot(dx,dy),width=(covert?.20:.27)*Math.pow(Math.sin(Math.PI*q),.67)*R(-1,1);
@@ -547,7 +589,7 @@ function shapeTarget(type,i){
 }
 function initShape(source,type){
  let pair=shapeCache.get(source);if(!pair){pair={};shapeCache.set(source,pair)}if(pair[type])return pair[type];
- const b={n:source.n,pos:source.alt,alt:new Float32Array(source.n*3),color:source.color,meta:source.meta,sprites:source.sprites,buffers:null},saved=seed;seed=type==='ring'?14719:70611;
+ const b={n:source.n,pos:source.alt,alt:new Float32Array(source.n*3),color:source.color,meta:source.meta,sprites:source.sprites,buffers:null},saved=seed;seed=70611;
  try{for(let i=0;i<b.n;i++)b.alt.set(shapeTarget(type,i),3*i)}finally{seed=saved}
  if(gl){const target=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,target);gl.bufferData(gl.ARRAY_BUFFER,b.alt,gl.STATIC_DRAW);b.buffers=[source.buffers[1],target,source.buffers[2],source.buffers[3]]}
  return pair[type]=b;
@@ -556,34 +598,32 @@ function shapeSprite(b,i,kind,m){
  const q=Math.round(m*6),f=(b.meta[2*i+1]*7.31)%1,k=i*3,r=Math.hypot(b.alt[k],b.alt[k+1]),band=kind===6?(r<1.05?0:r<2.05?1:r<2.85?2:3):4,key=kind+':'+band+':'+q+':'+Math.floor(f*5)+':'+Math.floor(b.color[k]*4);
  if(!shapeSprites.has(key)){const colors=[[1,.88,.52],[1,.69,.29],[.72,.35,1],[.42,.60,1]],a=kind===6?colors[band]:[.72,.44,1],z=[1,.94,.72],t=kind===6?.16*f:ease((f-.10)/.54);shapeSprites.set(key,sprite(a.map((v,j)=>lerp(b.color[k+j],lerp(v,z[j],t),q/6))))}return shapeSprites.get(key);
 }
-function resetShapes(){shapeAt=null;shapeType=null;shapeQueued=null;shapeDrawn=shapeMix=0;ringCount=wingCount=0}
+function resetShapes(){shapeAt=null;shapeType=null;shapeQueued=null;shapeDrawn=shapeMix=rayDrawn=0;ringCount=wingCount=0}
 function shapeState(t,now){
  if(shapeQueued&&t>=CUE.treeEnd&&heartAt===null&&!heartQueued){shapeType=shapeQueued.type;shapeDirection=shapeQueued.direction;shapeAt=now;shapeQueued=null}
  if(shapeAt===null)return {mix:0,age:0};
  const age=Math.max(0,now-shapeAt);if(age>=SHAPE_DURATION){shapeAt=null;shapeType=null;return {mix:0,age:0}}
- return {age,mix:ease(age/1.15)*(1-ease((age-SHAPE_HOLD)/(SHAPE_DURATION-SHAPE_HOLD)))};
+ return {age,mix:ease(age/.65)*(1-ease((age-SHAPE_HOLD)/(SHAPE_DURATION-SHAPE_HOLD)))};
 }
 function triggerShape(type,direction=1){
+ if(type!=='wing')return;
  if(heartAt!==null||heartQueued||shapeAt!==null||shapeQueued){toast('当前特效结束后再试');return}
  if(showTime<CUE.treeEnd){shapeQueued={type,direction};toast('光之树成形后绽放')}else{shapeAt=clock;shapeType=type;shapeDirection=direction;sparks=[];comets=[];ripples=[]}
- if(type==='ring')ringCount++;else wingCount++;gestureCount++;lastGesture=type==='ring'?'circle':'v';if(showTime>=CUE.treeEnd)toast(type==='ring'?'星轨银河':'天使之翼');
+ wingCount++;gestureCount++;lastGesture='v';if(showTime>=CUE.treeEnd)toast('天使之翼 · 光芒万丈');
 }
 function wingPose(age,quiet=false){
  if(quiet)return {hinge:0,lift:0,spread:1,phase:'open'};
- const unfold=ease((age-.55)/1.18),fold=ease((age-6.4)/1.35);
- const flap=age<1.73?0:(.5-.5*Math.cos((age-1.73)*TAU/1.85))*.60;
- const hinge=lerp(1.18,flap,unfold)+(1.04-flap)*fold;
- const lift=lerp(-.26,.09+.12*Math.sin((age-1.73)*TAU/1.85),unfold)*(1-fold)-.18*fold;
- return {hinge,lift,spread:Math.cos(hinge),phase:age<.55?'gather':age<1.73?'unfold':age<6.4?'flap':'return'};
+ const u=clamp((age-.42)/1.10,0,1),unfold=1-Math.pow(1-u,3);
+ const hinge=lerp(1.38,0,unfold),lift=lerp(-.54,.10,unfold);
+ return {hinge,lift,spread:Math.cos(hinge),phase:age<.42?'gather':age<1.52?'unfold':age<6.4?'open':'return'};
 }
 function wingCamera(sc,aspect){return Math.min(sc,aspect*10.8*.94/4.35,2.94)}
 function drawTreeShape(source,p,opts,m,age){
  shapeDrawn=Math.min(p.tree,source.n);
- const ring=shapeType==='ring',pose=ring?null:wingPose(age,reduced),tilt=ring?(reduced?.32:.34+.22*Math.sin(age*.72)):pose.hinge;
- const sc=ring?opts.sc:lerp(opts.sc,wingCamera(opts.sc,A),m);
- draw(initShape(source,shapeType),shapeDrawn,{...opts,sc,kind:ring?6:7,m,tilt,flat:ring?(reduced?0:-shapeDirection*age*.66):pose.lift,alpha:lerp(opts.alpha,gl?1.26:1,m),size:lerp(opts.size,1.75,m)});
+ const pose=wingPose(age,reduced),sc=lerp(opts.sc,wingCamera(opts.sc,A),m);
+ draw(initShape(source,'wing'),shapeDrawn,{...opts,sc,kind:7,m,tilt:pose.hinge,flat:pose.lift,alpha:lerp(opts.alpha,gl?1.39:1,m),size:lerp(opts.size,1.78,m)});
 }
-function shapeDiag(){return {wingPose:shapeType==='wing'&&shapeAt!==null?wingPose(Math.max(0,clock-shapeAt),reduced):null,type:shapeType,queued:shapeQueued?.type??null,direction:shapeDirection,mix:shapeMix,drawn:shapeDrawn,extraParticles:0,ringCount,wingCount,zoom:{...viewZoom,effective:frameZoom.scale,count:zoomCount}}}
+function shapeDiag(){return {wingPose:shapeType==='wing'&&shapeAt!==null?wingPose(Math.max(0,clock-shapeAt),reduced):null,type:shapeType,queued:shapeQueued?.type??null,direction:shapeDirection,mix:shapeMix,drawn:shapeDrawn,rayDrawn,extraParticles:0,ringCount,wingCount,zoom:{...viewZoom,effective:frameZoom.scale,count:zoomCount}}}
 function launchSwipeRocket(x0,y0,x1,y1){
  const sx=clamp(x0,0,W),sy=clamp(y0,0,H),ex=clamp(x1,W*.13,W*.87),ey=clamp(y1,H*.10,H*.42);
  const dx=ex-sx,dy=ey-sy;
@@ -1112,7 +1152,7 @@ function timeline(dt){
 }
 let nebulaX=0,nebulaY=0;
 function render(now){let dt=Math.max(0,(now-last)/1000);last=now;if(document.hidden){requestAnimationFrame(render);return}if(!paused){clock+=dt;timeline(dt);triggerHold(now);if(playing&&analyser){analyser.getByteFrequencyData(bins);let n=0;for(let i=1;i<15;i++)n+=bins[i];beat+=(n/14/255-beat)*.13}else beat*=.95}let p=profiles[active];if(Number.isFinite(lastDraw)&&nextDraw&&now+1<nextDraw){requestAnimationFrame(render);return}
- let rd=paused||!Number.isFinite(lastDraw)?0:Math.min(.12,Math.max(0,(now-lastDraw)/1000));nextDraw=drawDeadline(now,Number.isFinite(lastDraw)?nextDraw:0,p.fps);lastDraw=now;let t=started?showTime:0,s=stage(t);const hs=heartState(t,clock,heartAt,heartQueued);heartAt=hs.at;heartQueued=hs.queued;heartMix=hs.mix;const ss=shapeState(t,clock);shapeMix=ss.mix;shapeDrawn=0;const effectMix=Math.max(heartMix,shapeMix),decorFade=1-effectMix;applyFrameZoom(effectMix);
+ let rd=paused||!Number.isFinite(lastDraw)?0:Math.min(.12,Math.max(0,(now-lastDraw)/1000));nextDraw=drawDeadline(now,Number.isFinite(lastDraw)?nextDraw:0,p.fps);lastDraw=now;let t=started?showTime:0,s=stage(t);const hs=heartState(t,clock,heartAt,heartQueued);heartAt=hs.at;heartQueued=hs.queued;heartMix=hs.mix;const ss=shapeState(t,clock);shapeMix=ss.mix;shapeDrawn=rayDrawn=0;const effectMix=Math.max(heartMix,shapeMix),decorFade=1-effectMix;applyFrameZoom(effectMix);
  const flatten=started?s.flatten:0,treeAlpha=started?s.tree*(1-.35*s.focus):0,ornAlpha=started?s.orn*(1-.42*s.focus)*decorFade:0,gAlpha=started?s.galaxy:.84,camera=reviewCamera(cachedCamera(A),t),treeX=0,treeSc=camera.sc,treeY=camera.y,angle=reduced?0:clock*.075,gd=$('galaxyDust'),g=galaxyState(started?t:CUE.formEnd,clock,reduced),gcam=galaxyCamera(g,A,camera),fest=festivalState(t,clock,reduced),fb=festiveBudget(active),rb=started&&decorFade>.003?festiveRibbonOpts(fest,camera,angle,fb):null;if(rb)rb.alpha*=decorFade;
  document.body.style.setProperty('--scene-dim',String(lerp(.76,.48,flatten)));gd.style.opacity='0';nebulaX=reduced?0:Math.sin(clock*.034)*1.2;nebulaY=reduced?0:Math.cos(clock*.027)*.9;document.body.style.setProperty('--nebula-drift-x',nebulaX+'%');document.body.style.setProperty('--nebula-drift-y',nebulaY+'%');
 
@@ -1120,7 +1160,9 @@ renderNt2Layer(g,gcam,camera,angle,s.treeIn,treeAlpha*decorFade,effectMix);
 updateParticleRipples();
 if(gl){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform4fv(unis.waves,rippleField);for(let [k,v] of Object.entries({time:reduced?0:clock,aspect:A,dpr,beat,force:reduced?0:pointer.force,waveWidth:rippleWidth,spiral:reduced?0:1,giftMotion:reduced?0:giftMotionAmplitude()}))gl.uniform1f(unis[k],v);gl.uniform2f(unis.pointer,pointer.x,pointer.y)}else if(ctx){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.globalCompositeOperation='lighter'}
 draw(stars,Math.round(p.stars*lerp(1,.33,effectMix)),{kind:1,sc:scale*1.65,alpha:lerp(.55,.32,flatten)*(1-.85*effectMix),size:.92});
- drawGalaxy(g,gcam,p,effectMix);
+ const rayWeight=shapeType==='wing'?wingRayWeight(ss.age,reduced):0;
+ drawGalaxy(g,gcam,p,effectMix,1-rayWeight);
+ if(rayWeight>0)drawWingRays(p,{y:treeY},ss.age,effectMix,rayWeight);
  draw(rings,p.rings,{angle:clock*.05,sc:treeSc,x:treeX,y:treeY,alpha:treeAlpha*.08*decorFade,size:.85});
  draw(trunk,Math.min(trunk.n,Math.round(p.tree*.025)),{angle,sc:treeSc,y:treeY,alpha:treeAlpha*decorFade,size:2.24});
  const treeSource=active==='nt2'?nt2TreeBatch():tree,treeOpts={kind:-2,angle,sc:treeSc,x:treeX,y:treeY,alpha:treeAlpha*(active==='nt2'?1.14:1),m:s.treeIn,size:({high:1.28,balanced:1.40,nt2:1.42,car:1.36,lite:1.75,safe:1.90})[active]};
@@ -1155,20 +1197,6 @@ function normalizeStroke(input,n=48){
 let gestureTemplates=null;
 function templateScore(points,template){let best=Infinity;const n=points.length;
  for(let direction of [1,-1])for(let offset=0;offset<n;offset++){let sum=0;for(let i=0;i<n;i++)sum+=strokeDistance(points[i],template[(offset+direction*i+n)%n]);best=Math.min(best,sum/n)}return best}
-// Device touch paths can have only a handful of samples, elliptical distortion and an open seam.
-function roundStroke(points,bw,bh,x0,y0){
- const center=[x0+bw*.5,y0+bh*.5],q=points.map(p=>[(p[0]-center[0])/(bw*.5),(p[1]-center[1])/(bh*.5)]);
- let turn=0,travel=0;for(let i=1;i<q.length;i++){const a=q[i-1],b=q[i],d=Math.atan2(a[0]*b[1]-a[1]*b[0],a[0]*b[0]+a[1]*b[1]);turn+=d;travel+=Math.abs(d)}
- if(Math.abs(turn)<TAU*.79||Math.abs(turn)>TAU*1.35||Math.abs(turn)/Math.max(travel,.001)<.83)return false;
- // Angular radial profile rejects square-like loops while tolerating gradual wobble and tilted ellipses.
- const closed=normalizeStroke([...points,points[0]]),mx=Math.max(bw,bh),rs=closed.map(p=>[p[0]*mx/bw,p[1]*mx/bh]);
- const radii=rs.map(p=>Math.hypot(...p)),r=radii.reduce((a,b)=>a+b,0)/radii.length;
- if(!r||Math.min(...radii)<r*.50)return false;
- const cv=Math.sqrt(radii.reduce((a,b)=>a+(b-r)**2,0)/radii.length)/r;
- let re4=0,im4=0;
- for(let i=0;i<rs.length;i++){const a=Math.atan2(rs[i][1],rs[i][0]),v=radii[i]/r-1;re4+=v*Math.cos(a*4);im4+=v*Math.sin(a*4)}
- return cv<.20&&2*Math.hypot(re4,im4)/rs.length<.075;
-}
 function classifyStroke(points,w,h){
  if(points.length<2)return 'none';
  const a=points[0],b=points.at(-1),dx=b[0]-a[0],dy=b[1]-a[1],dist=Math.hypot(dx,dy),duration=Math.max(1,b[2]-a[2]);
@@ -1181,7 +1209,7 @@ function classifyStroke(points,w,h){
    const circle=normalizeStroke(Array.from({length:193},(_,i)=>[Math.cos(i/192*TAU),Math.sin(i/192*TAU)]));gestureTemplates={shapes,circle}}
   const score=Math.min(...gestureTemplates.shapes.map(s=>templateScore(p,s))),round=templateScore(p,gestureTemplates.circle);
   if(points.length>=12&&Math.min(bw,bh)>=Math.max(70,short*.085)&&bw/bh<1.9&&dist<diag*.26&&length>diag*1.55&&duration<4500&&score<.115&&score+.018<round)return 'heart';
-  if(round<.155&&round<=score+.012&&bw/bh>.53&&bw/bh<1.85&&roundStroke(points,bw,bh,Math.min(...xs),Math.min(...ys)))return 'circle';
+  // Closed circles are intentionally ignored; the template only protects heart recognition.
  }
  if(points.length>=4&&duration<=3200&&bw>=short*.12&&bh>=short*.09&&dist>diag*.48){
   let k=0;for(let i=1;i<points.length;i++)if(points[i][1]>points[k][1])k=i;
@@ -1215,7 +1243,6 @@ function triggerHold(now){
  pointer.fired=true;lastGesture='hold';
  burst((pointer.x+1)/2,(1-pointer.y)/2,Math.floor(profiles[active].fx*.60));
 }
-function circleDirection(points){let area=0;for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length];area+=a[0]*b[1]-a[1]*b[0]}return area>=0?1:-1}
 function pinchMetrics(){const [a,b]=[...contacts.values()];return {distance:Math.max(8,Math.hypot(a[0]-b[0],a[1]-b[1])),center:[(a[0]+b[0])/W-1,1-(a[1]+b[1])/H]}}
 function bindPointer(){
  if(boundCanvases.has(canvas))return;
@@ -1264,7 +1291,6 @@ function bindPointer(){
   if(!pointer.held&&!pointer.dragged){addRipple(e.clientX,e.clientY,1.35);lastGesture='tap'}
   else if(!pointer.held&&pointer.dragged){appendStroke(e.clientX,e.clientY,now,true);const kind=classifyStroke(pointer.stroke,W,H);
    if(kind==='heart')triggerHeart();
-   else if(kind==='circle')triggerShape('ring',circleDirection(pointer.stroke));
    else if(kind==='v')triggerShape('wing');
    else if(kind==='up-firework')launchSwipeRocket(pointer.sx,pointer.sy,e.clientX,e.clientY);
    else if(kind==='meteor'){const dx=e.clientX-pointer.sx,dy=e.clientY-pointer.sy;gestureCount++;lastGesture='meteor';meteor((pointer.sx+dx*.18)/W,(pointer.sy+dy*.18)/H,dx,dy)}
@@ -1282,7 +1308,7 @@ function updateDiag(){if(!$('diag'))return;if($('actualQuality')){$('actualQuali
 function toast(s){$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('on'),3000)}
 let visualWarmupMs=0,visualWarmupDone=false;
 function visualWarmupDiag(){return {ready:visualWarmupDone,ms:Math.round(visualWarmupMs),treeAtlas:!!treeAtlas,wordCache:wordCacheReady,brushChunks:brushChunks?.length||0,brushChunkBytes,depthProxyVertices:nt2OcclusionProxy?.n||0}}
-function prepareVisualResources(){const begin=performance.now();if(active==='nt2'){const source=nt2TreeBatch();initGestureHeart(source);initShape(source,'ring');initShape(source,'wing');nt2DepthProxy();nt2TreeAtlas();nt2DustAtlas();nt2GlowAtlas();prepareBrushChunks();for(const k of ['gold','rose','teal','ice'])festiveSprite(k)}else{initGestureHeart(tree);initShape(tree,'ring');initShape(tree,'wing')}cacheSignature();visualWarmupMs+=performance.now()-begin;visualWarmupDone=true}
+function prepareVisualResources(){const begin=performance.now();if(active==='nt2'){const source=nt2TreeBatch();initGestureHeart(source);initShape(source,'wing');initWingRays();nt2DepthProxy();nt2TreeAtlas();nt2DustAtlas();nt2GlowAtlas();prepareBrushChunks();for(const k of ['gold','rose','teal','ice'])festiveSprite(k)}else{initGestureHeart(tree);initShape(tree,'wing');initWingRays()}cacheSignature();visualWarmupMs+=performance.now()-begin;visualWarmupDone=true}
 function start(withMusic){if(vehicleAudio&&!vehicleAudio.isReady())return;prepareVisualResources();vehicleAudio?.reset();started=true;paused=false;finished=false;reviewSeeking=false;resetPhaseStats();resetFrameStats();nt2GlassCache=null;nt2LastLayer=-Infinity;last=performance.now();showTime=0;clock=0;seed=924;clearPointer();gestureCount=meteorCount=fireCount=heartCount=swipeFireCount=0;resetGestureHeart();resetShapes();resetView();zoomCount=0;rocketBoomAt=null;lastGesture='none';events.clear();comets=[];sparks=[];ripples=[];initSnow();initOrnaments();advanceBrush(-1);$('start').hidden=true;document.body.classList.add('playing');revealChrome();$('pause').textContent='Ⅱ 暂停';if(withMusic||vehicleAudio&&playing)music(true);else if(playing&&ac){stopScheduledMusic();ac.resume().then(schedule).catch(()=>{})}updateDiag()}
 let ac,analyser,master,musicTimer,nextNote=0,noteIdx=0,playing=false,bins,noise,voicesByPart,outputChannels=0;
 const musicVoices=new Set();

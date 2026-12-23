@@ -36,27 +36,28 @@ const out=process.env.NT2_QA_OUT||'qa-output/wave6';fs.mkdirSync(out,{recursive:
   },{kind,dir});
  }
  const results=[];
- for(const [kind,dir] of [['circle',1],['v',1],['circle',-1],['heart',1]]){
+ for(const dir of [1,-1]){const ignored=await stroke('circle',dir);assert.equal(ignored.wave6.ringCount,0);assert.equal(ignored.gestureCount,before.gestureCount);assert.equal(ignored.wave6.type,null);}
+ for(const [kind,dir] of [['v',1],['heart',1]]){
   const trigger=await stroke(kind,dir);assert.equal(trigger.lastGesture,kind);
   const start=trigger.ambientTime;
   state=await page.evaluate(t=>NOEL_REVIEW.settleAmbient(t),start+2.8);
   assert.equal(state.glErrors,0);
   if(kind==='heart'){assert.equal(state.heartDrawn,n);assert.ok(state.heartMix>.999);assert.equal(state.wave6.drawn,0)}
-  else{assert.equal(state.wave6.drawn,n);assert.equal(state.wave6.extraParticles,0);assert.equal(state.wave6.type,kind==='circle'?'ring':'wing');assert.equal(state.wave6.direction,dir);assert.ok(state.wave6.mix>.999);assert.equal(state.heartDrawn,0);assert.equal(state.violetDrawn,0)}
+  else{assert.equal(state.wave6.drawn,n);assert.equal(state.wave6.extraParticles,0);assert.equal(state.wave6.type,'wing');assert.ok(state.wave6.rayDrawn>=Math.floor((quality==='nt2'?17500:2400)*.30)-4);assert.equal(state.wave6.direction,dir);assert.ok(state.wave6.mix>.999);assert.equal(state.heartDrawn,0);assert.equal(state.violetDrawn,0)}
   assert.ok(Math.abs(state.wave6.zoom.effective-1)<.001);assert.equal(state.wave6.zoom.scale,retained);
   if(kind!=='circle'||dir===1)await shot(kind);
-  if(kind==='v'){for(const [age,tag] of [[.94,'wing-folded'],[1.73,'wing-open'],[2.655,'wing-upstroke'],[3.58,'wing-open2']]){
-   const w=await page.evaluate(t=>NOEL_REVIEW.settleAmbient(t),start+age);assert.ok(w.wave6.wingPose);assert.equal(w.wave6.drawn,n);assert.equal(w.glErrors,0);await shot(tag);
+  if(kind==='v'){for(const [age,tag] of [[.42,'wing-folded'],[.85,'wing-burst'],[1.52,'wing-open'],[2.655,'wing-radiance'],[4.2,'wing-open2'],[6.5,'wing-return']]){
+   const w=await page.evaluate(t=>NOEL_REVIEW.settleAmbient(t),start+age);assert.ok(w.wave6.wingPose);assert.equal(w.wave6.drawn,n);assert.equal(w.glErrors,0);if(age>=1.52)assert.equal(w.wave6.wingPose.spread,1);await shot(tag);
   }}
   results.push({kind,dir,drawn:kind==='heart'?state.heartDrawn:state.wave6.drawn,renderer:state.renderer,glErrors:state.glErrors});
-  state=await page.evaluate(t=>NOEL_REVIEW.settleAmbient(t),start+(kind==='heart'?11.1:8.4));assert.equal(state.wave6.drawn,0);assert.equal(state.heartDrawn,0);assert.equal(state.wave6.mix,0);assert.ok(state.violetDrawn>0);assert.equal(state.wave6.zoom.effective,retained);
+  state=await page.evaluate(t=>NOEL_REVIEW.settleAmbient(t),start+(kind==='heart'?11.1:8.4));assert.equal(state.wave6.drawn,0);assert.equal(state.heartDrawn,0);assert.equal(state.wave6.mix,0);assert.equal(state.wave6.rayDrawn,0);assert.ok(state.violetDrawn>0);assert.equal(state.wave6.zoom.effective,retained);
  }
  // Actual touch events with a nonuniform 10-segment, slightly open circle.
  await page.evaluate(()=>{document.getElementById('resetZoom').click();document.getElementById('pause').onclick()});
  const pts=Array.from({length:11},(_,i)=>{const t=i/10,a=.45+t*Math.PI*2*.91,r=100*(1+.09*Math.sin(a*3));return [500+1.37*r*Math.cos(a),500+r*Math.sin(a)]});
  await page.evaluate(()=>{window.__gestureQA=[];for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])document.getElementById('stage').addEventListener(type,e=>window.__gestureQA.push([type,e.clientX,e.clientY,performance.now(),e.pointerType]))});const t0=Date.now();await touch('touchStart',[pts[0]]);await page.waitForTimeout(780);for(const p of pts.slice(1))await touch('touchMove',[p]);await touch('touchEnd',[]);
- const live=await inspect();assert.equal(live.fireCount,before.fireCount,'armed long press must not fire for a circle');assert.equal(live.lastGesture,'circle',JSON.stringify({wave6:live.wave6,inputMs:Date.now()-t0,events:await page.evaluate(()=>window.__gestureQA)}));assert.equal(live.wave6.ringCount,3);
- results.push({kind:'cdp-sparse-open-circle',inputMs:Date.now()-t0,result:live.lastGesture});await page.evaluate(()=>document.getElementById('pause').onclick());
+ const live=await inspect();assert.equal(live.fireCount,before.fireCount,'armed long press must not fire for a circle');assert.equal(live.wave6.type,null);assert.equal(live.wave6.ringCount,0);assert.equal(live.gestureCount,before.gestureCount+2);
+ results.push({kind:'cdp-sparse-open-circle',inputMs:Date.now()-t0,result:'ignored'});await page.evaluate(()=>document.getElementById('pause').onclick());
  await page.evaluate(t=>NOEL_REVIEW.settleAmbient(t+8.4),live.ambientTime);
  await page.evaluate(()=>document.getElementById('pause').onclick());const startHold=await inspect();
  await touch('touchStart',[[520,550]]);await page.waitForTimeout(780);await touch('touchEnd',[]);
