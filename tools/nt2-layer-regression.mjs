@@ -12,6 +12,7 @@ assert.ok(api.profiles.nt2.pixels<api.profiles.balanced.pixels);
 assert.equal(api.detect(),'nt2');
 api.device('desktop','SwiftShader');assert.equal(api.detect(),'car');
 api.device('NIO','Adreno 640');assert.equal(api.detect(),'nt2');
+api.device('Android generic','unidentified GPU');assert.equal(api.detect(),'nt2','near-square touch stays NT2');
 for(let i=0;i<201;i++)api.addPhaseSample(i*33,4);
 let g=api.phaseStats()['nt2:galaxy'];assert.equal(g.samples,180);assert.equal(g.p95Ms,33);
 api.addPhaseSample(10000,13);api.addPhaseSample(10040,13);assert.equal(api.phaseStats()['nt2:decorate'].p95Ms,40);

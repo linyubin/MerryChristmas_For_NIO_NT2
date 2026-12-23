@@ -88,7 +88,7 @@ for(const [x,y] of heart.slice(1,-1)){frame(22);stage.emit('pointermove',{...bas
 assert.equal(inspect().gestureCount,0,'heart drawing cannot classify gesture mid-stroke');assert.equal(inspect().lastGesture,'none');
 frame(22);stage.emit('pointerup',{...base,clientX:heart.at(-1)[0],clientY:heart.at(-1)[1]});
 assert.equal(inspect().heartCount,1);assert.equal(inspect().lastGesture,'heart');assert.equal(inspect().fireCount,0);
-frame(500);assert.ok(inspect().heartDrawn>0&&inspect().heartDrawn<=220);
+frame(500);assert.equal(inspect().heartQueued,true);assert.equal(inspect().heartDrawn,0);frame(13000);frame(1200);assert.equal(inspect().heartMix,1);assert.equal(inspect().heartDrawn,2400);assert.equal(inspect().heartExtraParticles,0);frame(6000);assert.equal(inspect().heartDrawn,0);assert.equal(inspect().heartQueued,false);
 replay();stage.emit('pointerdown',{...base,clientX:500,clientY:800});
 frame(100);stage.emit('pointermove',{...base,clientX:502,clientY:650});
 frame(100);stage.emit('pointerup',{...base,clientX:507,clientY:280});

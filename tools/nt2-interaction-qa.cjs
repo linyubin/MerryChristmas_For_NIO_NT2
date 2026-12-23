@@ -23,7 +23,7 @@ try{
  for(const t of [13,17,30]){const state=await p.evaluate(t=>NOEL_REVIEW.settle(t),t);assert.equal(state.glErrors,0);assert.equal(state.violetDrawn,420);r.visual.push({t,state});await p.screenshot({path:out+'/ribbon-'+t+'.jpg',type:'jpeg',quality:85})}
  // Restart from the real Start action. Inject browser DOM events as an explicit recognition fixture,
  // capturing state immediately on release; no timing dependence on SwiftShader.
- await p.evaluate(()=>document.getElementById('replay').onclick());await p.waitForFunction(()=>NOEL_REVIEW.inspect().showTime>0);
+ await p.evaluate(()=>document.getElementById('replay').onclick());await p.waitForFunction(()=>NOEL_REVIEW.inspect().showTime>=13,{},{timeout:60000});
  const heart=Array.from({length:49},(_,i)=>{const t=i/48*Math.PI*2;return [500+16*Math.sin(t)**3*14,500-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*14]});
  const hstate=await p.evaluate(points=>{const c=document.querySelector('#stage');const ev=(type,pt)=>c.dispatchEvent(new PointerEvent(type,{pointerId:4242,button:0,clientX:pt[0],clientY:pt[1],bubbles:true}));ev('pointerdown',points[0]);points.slice(1,-1).forEach(pt=>ev('pointermove',pt));const during=NOEL_REVIEW.inspect();ev('pointerup',points.at(-1));return {during,after:NOEL_REVIEW.inspect()}},heart);
  assert.equal(hstate.during.heartCount,0);assert.equal(hstate.after.heartCount,1);assert.equal(hstate.after.lastGesture,'heart');assert.equal(hstate.after.gestureCount,1);r.gestures.push({heart:hstate});

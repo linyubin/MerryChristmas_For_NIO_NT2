@@ -9,10 +9,11 @@ const report={runs:[]};
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const b=await chromium.launch({headless:true,executablePath:process.env.NT2_CHROMIUM,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  try{
- for(const quality of ['nt2','safe']){
-  const p=await b.newPage({viewport:{width:1000,height:1100},hasTouch:true});const errors=[];p.on('pageerror',e=>errors.push(String(e)));
+ for(const quality of (process.env.NT2_HEART_QUALITIES||'nt2,safe,auto').split(',')){
+  const p=await b.newPage({viewport:{width:1000,height:1100},hasTouch:true,userAgent:'Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36'});const errors=[];p.on('pageerror',e=>errors.push(String(e)));
   await p.goto('http://127.0.0.1:'+server.address().port+'/?review=1&quality='+quality+'&audio=silent');
-  await p.evaluate(()=>NOEL_REVIEW.settle(30));
+  await p.evaluate(()=>{const mode=document.querySelector('#vehicleAudioMode');mode.value='silent';mode.onchange();return NOEL_REVIEW.settle(30)});
+  assert.equal(await p.evaluate(()=>NOEL_REVIEW.inspect().profile),quality==='safe'?'safe':'nt2');
   const result=await p.evaluate(()=>{
    document.getElementById('pause').onclick();
    const old=NOEL_REVIEW.inspect();
@@ -23,13 +24,13 @@ const report={runs:[]};
   });
   assert.equal(result.trigger.lastGesture,'heart');assert.equal(result.trigger.heartCount,result.old.heartCount+1);
   const states=[];
-  for(const age of [1.25,2.2,3.0,4.9]){
+  for(const age of (process.env.NT2_HEART_QUICK==='1'?[1.6,6.0]:[.55,1.6,3.0,4.8,6.0])){
    const state=await p.evaluate(t=>NOEL_REVIEW.settleAmbient(t),result.trigger.ambientTime+age);
-   states.push({age,heartDrawn:state.heartDrawn,heartMainDrawn:state.heartMainDrawn,heartSatelliteCount:state.heartSatelliteCount,heartSatelliteDrawn:state.heartSatelliteDrawn,glErrors:state.glErrors,renderer:state.renderer});
-   assert.ok(state.heartDrawn<=(quality==='nt2'?640:220));assert.equal(state.glErrors,0);
-   if(age===2.2||age===3.0){assert.ok(state.heartSatelliteCount>=(quality==='nt2'?5:2));assert.ok(state.heartMainDrawn>0)}
-   if(age===4.9)assert.equal(state.heartDrawn,0);
-   if(age<4.9)await p.screenshot({path:path.join(dir,quality+'-'+age+'.jpg'),type:'jpeg',quality:88});
+   states.push({age,heartDrawn:state.heartDrawn,heartMainDrawn:state.heartMainDrawn,heartSatelliteCount:state.heartSatelliteCount,heartSatelliteDrawn:state.heartSatelliteDrawn,heartMix:state.heartMix,heartExtraParticles:state.heartExtraParticles,glErrors:state.glErrors,renderer:state.renderer});
+   assert.ok(state.heartDrawn<=(quality==='safe'?2400:15800));assert.equal(state.heartExtraParticles,0);assert.equal(state.glErrors,0);
+   if(age===1.6||age===3.0){assert.equal(state.heartMix,1);assert.equal(state.heartSatelliteCount,0);assert.equal(state.heartMainDrawn,quality==='safe'?2400:15800);assert.equal(state.violetDrawn,0)}
+   if(age===6.0){assert.equal(state.heartDrawn,0);assert.equal(state.heartMix,0);assert.ok(state.violetDrawn>0)}
+   if(age!==.55)await p.screenshot({path:path.join(dir,quality+'-'+age+'.jpg'),type:'jpeg',quality:88});
   }
   assert.deepEqual(errors,[]);report.runs.push({quality,states,errors});await p.close();
  }

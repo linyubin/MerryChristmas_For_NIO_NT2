@@ -1,38 +1,27 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-const source=readFileSync(new URL('../site/app.js',import.meta.url),'utf8');
-const slice=source.slice(source.indexOf('function heartPathPoint('),source.indexOf('function launchSwipeRocket('));
+const s=readFileSync(new URL('../site/app.js',import.meta.url),'utf8');
+const slice=s.slice(s.indexOf('function heartPathPoint('),s.indexOf('function launchSwipeRocket('));
 const api=new Function(`
  const TAU=Math.PI*2,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
- let seed=924;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296),R=(a,b)=>lerp(a,b,rnd());
- const pick=a=>a[Math.floor(rnd()*a.length)];
- const batch=n=>({n,points:[]}),set=(b,i,pos,col,size,alt)=>b.points[i]={pos,col,size,alt},upload=()=>{};
- let W=1000,H=1100,A=W/H,reduced=false,clock=0,sparks=[],heartCount=0,heartAt=null,lastGesture='none',gestureCount=0,drawCalls=[];
- const draw=(b,n,o)=>drawCalls.push({n,o});
+ const CUE={treeEnd:13};let seed=924;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296),R=(a,b)=>lerp(a,b,rnd());let gl=null,tree=null,clock=0,heartAt=null,heartCount=0,gestureCount=0,lastGesture='none',showTime=30,reduced=false,sparks=[],comets=[],ripples=[],calls=[];
+ const toast=()=>{},draw=(b,n,o)=>calls.push({b,n,o});
  `+slice+`
- return {heartVolume,newHeartFlight,heartParticleBudget,initGestureHeart,drawAt(age,fx,ns=0,still=false){clock=age;reduced=still;sparks.length=ns;heartAt=0;heartFlight=newHeartFlight(()=>.5);drawCalls=[];drawGestureHeart({fx});return {heartDrawn,heartMainDrawn,heartSatelliteDrawn,heartSatelliteCount,drawCalls}},resetGestureHeart};
+ return {initGestureHeart,heartState,call(source,n,m){calls=[];drawTreeWithHeart(source,{tree:n},{alpha:1,size:1.42,angle:.7,m:1},m,2);return {calls,heartDrawn,heartSatelliteDrawn}},getSeed:()=>seed}
  `)();
-const mesh=api.initGestureHeart();
-for (const n of [220,320,560,640,960,1900]) {
- const pts=mesh.points.slice(0,n).map(p=>p.alt);
- assert.ok(Math.max(...pts.map(p=>p[2]))>1.2&&Math.min(...pts.map(p=>p[2]))<-1.2,'real front/back geometry');
- for(const sparks of [0,40,n/2,n])for(let count=5;count<=7;count++){
-   const b=api.heartParticleBudget(n,sparks,count);
-   assert.equal(b.main+b.satellite*b.each,n-sparks);
-   assert.ok(b.satellite<=count&&b.each<=64&&b.main>=0);
+for(const n of [2400,5200,11000,15800,18000,34000]){
+ const source={n,pos:new Float32Array(n*3),alt:new Float32Array(n*3),color:new Float32Array(n*3),meta:new Float32Array(n*2),sprites:[]};
+ source.alt[0]=2;const seed=api.getSeed(),b=api.initGestureHeart(source);
+ assert.equal(api.getSeed(),seed,'must not consume show randomness');
+ assert.equal(b.pos,source.alt);assert.equal(b.color,source.color);assert.equal(b.meta,source.meta);assert.equal(b.n,source.n);assert.equal(api.initGestureHeart(source),b);
+ let zmin=0,zmax=0;for(let i=2;i<b.alt.length;i+=3){zmin=Math.min(zmin,b.alt[i]);zmax=Math.max(zmax,b.alt[i])}assert.ok(zmax>1.4&&zmin<-1.4);
+ for(const m of [0,.01,.5,1]){
+  const r=api.call(source,n,m);assert.equal(r.calls.length,1,'one tree submission, never a second layer');assert.equal(r.calls[0].n,n);
+  assert.equal(r.heartDrawn,m===0?0:n);assert.equal(r.heartSatelliteDrawn,0);assert.equal(r.calls[0].b,m===0?source:b);
  }
- const state=api.drawAt(2.7,n);
- assert.ok(state.heartSatelliteCount>=Math.min(3,Math.floor(n/70)));
- assert.ok(state.heartDrawn<=n&&state.heartMainDrawn>0&&state.heartSatelliteDrawn>0);
- assert.ok(state.drawCalls.every(c=>Math.abs(c.o.x)<1&&Math.abs(c.o.y)<1));
- assert.equal(api.drawAt(4.9,n).heartDrawn,0);
 }
-for(let i=0;i<100;i++){
- const f=api.newHeartFlight();
- assert.ok(f.length>=5&&f.length<=7);
- assert.equal(new Set(f.map(x=>x.color)).size,f.length);
- assert.ok(f.every(x=>Math.abs(x.x)<=.84&&x.y>=-.58&&x.y<=.72));
-}
-assert.ok(api.drawAt(2.7,640,0,true).drawCalls.every(c=>c.o.angle===0));
-assert.equal(api.drawAt(2.7,640,640).heartDrawn,0);
-console.log('PASS: depth >2.4 units at all LODs, 100 flight layouts, unique colors, bounded particles, reduced motion, expiry and spark contention');
+assert.equal(api.heartState(8,0,null,true).queued,true);
+const h=api.heartState(13,5,null,true);assert.equal(h.queued,false);assert.equal(h.at,5);
+assert.equal(api.heartState(14,6.2,5,false).mix,1);
+assert.equal(api.heartState(19,11,5,false).at,null);
+console.log('PASS: same tree identity and count in one draw at six LODs, 3D target, no extra particles, deterministic source, early queue and restoration');
