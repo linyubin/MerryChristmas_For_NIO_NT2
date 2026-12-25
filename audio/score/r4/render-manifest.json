@@ -1,0 +1,445 @@
+{
+  "sample_rate": 48000,
+  "bit_depth": 24,
+  "music_seconds": 96,
+  "tail_seconds": 3,
+  "engine": "VSCO 2 CE piano-led hybrid",
+  "roles": {
+    "violin": {
+      "engine": "VSCO acoustic sample",
+      "notes": 128,
+      "active_rms_p82_before": 0.15758179128170013,
+      "gain": 0.22845279081543637,
+      "peak": 0.24674415588378906,
+      "sample_uses": {
+        "s001.wav": 17,
+        "s006.wav": 10,
+        "s003.wav": 29,
+        "s007.wav": 9,
+        "s004.wav": 22,
+        "s000.wav": 25,
+        "s008.wav": 12,
+        "s005.wav": 2,
+        "s002.wav": 2
+      },
+      "articulations": {
+        "sustain": 97,
+        "short": 31
+      },
+      "max_abs_transpose_semitones": 9,
+      "notes_transposed_over_7_semitones": 2
+    },
+    "viola": {
+      "engine": "VSCO acoustic sample",
+      "notes": 144,
+      "active_rms_p82_before": 0.13729414343833923,
+      "gain": 0.13634958878204023,
+      "peak": 0.13625690340995789,
+      "sample_uses": {
+        "s014.wav": 101,
+        "s015.wav": 42,
+        "s016.wav": 1
+      },
+      "articulations": {
+        "sustain": 144
+      },
+      "max_abs_transpose_semitones": 5,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "cello": {
+      "engine": "VSCO acoustic sample",
+      "notes": 79,
+      "active_rms_p82_before": 0.1323118507862091,
+      "gain": 0.19045913007987791,
+      "peak": 0.1350024789571762,
+      "sample_uses": {
+        "s017.wav": 23,
+        "s019.wav": 19,
+        "s018.wav": 20,
+        "s020.wav": 17
+      },
+      "articulations": {
+        "sustain": 79
+      },
+      "max_abs_transpose_semitones": 3,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "bass": {
+      "engine": "cello pitch-shift proxy",
+      "notes": 44,
+      "active_rms_p82_before": 0.0877002403140068,
+      "gain": 0.2545032934925176,
+      "peak": 0.13861383497714996,
+      "sample_uses": {
+        "s021.wav": 35,
+        "s017.wav": 9
+      },
+      "articulations": {
+        "sustain": 44
+      },
+      "max_abs_transpose_semitones": 5,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "pizz": {
+      "engine": "VSCO acoustic sample",
+      "notes": 251,
+      "active_rms_p82_before": 0.07431326806545258,
+      "gain": 0.17439685183250553,
+      "peak": 0.06785935908555984,
+      "sample_uses": {
+        "s012.wav": 89,
+        "s009.wav": 115,
+        "s010.wav": 24,
+        "s011.wav": 23
+      },
+      "articulations": {
+        "pluck": 251
+      },
+      "max_abs_transpose_semitones": 12,
+      "notes_transposed_over_7_semitones": 39
+    },
+    "horn": {
+      "engine": "VSCO acoustic sample",
+      "notes": 12,
+      "active_rms_p82_before": 0.2608087360858917,
+      "gain": 0.07867834608593088,
+      "peak": 0.07758380472660065,
+      "sample_uses": {
+        "s022.wav": 10,
+        "s023.wav": 2
+      },
+      "articulations": {
+        "sustain": 12
+      },
+      "max_abs_transpose_semitones": 4,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "trumpet": {
+      "engine": "VSCO acoustic sample",
+      "notes": 2,
+      "active_rms_p82_before": 0.15096639096736908,
+      "gain": 0.1251934280132932,
+      "peak": 0.058359596878290176,
+      "sample_uses": {
+        "s027.wav": 2
+      },
+      "articulations": {
+        "sustain": 2
+      },
+      "max_abs_transpose_semitones": 2,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "trombone": {
+      "engine": "VSCO acoustic sample",
+      "notes": 2,
+      "active_rms_p82_before": 0.12920938432216644,
+      "gain": 0.1295571532038341,
+      "peak": 0.05678633227944374,
+      "sample_uses": {
+        "s029.wav": 2
+      },
+      "articulations": {
+        "sustain": 2
+      },
+      "max_abs_transpose_semitones": 0,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "flute": {
+      "engine": "VSCO acoustic sample",
+      "notes": 135,
+      "active_rms_p82_before": 0.09224717319011688,
+      "gain": 0.25756886827341374,
+      "peak": 0.11164140701293945,
+      "sample_uses": {
+        "s031.wav": 81,
+        "s032.wav": 38,
+        "s033.wav": 14,
+        "s034.wav": 2
+      },
+      "articulations": {
+        "sustain": 135
+      },
+      "max_abs_transpose_semitones": 8,
+      "notes_transposed_over_7_semitones": 4
+    },
+    "oboe": {
+      "engine": "VSCO acoustic sample",
+      "notes": 50,
+      "active_rms_p82_before": 0.11574617773294449,
+      "gain": 0.2177177725742506,
+      "peak": 0.12345307320356369,
+      "sample_uses": {
+        "s035.wav": 34,
+        "s036.wav": 3,
+        "s038.wav": 3,
+        "s037.wav": 10
+      },
+      "articulations": {
+        "sustain": 50
+      },
+      "max_abs_transpose_semitones": 10,
+      "notes_transposed_over_7_semitones": 2
+    },
+    "choir": {
+      "engine": "original synthesis",
+      "notes": 48,
+      "active_rms_p82_before": 0.30405691266059875,
+      "gain": 0.07459129871951432,
+      "peak": 0.09563388675451279
+    },
+    "harp": {
+      "engine": "VSCO acoustic sample",
+      "notes": 193,
+      "active_rms_p82_before": 0.05912153422832489,
+      "gain": 0.30597988086941685,
+      "peak": 0.18095147609710693,
+      "sample_uses": {
+        "s040.wav": 59,
+        "s041.wav": 115,
+        "s039.wav": 19
+      },
+      "articulations": {
+        "pluck": 193
+      },
+      "max_abs_transpose_semitones": 5,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "celesta": {
+      "engine": "original synthesis",
+      "notes": 17,
+      "active_rms_p82_before": 0.05176914855837822,
+      "gain": 0.4276678411087544,
+      "peak": 0.13753969967365265
+    },
+    "glock": {
+      "engine": "VSCO acoustic sample",
+      "notes": 54,
+      "active_rms_p82_before": 0.0337832011282444,
+      "gain": 0.8524947026385193,
+      "peak": 0.35793760418891907,
+      "sample_uses": {
+        "s045.wav": 21,
+        "s044.wav": 33
+      },
+      "articulations": {
+        "pluck": 54
+      },
+      "max_abs_transpose_semitones": 3,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "tubular": {
+      "engine": "original synthesis",
+      "notes": 17,
+      "active_rms_p82_before": 0.15434397757053375,
+      "gain": 0.15394186656322176,
+      "peak": 0.1337517946958542
+    },
+    "sleigh": {
+      "engine": "VSCO acoustic sample",
+      "notes": 304,
+      "active_rms_p82_before": 0.0510735884308815,
+      "gain": 0.5286489716018177,
+      "peak": 0.24560709297657013,
+      "sample_uses": {
+        "s046.wav": 102,
+        "s047.wav": 101,
+        "s048.wav": 101
+      },
+      "articulations": {
+        "percussion": 304
+      },
+      "max_abs_transpose_semitones": 0,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "timpani": {
+      "engine": "original synthesis",
+      "notes": 26,
+      "active_rms_p82_before": 0.11889977753162384,
+      "gain": 0.2422208064463371,
+      "peak": 0.21425575017929077
+    },
+    "drum": {
+      "engine": "VSCO acoustic sample",
+      "notes": 40,
+      "active_rms_p82_before": 0.08170195668935776,
+      "gain": 0.36571951530619917,
+      "peak": 0.2998405694961548,
+      "sample_uses": {
+        "s049.wav": 20,
+        "s050.wav": 20
+      },
+      "articulations": {
+        "percussion": 40
+      },
+      "max_abs_transpose_semitones": 0,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "cymbal": {
+      "engine": "VSCO acoustic sample",
+      "notes": 17,
+      "active_rms_p82_before": 0.06527739018201828,
+      "gain": 0.31986572903387506,
+      "peak": 0.2630328834056854,
+      "sample_uses": {
+        "s055.wav": 17
+      },
+      "articulations": {
+        "percussion": 17
+      },
+      "max_abs_transpose_semitones": 0,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "snare": {
+      "engine": "VSCO acoustic sample",
+      "notes": 16,
+      "active_rms_p82_before": 0.08542812615633011,
+      "gain": 0.21913157694391117,
+      "peak": 0.14868752658367157,
+      "sample_uses": {
+        "s051.wav": 8,
+        "s052.wav": 8
+      },
+      "articulations": {
+        "percussion": 16
+      },
+      "max_abs_transpose_semitones": 0,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "triangle": {
+      "engine": "VSCO acoustic sample",
+      "notes": 76,
+      "active_rms_p82_before": 0.08609309047460556,
+      "gain": 0.21743905227239743,
+      "peak": 0.13600730895996094,
+      "sample_uses": {
+        "s053.wav": 38,
+        "s054.wav": 38
+      },
+      "articulations": {
+        "percussion": 76
+      },
+      "max_abs_transpose_semitones": 0,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "spark": {
+      "engine": "original synthesis",
+      "notes": 13,
+      "active_rms_p82_before": 0.20182287693023682,
+      "gain": 0.07313343375390502,
+      "peak": 0.10318788141012192
+    },
+    "swell": {
+      "engine": "original synthesis",
+      "notes": 11,
+      "active_rms_p82_before": 0.18619923293590546,
+      "gain": 0.1256718388740886,
+      "peak": 0.12935766577720642
+    },
+    "piano": {
+      "engine": "VSCO acoustic piano",
+      "notes": 587,
+      "active_rms_p82_before": 0.304739773273468,
+      "gain": 0.13585361554643008,
+      "peak": 0.2239457070827484,
+      "sample_uses": {
+        "p1-14.wav": 45,
+        "p2-22.wav": 57,
+        "p1-18.wav": 89,
+        "p1-22.wav": 101,
+        "p1-30.wav": 64,
+        "p2-24.wav": 11,
+        "p2-26.wav": 59,
+        "p1-26.wav": 28,
+        "p2-18.wav": 46,
+        "p2-30.wav": 37,
+        "p3-26.wav": 44,
+        "p3-30.wav": 6
+      },
+      "articulations": {
+        "left_hand": 96,
+        "melody": 81,
+        "arpeggio": 254,
+        "accent": 10,
+        "chord": 96,
+        "carol": 50
+      },
+      "layers": {
+        "1": 327,
+        "2": 210,
+        "3": 50
+      },
+      "max_abs_transpose_semitones": 4,
+      "notes_transposed_over_7_semitones": 0
+    }
+  },
+  "bank": {
+    "source": "VSCO 2 CE",
+    "license": "CC0-1.0",
+    "verified_files": 56,
+    "piano_verified_files": 14
+  },
+  "master": {
+    "target_lufs": -19,
+    "before_lufs": -21.75,
+    "after": {
+      "input_i": "-19.45",
+      "input_tp": "-2.34",
+      "input_lra": "8.60",
+      "input_thresh": "-29.52",
+      "output_i": "-22.63",
+      "output_tp": "-5.71",
+      "output_lra": "5.60",
+      "output_thresh": "-32.67",
+      "normalization_type": "dynamic",
+      "target_offset": "-1.37"
+    },
+    "min_shared_gain": 0.7219464778900146,
+    "max_shared_gain": 1.0110647678375244
+  },
+  "files": {
+    "ambience.wav": {
+      "bytes": 28512044,
+      "sha256": "9ef3e04151f9c6dc143ec625611fe322f814ddcc9ff349ac9cfd6ab8b2fd047e"
+    },
+    "bells.wav": {
+      "bytes": 28512044,
+      "sha256": "f0bdebfb1a4334985563b8ca9565b369ed779cea0159361d23ad49045151c221"
+    },
+    "brass.wav": {
+      "bytes": 28512044,
+      "sha256": "189aaab20b65d200899319e83dc0cde1f16a16840173d329aa0c97c023a7c16f"
+    },
+    "choir.wav": {
+      "bytes": 28512044,
+      "sha256": "1a290f912d9f30f63af2af0b3c29d64a1dd3629ba05c6de317d5e28108c2ab59"
+    },
+    "keys.wav": {
+      "bytes": 28512044,
+      "sha256": "cca098e50b4a3a64cfc438a47cc2c2a5d29af2ea3cf2d4757414a25a0b0fc8ee"
+    },
+    "percussion.wav": {
+      "bytes": 28512044,
+      "sha256": "444b2da9d0b727b396f5f5f4f9c7261669a9913b357b77756c0c3bb386240eab"
+    },
+    "piano.wav": {
+      "bytes": 28512044,
+      "sha256": "edbc04d6e27604c4c034d85d9be4b82020136708970f7329eaf958a136dfae0d"
+    },
+    "starfall-noel-r4.mp3": {
+      "bytes": 1981004,
+      "sha256": "51aa774e31790bc33ff9acd60a655fae5a0bde5d496bc484d1526f7d7126c8b7"
+    },
+    "starfall-noel-r4.wav": {
+      "bytes": 28512044,
+      "sha256": "c8de92fff9c7e1c5755ad055187fc5978b8f8ca9bd8a8071f7f8b7b9d0c55cdb"
+    },
+    "strings.wav": {
+      "bytes": 28512044,
+      "sha256": "3ed2b951617a496c8349538c3148289d9b67caad6d2aef5a34b4f11ecb8f02cc"
+    },
+    "woodwinds.wav": {
+      "bytes": 28512044,
+      "sha256": "6fee7f188c4f0b37afbae54f6b4a3a48cd055578a9119f7fd286b22e43997a7f"
+    }
+  }
+}

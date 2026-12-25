@@ -1,0 +1,228 @@
+{
+  "sample_rate": 48000,
+  "bit_depth": 24,
+  "music_seconds": 96,
+  "tail_seconds": 3,
+  "bank": {
+    "name": "TimGM6mb.sf2",
+    "sha256": "c5378b62028c920cb11e4803327983fee2f2cdff5dc89c708e39da417e51c854"
+  },
+  "engine": "sampled-hybrid",
+  "roles": {
+    "violin": {
+      "engine": "fluidsynth",
+      "notes": 163,
+      "active_rms_p82_before": 0.029813220724463463,
+      "gain": 1.2075179777695044,
+      "peak": 0.2148381471633911
+    },
+    "viola": {
+      "engine": "fluidsynth",
+      "notes": 145,
+      "active_rms_p82_before": 0.021115250885486603,
+      "gain": 0.8865629919115496,
+      "peak": 0.11702005565166473
+    },
+    "cello": {
+      "engine": "fluidsynth",
+      "notes": 96,
+      "active_rms_p82_before": 0.028864137828350067,
+      "gain": 0.8730556980381659,
+      "peak": 0.07089109718799591
+    },
+    "bass": {
+      "engine": "fluidsynth",
+      "notes": 45,
+      "active_rms_p82_before": 0.021490618586540222,
+      "gain": 1.0385927194287106,
+      "peak": 0.07707109302282333
+    },
+    "pizz": {
+      "engine": "fluidsynth",
+      "notes": 377,
+      "active_rms_p82_before": 0.013457546010613441,
+      "gain": 1.284037965493258,
+      "peak": 0.12578697502613068
+    },
+    "horn": {
+      "engine": "fluidsynth",
+      "notes": 150,
+      "active_rms_p82_before": 0.045848261564970016,
+      "gain": 0.5967510886149755,
+      "peak": 0.1814841330051422
+    },
+    "trumpet": {
+      "engine": "fluidsynth",
+      "notes": 44,
+      "active_rms_p82_before": 0.022161053493618965,
+      "gain": 1.137130055990166,
+      "peak": 0.15537740290164948
+    },
+    "trombone": {
+      "engine": "fluidsynth",
+      "notes": 23,
+      "active_rms_p82_before": 0.018581407144665718,
+      "gain": 1.2012007393319264,
+      "peak": 0.11773478984832764
+    },
+    "flute": {
+      "engine": "fluidsynth",
+      "notes": 187,
+      "active_rms_p82_before": 0.014111443422734737,
+      "gain": 1.6837398760867095,
+      "peak": 0.1027371808886528
+    },
+    "oboe": {
+      "engine": "fluidsynth",
+      "notes": 66,
+      "active_rms_p82_before": 0.013027417473495007,
+      "gain": 1.934381856670424,
+      "peak": 0.09673939645290375
+    },
+    "choir": {
+      "engine": "fluidsynth",
+      "notes": 97,
+      "active_rms_p82_before": 0.029553545638918877,
+      "gain": 0.7674206092595824,
+      "peak": 0.1222492977976799
+    },
+    "harp": {
+      "engine": "fluidsynth",
+      "notes": 264,
+      "active_rms_p82_before": 0.02761576883494854,
+      "gain": 0.8734140318221181,
+      "peak": 0.17098166048526764
+    },
+    "celesta": {
+      "engine": "fluidsynth",
+      "notes": 17,
+      "active_rms_p82_before": 0.005289541091769934,
+      "gain": 5.580824401937353,
+      "peak": 0.1493625044822693
+    },
+    "glock": {
+      "engine": "fluidsynth",
+      "notes": 81,
+      "active_rms_p82_before": 0.004681530874222517,
+      "gain": 6.151833828241696,
+      "peak": 0.34599578380584717
+    },
+    "tubular": {
+      "engine": "fluidsynth",
+      "notes": 21,
+      "active_rms_p82_before": 0.014906774275004864,
+      "gain": 1.5939062040967442,
+      "peak": 0.189931258559227
+    },
+    "sleigh": {
+      "engine": "original synthesis",
+      "notes": 304,
+      "active_rms_p82_before": 0.09285922348499298,
+      "gain": 0.29076271571841733,
+      "peak": 0.20978671312332153
+    },
+    "timpani": {
+      "engine": "fluidsynth",
+      "notes": 42,
+      "active_rms_p82_before": 0.012783081270754337,
+      "gain": 2.2529779315328167,
+      "peak": 0.2609817683696747
+    },
+    "drum": {
+      "engine": "fluidsynth",
+      "notes": 40,
+      "active_rms_p82_before": 0.036294348537921906,
+      "gain": 0.8232686686407963,
+      "peak": 0.13354220986366272
+    },
+    "cymbal": {
+      "engine": "fluidsynth",
+      "notes": 17,
+      "active_rms_p82_before": 0.005755300633609295,
+      "gain": 3.627959915432883,
+      "peak": 0.3110363483428955
+    },
+    "snare": {
+      "engine": "fluidsynth",
+      "notes": 16,
+      "active_rms_p82_before": 0.028953740373253822,
+      "gain": 0.646548589531897,
+      "peak": 0.07770608365535736
+    },
+    "triangle": {
+      "engine": "fluidsynth",
+      "notes": 76,
+      "active_rms_p82_before": 0.0031050825491547585,
+      "gain": 6.028825225627516,
+      "peak": 0.0984933152794838
+    },
+    "spark": {
+      "engine": "original synthesis",
+      "notes": 13,
+      "active_rms_p82_before": 0.20264722406864166,
+      "gain": 0.0728359348016552,
+      "peak": 0.10401066392660141
+    },
+    "swell": {
+      "engine": "original synthesis",
+      "notes": 11,
+      "active_rms_p82_before": 0.18226267397403717,
+      "gain": 0.12838613353896733,
+      "peak": 0.15147091448307037
+    }
+  },
+  "stem_gain": 0.7243276090421892,
+  "peak_dbfs": -2.1999998092651367,
+  "files": {
+    "ambience.wav": {
+      "bytes": 28512044,
+      "sha256": "18b706e39503bc25b62ef7cbfcb975e6a8c567298d847410c7726b2ce3e89aa3"
+    },
+    "bells.wav": {
+      "bytes": 28512044,
+      "sha256": "3ac0fac8093e307c6f72ed8fbddd3c3c7da54b262cd52d52ba76e182f02bb5ca"
+    },
+    "brass.wav": {
+      "bytes": 28512044,
+      "sha256": "0e67e0a8ae7bad3cf740e1f5d02e872b3405d6112b8bff8aba12bc7c63112361"
+    },
+    "choir.wav": {
+      "bytes": 28512044,
+      "sha256": "5ad9f6d371ef47e19b5bdb59ee9cb969d8c324dbdfdac96168130ad29dfa8e0e"
+    },
+    "keys.wav": {
+      "bytes": 28512044,
+      "sha256": "3755189bb0cf43aed78a0d8a7d0256824cf9200dd695e7a968c009ef6a019354"
+    },
+    "percussion.wav": {
+      "bytes": 28512044,
+      "sha256": "d884f30c65dcfdb0491c5f534b6b0a0792c2ecd1aff18aa59d31de26403dcc3f"
+    },
+    "starfall-noel-r2.mp3": {
+      "bytes": 1981004,
+      "sha256": "4acded8c1a600c1bb808152654f67bfbdfb547c83d3b9b782313bdd3a7ca4446"
+    },
+    "starfall-noel-r2.wav": {
+      "bytes": 28512044,
+      "sha256": "470e431bee9ce4cc198b5b6410a2a884da924c2fa07e73b23294e3dd002c748b"
+    },
+    "strings.wav": {
+      "bytes": 28512044,
+      "sha256": "2374f998914b6b79a311689f75733419566f828fc4062a1bc2de1986c2086428"
+    },
+    "woodwinds.wav": {
+      "bytes": 28512044,
+      "sha256": "48217266553f96d6f4d76e4b3780a7dbdd02423c6571ae641d0b48eaa4c2c7fa"
+    }
+  },
+  "master": {
+    "target_lufs": -19.0,
+    "before_lufs": -22.5,
+    "after_lufs": -18.97,
+    "true_peak_dbtp": -2.32,
+    "desired_gain": 1.4962356560944334,
+    "min_shared_gain": 0.9901429414749146,
+    "max_shared_gain": 1.5117216110229492,
+    "method": "stereo-linked 5ms blocks, 10ms lookahead, 100ms release, identical gain applied to all wet stems"
+  }
+}

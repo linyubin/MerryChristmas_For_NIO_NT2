@@ -1,0 +1,409 @@
+{
+  "sample_rate": 48000,
+  "bit_depth": 24,
+  "music_seconds": 96,
+  "tail_seconds": 3,
+  "engine": "VSCO 2 CE hybrid",
+  "roles": {
+    "violin": {
+      "engine": "VSCO acoustic sample",
+      "notes": 163,
+      "active_rms_p82_before": 0.17778804898262024,
+      "gain": 0.2024883011316424,
+      "peak": 0.22732709348201752,
+      "sample_uses": {
+        "s001.wav": 49,
+        "s006.wav": 14,
+        "s003.wav": 49,
+        "s007.wav": 13,
+        "s004.wav": 22,
+        "s008.wav": 12,
+        "s005.wav": 2,
+        "s002.wav": 2
+      },
+      "articulations": {
+        "sustain": 124,
+        "short": 39
+      },
+      "max_abs_transpose_semitones": 5,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "viola": {
+      "engine": "VSCO acoustic sample",
+      "notes": 145,
+      "active_rms_p82_before": 0.16991209983825684,
+      "gain": 0.11017461391990324,
+      "peak": 0.11201998591423035,
+      "sample_uses": {
+        "s014.wav": 105,
+        "s015.wav": 39,
+        "s016.wav": 1
+      },
+      "articulations": {
+        "sustain": 145
+      },
+      "max_abs_transpose_semitones": 5,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "cello": {
+      "engine": "VSCO acoustic sample",
+      "notes": 96,
+      "active_rms_p82_before": 0.13655932247638702,
+      "gain": 0.18453518619614873,
+      "peak": 0.13907675445079803,
+      "sample_uses": {
+        "s017.wav": 16,
+        "s019.wav": 25,
+        "s018.wav": 29,
+        "s020.wav": 26
+      },
+      "articulations": {
+        "sustain": 96
+      },
+      "max_abs_transpose_semitones": 3,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "bass": {
+      "engine": "cello pitch-shift proxy",
+      "notes": 45,
+      "active_rms_p82_before": 0.11469817906618118,
+      "gain": 0.1945976839538254,
+      "peak": 0.10887249559164047,
+      "sample_uses": {
+        "s021.wav": 34,
+        "s017.wav": 11
+      },
+      "articulations": {
+        "sustain": 45
+      },
+      "max_abs_transpose_semitones": 5,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "pizz": {
+      "engine": "VSCO acoustic sample",
+      "notes": 377,
+      "active_rms_p82_before": 0.12481272220611572,
+      "gain": 0.13844742502662352,
+      "peak": 0.0875428095459938,
+      "sample_uses": {
+        "s012.wav": 147,
+        "s009.wav": 143,
+        "s010.wav": 44,
+        "s011.wav": 43
+      },
+      "articulations": {
+        "pluck": 377
+      },
+      "max_abs_transpose_semitones": 15,
+      "notes_transposed_over_7_semitones": 65
+    },
+    "horn": {
+      "engine": "VSCO acoustic sample",
+      "notes": 150,
+      "active_rms_p82_before": 0.27489739656448364,
+      "gain": 0.09952804334246239,
+      "peak": 0.1376723349094391,
+      "sample_uses": {
+        "s022.wav": 74,
+        "s024.wav": 52,
+        "s023.wav": 24
+      },
+      "articulations": {
+        "sustain": 150
+      },
+      "max_abs_transpose_semitones": 7,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "trumpet": {
+      "engine": "VSCO acoustic sample",
+      "notes": 44,
+      "active_rms_p82_before": 0.20087262988090515,
+      "gain": 0.12545263142589788,
+      "peak": 0.16491492092609406,
+      "sample_uses": {
+        "s025.wav": 10,
+        "s026.wav": 23,
+        "s027.wav": 7,
+        "s028.wav": 4
+      },
+      "articulations": {
+        "sustain": 44
+      },
+      "max_abs_transpose_semitones": 3,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "trombone": {
+      "engine": "VSCO acoustic sample",
+      "notes": 23,
+      "active_rms_p82_before": 0.15643957257270813,
+      "gain": 0.14267489761662686,
+      "peak": 0.11410810798406601,
+      "sample_uses": {
+        "s029.wav": 21,
+        "s030.wav": 2
+      },
+      "articulations": {
+        "sustain": 23
+      },
+      "max_abs_transpose_semitones": 7,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "flute": {
+      "engine": "VSCO acoustic sample",
+      "notes": 187,
+      "active_rms_p82_before": 0.1023191586136818,
+      "gain": 0.2322145756662124,
+      "peak": 0.10127244144678116,
+      "sample_uses": {
+        "s031.wav": 115,
+        "s032.wav": 40,
+        "s034.wav": 6,
+        "s033.wav": 26
+      },
+      "articulations": {
+        "sustain": 187
+      },
+      "max_abs_transpose_semitones": 8,
+      "notes_transposed_over_7_semitones": 6
+    },
+    "oboe": {
+      "engine": "VSCO acoustic sample",
+      "notes": 66,
+      "active_rms_p82_before": 0.11599422991275787,
+      "gain": 0.2172521858971221,
+      "peak": 0.12321021407842636,
+      "sample_uses": {
+        "s038.wav": 7,
+        "s036.wav": 7,
+        "s037.wav": 18,
+        "s035.wav": 34
+      },
+      "articulations": {
+        "sustain": 66
+      },
+      "max_abs_transpose_semitones": 10,
+      "notes_transposed_over_7_semitones": 2
+    },
+    "choir": {
+      "engine": "original synthesis",
+      "notes": 97,
+      "active_rms_p82_before": 0.3221076726913452,
+      "gain": 0.07041123798914521,
+      "peak": 0.09206332266330719
+    },
+    "harp": {
+      "engine": "VSCO acoustic sample",
+      "notes": 264,
+      "active_rms_p82_before": 0.10405851155519485,
+      "gain": 0.23179266779350613,
+      "peak": 0.21118442714214325,
+      "sample_uses": {
+        "s040.wav": 84,
+        "s041.wav": 152,
+        "s039.wav": 28
+      },
+      "articulations": {
+        "pluck": 264
+      },
+      "max_abs_transpose_semitones": 5,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "celesta": {
+      "engine": "original synthesis",
+      "notes": 17,
+      "active_rms_p82_before": 0.09269675612449646,
+      "gain": 0.3184577458174819,
+      "peak": 0.1693771779537201
+    },
+    "glock": {
+      "engine": "VSCO acoustic sample",
+      "notes": 81,
+      "active_rms_p82_before": 0.0489649660885334,
+      "gain": 0.5881756345532193,
+      "peak": 0.34752339124679565,
+      "sample_uses": {
+        "s045.wav": 15,
+        "s044.wav": 64,
+        "s043.wav": 2
+      },
+      "articulations": {
+        "pluck": 81
+      },
+      "max_abs_transpose_semitones": 3,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "tubular": {
+      "engine": "original synthesis",
+      "notes": 21,
+      "active_rms_p82_before": 0.15818560123443604,
+      "gain": 0.1502033043120463,
+      "peak": 0.12471772730350494
+    },
+    "sleigh": {
+      "engine": "VSCO acoustic sample",
+      "notes": 304,
+      "active_rms_p82_before": 0.0825359895825386,
+      "gain": 0.3271300209346753,
+      "peak": 0.24552173912525177,
+      "sample_uses": {
+        "s046.wav": 102,
+        "s047.wav": 101,
+        "s048.wav": 101
+      },
+      "articulations": {
+        "percussion": 304
+      },
+      "max_abs_transpose_semitones": 0,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "timpani": {
+      "engine": "original synthesis",
+      "notes": 42,
+      "active_rms_p82_before": 0.12540650367736816,
+      "gain": 0.2296531611637417,
+      "peak": 0.20343904197216034
+    },
+    "drum": {
+      "engine": "VSCO acoustic sample",
+      "notes": 40,
+      "active_rms_p82_before": 0.08170195668935776,
+      "gain": 0.36571951530619917,
+      "peak": 0.2998405694961548,
+      "sample_uses": {
+        "s049.wav": 20,
+        "s050.wav": 20
+      },
+      "articulations": {
+        "percussion": 40
+      },
+      "max_abs_transpose_semitones": 0,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "cymbal": {
+      "engine": "VSCO acoustic sample",
+      "notes": 17,
+      "active_rms_p82_before": 0.06527739018201828,
+      "gain": 0.31986572903387506,
+      "peak": 0.2630328834056854,
+      "sample_uses": {
+        "s055.wav": 17
+      },
+      "articulations": {
+        "percussion": 17
+      },
+      "max_abs_transpose_semitones": 0,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "snare": {
+      "engine": "VSCO acoustic sample",
+      "notes": 16,
+      "active_rms_p82_before": 0.08542812615633011,
+      "gain": 0.21913157694391117,
+      "peak": 0.14868752658367157,
+      "sample_uses": {
+        "s051.wav": 8,
+        "s052.wav": 8
+      },
+      "articulations": {
+        "percussion": 16
+      },
+      "max_abs_transpose_semitones": 0,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "triangle": {
+      "engine": "VSCO acoustic sample",
+      "notes": 76,
+      "active_rms_p82_before": 0.08609309047460556,
+      "gain": 0.21743905227239743,
+      "peak": 0.13600730895996094,
+      "sample_uses": {
+        "s053.wav": 38,
+        "s054.wav": 38
+      },
+      "articulations": {
+        "percussion": 76
+      },
+      "max_abs_transpose_semitones": 0,
+      "notes_transposed_over_7_semitones": 0
+    },
+    "spark": {
+      "engine": "original synthesis",
+      "notes": 13,
+      "active_rms_p82_before": 0.20071911811828613,
+      "gain": 0.07353559610251853,
+      "peak": 0.10389698296785355
+    },
+    "swell": {
+      "engine": "original synthesis",
+      "notes": 11,
+      "active_rms_p82_before": 0.18391799926757812,
+      "gain": 0.12723061414971065,
+      "peak": 0.13305801153182983
+    }
+  },
+  "bank": {
+    "source": "VSCO 2 CE",
+    "license": "CC0-1.0",
+    "verified_files": 56
+  },
+  "master": {
+    "target_lufs": -19,
+    "before_lufs": -20.74,
+    "after": {
+      "input_i": "-19.36",
+      "input_tp": "-2.60",
+      "input_lra": "8.80",
+      "input_thresh": "-29.52",
+      "output_i": "-22.32",
+      "output_tp": "-5.12",
+      "output_lra": "4.80",
+      "output_thresh": "-32.39",
+      "normalization_type": "dynamic",
+      "target_offset": "-1.68"
+    },
+    "min_shared_gain": 0.8743607401847839,
+    "max_shared_gain": 1.0900956392288208
+  },
+  "files": {
+    "ambience.wav": {
+      "bytes": 28512044,
+      "sha256": "ec3465937a39d2dc18d7b5fe539e9d8dc9e1c6ad53c3ede8171c0af729f498f5"
+    },
+    "bells.wav": {
+      "bytes": 28512044,
+      "sha256": "fc46d87e753f202b2c9f68808dbba02dbc8241a2e9f67c64851acbcd8cb8ec78"
+    },
+    "brass.wav": {
+      "bytes": 28512044,
+      "sha256": "b2c658c44be0fd3a7df3f68ef116d88b6882caa8ec1c6fb7e79f9837b6a4fae9"
+    },
+    "choir.wav": {
+      "bytes": 28512044,
+      "sha256": "08906a75541b4575699e56be9904cf69de48e46f448fbb0be905fe5beede989d"
+    },
+    "keys.wav": {
+      "bytes": 28512044,
+      "sha256": "f795980c4d7e8e96d985ee133cc9204a0aff5662b62f3a148458be9461a83b17"
+    },
+    "percussion.wav": {
+      "bytes": 28512044,
+      "sha256": "2b207c3e7eb2e29820519ed54549b6df6636ad0a96e1040df5e2b028f379f1d8"
+    },
+    "starfall-noel-r3.mp3": {
+      "bytes": 1981004,
+      "sha256": "309d79789883733e78a50df74238e484297b190a6b4e079499ba90e200e5f2cd"
+    },
+    "starfall-noel-r3.wav": {
+      "bytes": 28512044,
+      "sha256": "5e1ccc850f245e99148111c5e1774a26e38d061e7a655240a2b9948f60e89ddb"
+    },
+    "strings.wav": {
+      "bytes": 28512044,
+      "sha256": "95447b050acc8aaeaeb5a5ba29ff3928728821cffc39fcd63d36e9d4e87068cb"
+    },
+    "woodwinds.wav": {
+      "bytes": 28512044,
+      "sha256": "c60337db2c08b9a4ad8cf7f2b733b738522c8b63949534ef67790481942d9942"
+    }
+  }
+}

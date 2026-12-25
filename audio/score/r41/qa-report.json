@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "rms_1s_16_to_26": [
+    {
+      "start_s": 16,
+      "r4_dbfs": -20.36,
+      "r41_dbfs": -20.43
+    },
+    {
+      "start_s": 17,
+      "r4_dbfs": -18.0,
+      "r41_dbfs": -18.15
+    },
+    {
+      "start_s": 18,
+      "r4_dbfs": -27.23,
+      "r41_dbfs": -22.47
+    },
+    {
+      "start_s": 19,
+      "r4_dbfs": -26.5,
+      "r41_dbfs": -21.45
+    },
+    {
+      "start_s": 20,
+      "r4_dbfs": -27.01,
+      "r41_dbfs": -21.52
+    },
+    {
+      "start_s": 21,
+      "r4_dbfs": -27.86,
+      "r41_dbfs": -22.03
+    },
+    {
+      "start_s": 22,
+      "r4_dbfs": -28.7,
+      "r41_dbfs": -22.61
+    },
+    {
+      "start_s": 23,
+      "r4_dbfs": -27.31,
+      "r41_dbfs": -22.08
+    },
+    {
+      "start_s": 24,
+      "r4_dbfs": -25.49,
+      "r41_dbfs": -22.29
+    },
+    {
+      "start_s": 25,
+      "r4_dbfs": -21.61,
+      "r41_dbfs": -21.58
+    },
+    {
+      "start_s": 26,
+      "r4_dbfs": -21.9,
+      "r41_dbfs": -21.9
+    }
+  ],
+  "rms_18_25_before_dbfs": -27.05,
+  "rms_18_25_after_dbfs": -22.05,
+  "transition_17_to_18_before_drop_db": 9.23,
+  "transition_17_to_18_after_drop_db": 4.32,
+  "outside_16_26_max_abs_error_lsb": 4.0,
+  "stem_reconstruction_max_lsb": 3,
+  "mp3_loudness": {
+    "input_i": "-19.26",
+    "input_tp": "-2.71",
+    "input_lra": "7.90"
+  },
+  "subjective_review": "NOT_RUN",
+  "nt2_playback": "NOT_RUN"
+}
